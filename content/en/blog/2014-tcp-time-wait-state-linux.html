@@ -9,7 +9,7 @@ tags:
   - network
   - linux
 popular: true
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 !!! "TL;DR"
@@ -69,7 +69,7 @@ You can have a look at the current state of connections with `ss
 
 There are two purposes for the `TIME-WAIT` state:
 
-  - The most known one is to **prevent delayed segments** from one
+  - The best-known one is to **prevent delayed segments** from one
     connection being accepted by a later connection relying on the
     same quadruplet (source address, source port, destination address,
     destination port). The sequence number also needs to be in a
@@ -158,7 +158,7 @@ If the `TIME-WAIT` sockets are on the client side, such a situation is
 easy to detect. The call to `connect()` will return `EADDRNOTAVAIL`
 and the application will log some error message about that. On the
 server side, this is more complex as there is no log and no counter to
-rely on. In doubt, you should just try to come up with something sensible
+rely on. When in doubt, you should just try to come up with something sensible
 to list the number of used quadruplets:
 
     ::console
@@ -302,7 +302,7 @@ purposes):
 
 [^tcptimewaitsock]:
     The use of a dedicated memory structure for sockets
-    in the `TIME-WAIT` is here since Linux 2.6.14.
+    in the `TIME-WAIT` state has been here since Linux 2.6.14.
     The [`struct sock_common` structure][sock_common] is a
     bit more verbose and I won't copy it here.
 
@@ -311,7 +311,7 @@ purposes):
     tracked has been modified to increase performance and
     parallelism. The death row is now just a hash table.
 
-We are only concerned by the space occupied by `struct
+We are only concerned with the space occupied by `struct
 tcp_timewait_sock` and `struct inet_bind_bucket`. There is one `struct
 tcp_timewait_sock` for each connection in the `TIME-WAIT` state,
 inbound or outbound. There is one dedicated `struct inet_bind_bucket`
@@ -400,7 +400,7 @@ _socket lingering_. There are two flavors:
     data to be sent during a configured timeout but if the data is
     successfully sent, the normal close sequence is run and you get a
     `TIME-WAIT` state. And in the other case, you will get the
-    connection close with a _RST_ and the remaining data is discarded.
+    connection closed with a _RST_ and the remaining data is discarded.
 
 In both cases, **disabling socket lingering is not a one-size-fits-all
 solution**. It may be used by some applications like [HAProxy][] or
@@ -454,7 +454,7 @@ segment will eventually be resent (after one second) because there was
 no answer and the connection will be established without apparent
 error, except a slight delay:
 
-![Last ACK lost and timewait reuse](self://media/images/tcp/last-ack-reuse.svg "If the remote end stays in LAST-ACK state because the last ACK was lost, the remote connection will be reset when the local end transition to the SYN-SENT state.")
+![Last ACK lost and timewait reuse](self://media/images/tcp/last-ack-reuse.svg "If the remote end stays in LAST-ACK state because the last ACK was lost, the remote connection will be reset when the local end transitions to the SYN-SENT state.")
 
 It should be noted that when a connection is reused, the _TWRecycled_
 counter is increased (despite its name).
@@ -485,7 +485,7 @@ values for a living connection with the `ss` command:
 To keep the same guarantees the `TIME-WAIT` state was providing, while
 reducing the expiration timer, when a connection enters the
 `TIME-WAIT` state, the latest timestamp is remembered in a dedicated
-structure containing various metrics for previous known
+structure containing various metrics for previously known
 destinations. Then, Linux will drop any segment from the remote host
 whose timestamp is not strictly bigger than the latest recorded
 timestamp, unless the `TIME-WAIT` state would have expired:
@@ -508,7 +508,7 @@ timestamp, unless the `TIME-WAIT` state would have expired:
 When the remote host is a **NAT device**, the condition on timestamps
 will forbid all the hosts except one behind the NAT device to connect
 during one minute because they do not share the same timestamp clock.
-In doubt, it is far better to disable this option since it leads to
+When in doubt, it is far better to disable this option since it leads to
 **difficult to detect** and **difficult to diagnose** problems.
 
 !!! "Update (2017-09)"

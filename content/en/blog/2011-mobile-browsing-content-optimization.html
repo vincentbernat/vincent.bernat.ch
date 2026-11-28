@@ -5,7 +5,7 @@ cover: pagespeed-disabled.jpg
 tags:
   - web
   - outdated
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 Since my laptop features WWAN connectivity, I purchased a 3G mobile
@@ -15,13 +15,13 @@ the cheapest one available: 250 MiB per month for €10.
 # Optimizing transparent proxy by SFR
 
 While browsing, I was curious about the fact that there were multiple
-accesses to non-public IP, like `10.141.0.4`. I was browsing the mobile
+accesses to non-public IPs, like `10.141.0.4`. I was browsing the mobile
 version of [Le Monde][lemonde], a French daily newspaper. I enabled
 Chromium *developer tools* and watched what happened in the "Network"
-tab. All images were served from IP like `10.141.0.4`. Looking at the
+tab. All images were served from IPs like `10.141.0.4`. Looking at the
 HTML source code, I discovered that `<img>` tags were rewritten to
 point to these images. The smaller ones were identical to the original
-one but the larger ones (more than 50 KiB) were of reduced quality (and
+ones but the larger ones (more than 50 KiB) were of reduced quality (and
 therefore reduced size).
 
 `<img>` tags were not the only ones to be rewritten. `<style>` and
@@ -164,7 +164,7 @@ Then, we modify `/etc/apache2/mods-enabled/proxy.conf`:
         Allow from 127.0.0.1
     </Proxy>
 
-This makes little sense to run the proxy on your laptop since you
+It makes little sense to run the proxy on your laptop since you
 do not want to download the non-optimized content over your WWAN
 link. You need to run it on another server and therefore allow your
 laptop to access it.
@@ -189,7 +189,7 @@ proxy and try again:
 
 ![Debian Backports website with pagespeed](self://media/images/pagespeed-enabled.jpg "Debian Backports website with pagespeed")
 
-`mod_pagespeed` succeeds in reducing the size of the HTML file and
+`mod_pagespeed` succeeded in reducing the size of the HTML file and
 combined the CSS files. Moreover, it minified the resulting CSS
 file. There seems to be a bug in Chromium that displays incorrect
 transfer sizes (including in the timeline representation) when using
@@ -197,7 +197,7 @@ a proxy. I have checked with Wireshark that the overall quantity
 transferred was about 8 KiB. The gain is very thin here but you can
 imagine that you will get better results on larger sites.
 
-`mod_pagespeed` seems to handle well most sites. However, it only
+`mod_pagespeed` seems to handle most sites well. However, it only
 optimizes pages that already are in its cache. The first time you
 grab a page, you will get the unoptimized version. I do not know if it
 is the expected behavior.

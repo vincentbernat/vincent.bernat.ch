@@ -6,7 +6,7 @@ attachments:
   "https://github.com/vincentbernat/network-lab/tree/master/lab-multicast-vxlan": "Git repository"
 tags:
   - network-vxlan
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 _Virtual eXtensible Local Area Network_ (VXLAN) is a protocol to
@@ -33,7 +33,7 @@ how this works.
     one about [BGP EVPN][].
 
 !!! "Update (2018-10)"
-    In August 2014, the Internet-Draft has been published as [RFC 7348][].
+    In August 2014, the Internet-Draft was published as [RFC 7348][].
 
 [available]: self://en/blog/2017-vxlan-linux
 [BGP EVPN]: self://en/blog/2017-vxlan-bgp-evpn
@@ -49,7 +49,7 @@ here for several reasons:
  1. IP multicast is required and PIM-SM implementations for IPv6 are
     not widespread yet. However, they exist. This explains why I use
     [XORP][] for this lab: it supports PIM-SM for both IPv4 and IPv6.
- 2. [VXLAN Internet-Draft][VXLAN-draft] specifically addresses only
+ 2. The [VXLAN Internet-Draft][VXLAN-draft] specifically addresses only
     IPv4. This seems a bit odd for a protocol running on top of UDP
     and I hope this will be fixed soon. This is not a major
     stopper since
@@ -79,7 +79,7 @@ this.
 
 The lab is hosted on [GitHub][]. I have made the lab easier to try by
 including the kernel I have used for my tests. XORP comes
-preconfigured, you just have to configure the VXLAN part. For this,
+preconfigured; you just have to configure the VXLAN part. For this,
 you need a recent version of `ip`.
 
     ::console
@@ -95,7 +95,7 @@ you need a recent version of `ip`.
 
 ## Unicast routing
 
-The first step is to setup unicast routing. OSPF is used for this
+The first step is to set up unicast routing. OSPF is used for this
 purpose. The chosen routing daemon is [XORP][]. With `xorpsh`, we can
 check if OSPF is working as expected:
 
@@ -127,7 +127,7 @@ check if OSPF is working as expected:
 
 ## Multicast routing
 
-Once unicast routing is up and running, we need to setup multicast
+Once unicast routing is up and running, we need to set up multicast
 routing. There are two protocols for this: _IGMP_ and _PIM-SM_. The
 former one allows hosts to subscribe to a multicast group while the
 latter one enables routers to distribute multicast routes.
@@ -165,12 +165,12 @@ PIM-SM is far more complex. It does not have its own topology
 discovery protocol and relies on routing information from other
 protocols, OSPF in our case.
 
-I will describe here a simplified view on how PIM-SM works. XORP
+I will describe here a simplified view of how PIM-SM works. XORP
 documentation contains [more details about PIM-SM][xorp-pimsm].
 
 The first step for all PIM-SM routers is to **elect a rendez-vous
 point** (RP). In our lab, only `C1`, `C2` and `C3` have been
-configured to be elected as a RP. Moreover, we give better priority to
+configured to be elected as an RP. Moreover, we give better priority to
 `C3` to ensure it wins.
 
 ![RP election](self://media/images/vxlan/multicast-rp.svg "C3 has been elected as RP")
@@ -324,7 +324,7 @@ interface to `C3` and the other one through the interface to `C1`:
 Once IP multicast is running, setting up VXLAN is quite easy. Here are the software requirements:
 
  - A recent kernel. Pick at least 3.7-rc3. You need to enable
-   `CONFIG_VXLAN` option. You also currently need a patch on top of it
+   the `CONFIG_VXLAN` option. You also currently need a patch on top of it
    to be able to [specify a TTL greater than 1][vxlan-ttl] for
    multicast packets.
  - A recent version of `ip`. Currently, you need the version from _git_.

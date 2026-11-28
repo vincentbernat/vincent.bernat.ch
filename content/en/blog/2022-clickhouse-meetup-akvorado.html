@@ -12,17 +12,17 @@ tags:
   - talks
   - network-monitoring
   - project-akvorado
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 Here are the slides I presented for a [ClickHouse SF Bay Area Meetup in
 July 2022][], hosted by [Altinity][]. They are about [Akvorado][], a
-network flow collector and visualizer, and notably on how it relies on
+network flow collector and visualizer, and notably about how it relies on
 [ClickHouse][], a column-oriented database.
 
 ![Slides in PDF](self://media/files/slides-clickhouse-meetup.pdf)
 
-The meetup was recorded and available on [YouTube][]. Here is the part
+The meetup was recorded and is available on [YouTube][]. Here is the part
 relevant to my presentation, with subtitles:[^subtitles]
 
 ![](self://media/videos/2022-clickhouse-meetup-akvorado.m3u8)
@@ -67,7 +67,7 @@ It was developed internally at Free. Free is a French ISP founded in 1999. It
 was one of the first to offer internet access without a subscription or
 surcharged phone number in France. It contributed to the DSL expansion in France
 by driving prices down. It was quite innovative by introducing the Freebox. This
-is the first triple play setup box including Internet, TV and phone services. It
+is the first triple play set-top box including Internet, TV and phone services. It
 also contributed a lot to the IPv6 adoption in France in 2008. The mobile offer
 is also quite innovative with the big data allowance. You have more than 100 GB
 of data included and you can roam in the world with that but we are not
@@ -79,23 +79,23 @@ So Akvorado is a NetFlow, IPFIX, sFlow collector. Internet routers send a sample
 of the packets they received to Akvorado, like one packet out of 10,000.
 
 There are several protocols for that. IPFIX is the IETF version of NetFlow.
-NetFlow is Cisco proprietary protocol. sFlow is another kind of protocol. The
+NetFlow is a Cisco proprietary protocol. sFlow is another kind of protocol. The
 difference is that it does not aggregate data. It sends data in real time. But
 it's a small difference because NetFlow is also able to send data almost in
-realtime with a good configuration. You can have a 10s lag. So mostly you choose
-the protocol that your router support. So it's important to support several
+real time with a good configuration. You can have a 10s lag. So mostly you choose
+the protocol that your router supports. So it's important to support several
 protocols because not all routers support all protocols.
 
 So Akvorado receives that and then it enriches the flow with additional data.
-Notably it adds GeoIP information using the MaxMind databases, add interface
+Notably it adds GeoIP information using the MaxMind databases, adds interface
 names and descriptions with the SNMP protocol and it adds AS numbers. AS numbers
-are the main way to identify organization on the internet. From the IP address,
+are the main way to identify organizations on the internet. From the IP address,
 you can get the AS number and from the AS number you can get the name.
 
 We also add some attributes to the routers using classification rules: we add
 the location, the role, the tenant of the router and we also add attributes to
 interfaces: the provider, the boundary, the connectivity (is it the transit
-interface or a peering interface). All this information are very useful to have
+interface or a peering interface). All this information is very useful to have
 when you need to query the data that you've collected.
 
 And then, Akvorado will serialize the flow using Protobuf and send that to a
@@ -108,7 +108,7 @@ it on GitHub. There is also a nice web frontend to query the data.
 
 ![Screenshots (3/3)](self://media/images/2022-clickhouse-meetup-akvorado/slide-06@2x.png)
 
-Here are a few screenshot but I will do a live demo.
+Here are a few screenshots but I will do a live demo.
 
 ![Live demo](self://media/images/2022-clickhouse-meetup-akvorado/slide-07@2x.png)
 
@@ -136,7 +136,7 @@ been forwarded. 128 means the packet has been dropped. So if you have firewall
 rules it's interesting. And the protocol: it's 17 for UDP, 6 for TCP. So most of
 the fields were received from the flow but some of them were added later.
 
-Okay. But the most interesting tab is visualize tab. Let me zoom back a bit to
+Okay. But the most interesting tab is the visualize tab. Let me zoom back a bit to
 show the last seven days. So it answers the question "where does my traffic come
 from?" We can see for example in this demo that most of the traffic comes from
 Netflix but also Google and Facebook. There is a filter and you can add more
@@ -155,9 +155,9 @@ exchange traffic for free or not. But you don't get the whole internet just by
 going to an internet exchange. If you want to get the whole internet you need to
 have a transit provider.
 
-So for example, we can answer the question "How do we get google traffic?" It
+So for example, we can answer the question "How do we get Google traffic?" It
 seems that you get most of the traffic using a transit provider but a small part
-is going through an internet exchange. It's also very useful visualization to
+is going through an internet exchange. It's also a very useful visualization to
 get for a network engineer. Let me get back to the presentation.
 
 ![ClickHouse usage](self://media/images/2022-clickhouse-meetup-akvorado/slide-08@2x.png)
@@ -168,13 +168,13 @@ engineer, not a database engineer. I have a few notions of database but very
 light. So feedback is welcome and take everything with a grain of salt.
 
 So the purple squares are the tables, the blue ones are the views and the white
-one are the dictionaries. I was too fast. I think I forgot to tell... No, no.
+ones are the dictionaries. I was too fast. I think I forgot to tell... No, no.
 Okay, sorry. So like I told previously, flows are coming from Kafka on the
 `flows_2_raw` table which is not backed by disk storage. There is the consumer
 extracting the flows and sending them to the `flows` table which is the main
 table containing all the flows. Then we have a few other flow tables which are
-aggregating data over time to take less space and speed up queries. I will go in
-more details in the next slides.
+aggregating data over time to take less space and speed up queries. I will go into
+more detail in the next slides.
 
 ![Ingestion](self://media/images/2022-clickhouse-meetup-akvorado/slide-09@2x.png)
 
@@ -203,7 +203,7 @@ The main table is the `flows` table. Here is a partial view of it. Many columns
 are missing. For each `Src` column, you should have a `Dst` column. For each
 `InIf` column, you have an `OutIf` column matching. There's nothing special. We
 use `LowCardinality` when it makes sense and the table is ordered by
-`TimeReceived` because every queries will use this column.
+`TimeReceived` because every query will use this column.
 
 ![Aggregating timeseries](self://media/images/2022-clickhouse-meetup-akvorado/slide-11@2x.png)
 
@@ -224,7 +224,7 @@ circular buffer and after some time the data is consolidated using a specific
 function, mostly max, min, and average. We do that. We use a summing merge tree
 on bytes and packets. We also drop IP addresses and TCP and UDP ports.
 
-We cannot keep IP addresses for too long for legal reason because it's
+We cannot keep IP addresses for too long for legal reasons because it's
 personally identifiable information and it's not that interesting past a few
 days to know all the IP addresses. The interesting parts of the IP address
 survive through the network classification. We can attach a region to an IP
@@ -249,7 +249,7 @@ of the table. So an average over five minutes and an average over one hour will
 give a different maximum value. But that's something that could be fixable with
 ClickHouse, I think.
 
-So we have one-minute aggregate table, a five-minute aggregate table, and a
+So we have a one-minute aggregate table, a five-minute aggregate table, and a
 one-hour aggregate table. They keep data for seven days, 90 days, and for five
 years very efficiently. Akvorado automatically chooses the best table depending
 on the time range, the columns requested (if you request a source IP address or
@@ -283,7 +283,7 @@ And we have another dictionary for protocol numbers to names. So protocol number
 17 is UDP. The protocol numbers are immutable. AS names change very
 infrequently. Mostly cosmetic. For example you can have the AS name for Twitch
 TV can change later to Amazon Twitch TV, but it's mostly cosmetic and it's only
-used for display purpose. So we use these dictionaries during queries.
+used for display purposes. So we use these dictionaries during queries.
 
 The third dictionary maps networks, like this, to a name, a role, a region, and
 a tenant. And this time we use this dictionary during ingestion to materialize
@@ -347,7 +347,7 @@ seconds and the user requested about one point every 600 seconds, we will give
 them one point every 600 seconds.
 
 And there is a subquery. The user requested to get the source AS numbers. We
-select the top 10 AS numbers matching the query with same time range and the
+select the top 10 AS numbers matching the query with the same time range and the
 same filter. We will select the top AS numbers. For each AS number that we get,
 if it's one of the top 10, we will display the AS number along with its name
 with the dictionary. Otherwise, we just display `Others`. This way we don't have
@@ -372,9 +372,9 @@ database.
 ![Migrations](self://media/images/2022-clickhouse-meetup-akvorado/slide-21@2x.png)
 
 The last thing that I wanted to mention are the migrations. With a regular
-database, a product often start migrations when you update. For ClickHouse, it
+database, a product often starts migrations when you update. For ClickHouse, it
 may be a bit more complex because you cannot do whatever you want. So we have an
-orchestrator which manages the different internal and external component,
+orchestrator which manages the different internal and external components,
 including ClickHouse and Kafka. It manages the schema migrations and it's done
 with Go code. Each migration step has a description, a test and a function.
 There is no state: each migration step is executed on start. And the test says
@@ -386,7 +386,7 @@ The current steps create dictionaries: protocol, AS numbers, and network
 dictionary, create the `flows` tables, the main one and the aggregated ones. If
 you upgrade from an old schema, there is a step to add the missing columns.
 There is a step to create consumer flows tables. There is a step to configure
-the TTL associated with table. This means that if the user configures a
+the TTL associated with the table. This means that if the user configures a
 different TTL and restarts, the TTLs will be updated. And then a step for the
 `exporters` view, the raw flows table, etc.
 
@@ -397,7 +397,7 @@ dictionaries and the views. We don't need to keep data for this one. We do two
 checks. We check if the table exists. The table, the view, or the dictionary
 exists and we check if the table has the right columns at the right positions.
 So it's done by hashing the name, type, position from the system `columns` table
-and checking against an hard-coded value. So it's quite nice that ClickHouse
+and checking against a hard-coded value. So it's quite nice that ClickHouse
 exposes a lot of things in the system tables because it enables us to do that.
 
 ![Migration for data tables](self://media/images/2022-clickhouse-meetup-akvorado/slide-24@2x.png)
@@ -431,7 +431,7 @@ it's the one generating most of the load.
 
 To conclude, my opinions about ClickHouse. It's a great out of the box
 experience, great documentation. There are many builtin functions available.
-String functions that converts to human readable strings. It really feels like
+String functions that convert to human readable strings. It really feels like
 that this is something where usability problems are solved directly in
 ClickHouse instead of having another layer for that. It feels a bit like magic.
 
@@ -441,7 +441,7 @@ Managing an ElasticSearch cluster is far more difficult for this kind of usage.
 Aggregating merge tables take some time to understand how they work and it's
 easy to do something that looks right but that isn't. For example if you
 aggregate using average, you don't get what you expect. ClickHouse has functions
-to help you doing that.
+to help you do that.
 
 ![Questions?](self://media/images/2022-clickhouse-meetup-akvorado/slide-28@2x.png)
 
@@ -457,7 +457,7 @@ So that's all for me. I welcome a few questions if you want.
 It's a limitation of using the network protocols NetFlow/IPFIX/sFlow protocols.
 These flow collector protocols they collect layer 4 information. NetFlow/IPFIX
 are limited to layer 4 information plus some metadata like the AS numbers. sFlow
-is able to pick more inside the packets. You can configure it to get the layer 4
+is able to peek more inside the packets. You can configure it to get the layer 4
 headers as well as 200 bytes of each sampled packet. You can do that but
 currently Akvorado is not using that.
 
@@ -509,12 +509,12 @@ Yes, because currently it's still a bit of a PoC but it's working so well that
 we didn't try to do better. I wasn't expecting to be able to fit all our data on
 a single VM. But so currently it's a bit of proof of concept but it has gone to
 production this way. So it's a single VM using `docker-compose`. You do
-`docker-compose up` and you get your working set up and without a lot of memory.
+`docker-compose up` and you get your working setup and without a lot of memory.
 So everything is running into containers including ClickHouse. So there is no
 cluster, it's a single-node ClickHouse deployment currently.
 
 > Cool. Yeah, that's a great, yeah, that's a really great example. I have a
-> question. I don't see any questions on Youtube. If you folks want to ask
+> question. I don't see any questions on YouTube. If you folks want to ask
 > something, feel free to throw it into the chat. Vincent, I had one. The UI
 > that you have looks really great. How did you build that?
 
@@ -528,12 +528,12 @@ frontend work with graphs. It's very robust and very versatile and it took me
 some time to discover it.
 
 > Yeah, it looks awesome and I like the interactivity of it is outstanding. It's
-> really cool. Good. Is there any other questions to Vincent before we proceed
+> really cool. Good. Are there any other questions to Vincent before we proceed
 > to the next talk? Yes, they have another one. Do you have a plan to parse
 > HTTP? So to investigate Layer 7.
 
 At Free, we are using the NetFlow protocol and the NetFlow protocol doesn't
-allow to peak at the layer seven. We would have to use sFlow and we are an
+allow to peek at the layer seven. We would have to use sFlow and we are an
 internet service provider and we don't need that. So there is no plan yet. It's
 mostly for telco network engineers or datacenter engineers. It could be
 interesting but no plan.

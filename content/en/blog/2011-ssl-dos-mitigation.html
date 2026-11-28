@@ -6,7 +6,7 @@ attachments:
   "https://github.com/vincentbernat/ssl-dos": "various tools related to TLS"
 tags:
   - network-tls
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 Some days ago, a hacker group, THC, released a
@@ -36,13 +36,13 @@ There are two different aspects in the presented attack:
     cheaper. However, the attack is also cheaper: a single canned _Client Hello_
     makes a TLS 1.3 server do all its expensive operations. The [D(HE)at
     attack][dheat] forces the server to compute large modular exponentiations
-    with bogus key: use ECDHE only.
+    with a bogus key: use ECDHE only.
 
 [TOC]
 
 # Mitigation techniques
 
-There is no definitive solution to this attack but there exists some
+There is no definitive solution to this attack but there exist some
 workarounds. Since the DoS tool from THC relies heavily on
 renegotiation, the most obvious one is to disable this mechanism on
 the server side but we will explore other possibilities.
@@ -90,7 +90,7 @@ When the flaw was first advertised, [F5 Networks][f5] provided a way
 to configure such a limitation with an iRule on their load-balancers.
 We can do something similar with Netfilter. We can spot most TCP
 packets triggering such a renegotiation by looking for encrypted TLS
-handshake record. They may happen in a regular handshake but in this
+handshake records. They may happen in a regular handshake but in this
 case, they usually are not at the beginning of the TCP payload. There
 is no field saying if a TLS record is encrypted or not (TLS is
 stateful for this purpose). Therefore, we have to use some heuristics.
@@ -129,9 +129,9 @@ handshake has been done and forbid any subsequent handshakes.[^noo]
     Handling TLS state in Netfilter is quite hard. The first
     solution is using the fact that renegotiation requests are
     encapsulated in a TCP segment flagged with "push." This is not
-    always the case and it is trivial to workaround. With the
+    always the case and it is trivial to work around. With the
     second solution, we assume that the first encrypted handshake
-    record is packed in the same TCP segment than the client key
+    record is packed in the same TCP segment as the client key
     exchange. If it comes in its own TCP segment, it would be seen
     as a renegotiation while it is not. The state machine needs to
     be improved to detect the first encrypted handshake at the
@@ -284,7 +284,7 @@ the server and the client with such a cipher suite.
 Shortly after the release of the [denial of service tool][thc], Eric
 Rescorla[^0] published a
 [good analysis on the impact of such a tool][educated]. He asks
-himself about the efficiency to use renegotiation for such an attack:
+himself about the efficiency of using renegotiation for such an attack:
 
 > What you should be asking at this point is whether a computational DoS
 > attack based on renegotiation is any better for the attacker than a
@@ -337,7 +337,7 @@ does not match the size of the certificate).
     does not compute a valid key exchange message but ensures the length is
     correct.
 
-With such a tool and 2048-bit RSA certificate, a server is using 100
+With such a tool and a 2048-bit RSA certificate, a server is using 100
 times more processing power than the client. Unfortunately, this means
 that most solutions, except rate limiting, exposed on this page
 may just be ineffective.

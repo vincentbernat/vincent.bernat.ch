@@ -8,7 +8,7 @@ tags:
   - network
   - linux
   - outdated
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 To set up a virtual network lab, you get a lot of alternatives. You can
@@ -114,7 +114,7 @@ You may want to set up your environment a bit:
     # mount -o bind /usr/lib/uml/modules /lib/modules
     # mount -t hostfs hostfs /home/bernat/mylab -o /home/bernat/mylab
 
-We setup `/proc` and `/sys` correctly. We also turn `/var/run` and
+We set up `/proc` and `/sys` correctly. We also turn `/var/run` and
 `/var/log` as `tmpfs` filesystems. This will allow most daemons to run
 correctly: they will be able to write runtime data in `/var/run` and
 to write logs in `/var/log`. You can even launch your favorite syslog
@@ -271,7 +271,7 @@ kernel. This means that you can bridge it or use `tcpdump` on it.
 The drawback of such interfaces is that you need to be root to create
 them. The application using them does not need to be run as root.
 
-I usually use this nifty shell function to setup TAP interfaces:
+I usually use this nifty shell function to set up TAP interfaces:
 
     ::sh
     __add_to_bridge() {
@@ -306,8 +306,8 @@ allow two UML to talk to each other:
     $ tap tap-R1 br-R1R2
     $ tap tap-R2 br-R1R2
 
-We can setup two UML which will use these interfaces. The first one is
-setup like this:
+We can set up two UML which will use these interfaces. The first one is
+set up like this:
 
     ::console
     $ linux init=/bin/sh rootfstype=hostfs eth0=tuntap,tap-R1
@@ -385,7 +385,7 @@ Let's implement this lab. You should grab the sources first:
     $ git clone https://github.com/vincentbernat/network-lab.git
     $ cd network-lab/lab-redundant-vpn
 
-You have a `setup` script which will setup the whole lab for you. You
+You have a `setup` script which will set up the whole lab for you. You
 also have one directory for each UML. These directories only contain
 configuration for the various daemons used inside UML. To make this
 lab work, ensure that you have `quagga` ([Quagga][quagga], an Internet
@@ -393,7 +393,7 @@ routing daemon supporting both OSPF and BGP) and `racoon` packages.
 
 ## UML configuration
 
-First look at the end of script. There is something like this:
+First look at the end of the script. There is something like this:
 
     ::sh
     case $$ in
@@ -427,12 +427,12 @@ First look at the end of script. There is something like this:
 The script will check its PID (`$$`). If it is 1, this means it has
 been invoked as `init`. Otherwise, it means it has been launched by
 the user. We will see the `init` part later. When called, we first
-check some dependencies, then we setup `screen`. Everything is run
+check some dependencies, then we set up `screen`. Everything is run
 inside a screen session. No multiple windows. The next step is to
-setup the various switches needed for our lab. We take one switch for
+set up the various switches needed for our lab. We take one switch for
 each site and one switch for "Internet." The function that sets up the
 switch just invokes `vde_switch` with the help of `start-stop-daemon`
-to record the PID (to shutdown the lab properly).
+to record the PID (to shut down the lab properly).
 
 Then, we start our various UML. For each of them, we need to specify
 which network adapters we need. For _R1_ and _R2_, we don't use a

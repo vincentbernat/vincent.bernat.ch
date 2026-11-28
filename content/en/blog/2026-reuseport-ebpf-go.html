@@ -51,7 +51,7 @@ There are three methods to load-balance UDP packets across workers:
 
 ## `SO_REUSEPORT` option
 
-Tom Hebert [added][commit1] the `SO_REUSEPORT` socket option in Linux 3.9. The
+Tom Herbert [added][commit1] the `SO_REUSEPORT` socket option in Linux 3.9. The
 cover letter for his patch series explains why this new option is better than
 the two existing ones from a performance point of view:
 
@@ -322,7 +322,7 @@ if err := unix.SetsockoptInt(socketFD, unix.SOL_SOCKET, unix.SO_ATTACH_REUSEPORT
 We are now ready to process incoming packets. Each worker is a goroutine
 incrementing a counter for each received packet:[^s3]
 
-[^s3]: The complete code is in [`balancing_test.go`][s3]
+[^s3]: The complete code is in [`balancing_test.go`][s3].
 
 [s3]: https://github.com/vincentbernat/ebpf-reuseport-go/blob/f932198b577a6ae48560434ca91ec471d9ed7d75/balancing_test.go
 
@@ -419,11 +419,11 @@ go func() {
 }()
 ```
 
-Then, while the Go routine runs, we start the second set of workers. Once they
+Then, while the goroutine runs, we start the second set of workers. Once they
 are running, they start receiving packets. If we gracefully stop the initial set
 of workers, not a single packet is lost![^s4]
 
-[^s4]: The complete code is in [`graceful_test.go`][s4]
+[^s4]: The complete code is in [`graceful_test.go`][s4].
 
 [s4]: https://github.com/vincentbernat/ebpf-reuseport-go/blob/f932198b577a6ae48560434ca91ec471d9ed7d75/graceful_test.go
 

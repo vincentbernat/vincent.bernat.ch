@@ -4,11 +4,11 @@ uuid: d001e3f6-f70b-4b80-ab64-718c5c04bfe1
 cover: benchs-ssl/stunnel-stud-nginx-1cpu.png
 tags:
   - network-tls
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 Here is the short version: to get better performance on your TLS
-terminator, use [stud][stud] on a 64-bit system with patch from
+terminator, use [stud][stud] on a 64-bit system with the patch from
 [Émeric Brun for TLS session reuse][studsslreuse] with some AES cipher
 suite (128 or 256, does not really matter), without DHE, on as many
 cores as needed, a key size of 1024 bits unless more is needed.
@@ -63,7 +63,7 @@ scale][nginxcaching].
 
 There are a lot of knobs you can use to get better performances from
 TLS: choosing the best **implementation**, using more **CPU cores**,
-switching to **64-bit** system, choosing the right **cipher suite** and
+switching to a **64-bit** system, choosing the right **cipher suite** and
 the appropriate **key size** and enabling a **session cache**.
 
 We will consider three TLS terminators. They all use OpenSSL under
@@ -71,7 +71,7 @@ the hood. [stunnel][] is the oldest one and uses a threaded
 model. [stud][] is a recent attempt to write a simple TLS
 terminator which is efficient and scalable. It uses the
 one-process-per-core model. [nginx][] is a web server and it
-can be used as reverse proxy and therefore act as TLS terminator. It
+can be used as a reverse proxy and therefore act as a TLS terminator. It
 is known to be one of the most efficient web servers, hence the choice
 here. It also features built-in basic load balancing. Since *stud* <del>and
 *stunnel*</del>[^0] do not have this feature, we use them with
@@ -90,7 +90,7 @@ These implementations were already tested by
 only one to select a DHE cipher suite). The details were very
 scarce. I hope to bring here more details.
 
-This brings the importance of the selected cipher suite. The client
+This brings up the importance of the selected cipher suite. The client
 and the server must agree on the cipher suite to use for symmetric
 encryption. The server will select the strongest one it supports from
 the list proposed by the client. If you enable some expensive cipher
@@ -129,10 +129,10 @@ information about this optional mechanism in my article about
 
 # Benchmarks
 
-All these benchmarks have been run on a HP DL 380 G7, with two [Xeon
+All these benchmarks have been run on an HP DL 380 G7, with two [Xeon
 L5630][l5630] (running at 2.13GHz for a total of 8 cores), without
 hyperthreading, using a 2.6.39 kernel (`HZ` is set to 250) and two
-Intel 82576 NIC. Linux conntrack subsystem has been disabled and file
+Intel 82576 NICs. The Linux conntrack subsystem has been disabled and file
 limits have been raised over 100,000.
 
 A [Spirent Avalanche 2900][avalanche] appliance is used to run the
@@ -152,7 +152,7 @@ TPS on one core. During the tests, it was never the bottleneck.
 ## Implementation
 
 We run a first bench to compare *nginx*, *stud* and *stunnel* on one
-core. This bench runs on a 32-bit system, with AES128-SHA1 cipher suite
+core. This bench runs on a 32-bit system, with the AES128-SHA1 cipher suite
 and a 1024-bit key size. Here is the result for *stud* (version 0.1,
 with [Émeric Brun's patch for TLS session reuse][studsslreuse]):
 
@@ -221,9 +221,9 @@ We keep one core for the system. It is quite important to be able to
 connect and monitor the system correctly even when it is loaded. With
 so many cores, we can afford to reserve one core for this usage.
 
-Beware! There is a trap when pinning processes or IRQ to a core. You
+Beware! There is a trap when pinning processes or IRQs to a core. You
 need to check `/proc/cpuinfo` to discover the mapping between kernel
-processors and physical cores. Sometimes, second kernel processor can
+processors and physical cores. Sometimes, the second kernel processor can
 be the first core of the second physical processor (instead of the
 second core of the first physical processor).
 

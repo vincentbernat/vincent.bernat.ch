@@ -10,7 +10,7 @@ attachments:
 tags:
   - network-ipv6
   - linux
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 !!! "TL;DR"
@@ -121,7 +121,7 @@ Here is a slightly simplified version without source-specific routing:
 # Caching
 
 While IPv4 lost its route cache in Linux 3.6 ([commit 5e9965c15ba8][]), IPv6
-still has a caching mechanism. However cache entries are directly put in the
+still has a caching mechanism. However, cache entries are directly put in the
 radix tree instead of a distinct structure.
 
 Since Linux 2.1.30 (1997) and until Linux 4.2 ([commit 45e4fd26683c][]), almost
@@ -329,7 +329,7 @@ booted with the `slab_nomerge` flag:
     ip6_dst_cache      40090  40090    384   10    1
 
 [^percpu]:
-    There is also per-CPU pointers allocated directly (4 bytes per entry
+    There are also per-CPU pointers allocated directly (4 bytes per entry
     per CPU on a 64-bit architecture). We ignore this detail.
 
 In the above example, the used memory is 76104×64+40090×384 bytes (about
@@ -356,7 +356,7 @@ The takeaways from this article are:
 
  - upgrade to Linux 4.2 or more recent to avoid excessive caching;
  - route lookups are noticeably slower compared to IPv4 (by an order of magnitude);
- - `CONFIG_IPV6_MULTIPLE_TABLES` option incurs a fixed penalty of 100 ns by lookup; and
+ - `CONFIG_IPV6_MULTIPLE_TABLES` option incurs a fixed penalty of 100 ns per lookup; and
  - memory usage is fair (20 MiB for 40,000 routes).
 
 Compared to IPv4, IPv6 in Linux does not foster the same interest, notably in

@@ -3,7 +3,7 @@ title: 'Dealing with missing locales on remote hosts'
 uuid: a0c892a2-5f9a-44b1-8d6b-f7d07eebcfd4
 tags:
   - programming-shell
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 On my system, I happen to set `LANG` to `fr_FR.utf8` and `LC_MESSAGES`
@@ -28,7 +28,7 @@ fall back silently to `C`. However, Perl can be quite noisy:
 
 This is an incredibly annoying message. I don't understand why we
 still need to [bear it][221790]. [Perl documentation][perllocale] explains how
-to get rid of this message. The simplest way is to set `PERL_BADLANG`
+to get rid of this message. The simplest way is to set the `PERL_BADLANG`
 environment variable to 0. Problem solved.
 
     ::console
@@ -36,13 +36,13 @@ environment variable to 0. Problem solved.
     Hello
 
 Well, no. Keep reading. When you connect to a remote host with `ssh`,
-all your environment variables are thrown away, except ones defined
-in `AcceptEnv` directive in `/etc/ssh/sshd_config` file on the remote
+all your environment variables are thrown away, except the ones defined
+in the `AcceptEnv` directive in the `/etc/ssh/sshd_config` file on the remote
 host. On Debian, this directive defaults to `LANG LC_*`. This means
 that `PERL_BADLANG` will not be transmitted on the remote system. Back
 to square one.
 
-Since I cannot install my favourite locales on all hosts or fiddle
+Since I cannot install my favourite locales on all hosts or fiddle with
 environment variables on them, I use something like this in my
 `.zshrc`:
 
@@ -56,7 +56,7 @@ Unfortunately, on systems where my locales are present, I still
 fall back to the crappy `C` locale. I could just unset `LANG` and
 `LC_MESSAGES` to allow fallback to the proper default locale but if
 the remote system starts to speak Spanish, I will not be
-pleased. Moreover, the behavior of `C` locale (also known as `POSIX`
+pleased. Moreover, the behavior of the `C` locale (also known as `POSIX`
 locale) is undefined with characters not in the portable character
 set. From [IEEE Std 1003.1][locales]:
 

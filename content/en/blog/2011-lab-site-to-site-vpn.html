@@ -6,7 +6,7 @@ attachments:
   "https://github.com/vincentbernat/network-lab/tree/master/lab-s2s-vpn": "Git repository"
 tags:
   - network-vpn
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 The goal of this lab is to set up a site-to-site IPsec VPN. This lab is
@@ -89,7 +89,7 @@ network. Since we also need ECMP, we need at least BIRD 1.3.0.
 BIRD allows the definition of multiple routing tables. These tables
 are independent of the kernel routing tables. Each protocol will
 maintain its own set of routes and will allow us to export (or import)
-routes from one of the routing table maintained by BIRD. In our setup,
+routes from one of the routing tables maintained by BIRD. In our setup,
 we use four protocols and only one routing table (the default one).
 
 ![BIRD routing tables](self://media/images/vpn-lab-bird.svg "Route import/export between BIRD tables")
@@ -124,7 +124,7 @@ is the IP of the local VPN endpoint.
 The `ospf INTERNAL` protocol is the second OSPF instance. We import all
 routes from this protocol to the BIRD routing table. We also want to
 advertise the route to the remote site. This route is defined in the
-`static STATIC` protocol and imported into BIRD routing table.
+`static STATIC` protocol and imported into the BIRD routing table.
 
     protocol static STATIC {
        import all;
@@ -132,7 +132,7 @@ advertise the route to the remote site. This route is defined in the
        route 192.168.96.0/19 via "lo";
     }
 
-Therefore, `ospf INTERNAL` protocol export all routes originating from
+Therefore, `ospf INTERNAL` protocol exports all routes originating from
 the `static STATIC` protocol. This is done using filters:
 
     protocol ospf INTERNAL {
@@ -220,7 +220,7 @@ ECMP with BIRD. It could be completed:
    to have a single gateway and not use a routing protocol.
  - Because of the use of static routes instead of BGP, there is
    nothing to detect a VPN failure (which may be problematic if we
-   set up a redundant VPN). Some VPN are able to invalidate a route
+   set up a redundant VPN). Some VPNs are able to invalidate a route
    when the associated VPN is down. This is not our case. Moreover,
    there may be some duplication in routing. This is not the case here
    because each site has its own internal network.

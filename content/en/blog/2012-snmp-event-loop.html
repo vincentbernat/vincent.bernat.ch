@@ -5,7 +5,7 @@ tags:
   - network-monitoring
   - programming-c
   - programming-python
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 _Net-⁠SNMP_ comes with its own [event loop][] based on the `select()`
@@ -52,7 +52,7 @@ Here is a typical use of `select()` (adapted from [Quagga][]):
         thread_process_fd (&writefd);
       }
 
-`thread_process_fd (fds)` function iterates on each file descriptor
+The `thread_process_fd (fds)` function iterates on each file descriptor
 `fd` and executes the appropriate action if `FD_ISSET (fds, fd)` is
 true.
 
@@ -125,12 +125,12 @@ the code for a manager is the same:
 With a third-party event loop, you do not have access to the `select()`
 system call anymore. Therefore, you cannot alter it with
 `snmp_select_info()`. Instead, at each iteration of the loop, a list
-of SNMP related file descriptors is kept up-to-date with the help of
+of SNMP-related file descriptors is kept up to date with the help of
 `snmp_select_info()`: new ones are added and old ones are removed.
 
 ## libevent
 
-Let's assume that `snmp_fds` is the list of current SNMP related
+Let's assume that `snmp_fds` is the list of current SNMP-related
 events.[^base] A function `levent_snmp_update()` calls
 `snmp_select_info()` to update this list. Here is a partial
 implementation (error handling removed and some declarations omitted,
@@ -217,7 +217,7 @@ Here is how the two callbacks are defined:
 
 ## Twisted reactor
 
-As a second example, here is how to integrate _Net-⁠SNMP_ into
+As a second example, here is how to integrate _Net-⁠SNMP_ into the
 [Twisted][] reactor. _Twisted_ is an event-driven network programming
 framework written in Python. It does not come with support for
 SNMP.[^twistedsnmp] Because of the language mismatch, the integration
@@ -232,7 +232,7 @@ of _Net-⁠SNMP_ in _Twisted_ needs to be done using a C extension or the
 
 [^ffi]: Nowadays, it should be done with [CFFI](https://cffi.readthedocs.io/en/latest/).
 
-_Twisted_ event loop is called a reactor. Like for _libevent_, events
+The _Twisted_ event loop is called a reactor. Like for _libevent_, events
 need to be registered. It is possible to register file-descriptor-like
 objects using a class implementing a handful of methods. Here is the
 implementation of such a class (adapted from _PyNet-⁠SNMP_, a subproject
@@ -252,8 +252,8 @@ of [Zenoss][] using the `ctypes` module):
         def fileno(self):
             return self.fd
 
-Like for _libevent_, we have a function to update the list of SNMP
-related events (stored as a mapping between file descriptors and
+Like for _libevent_, we have a function to update the list of SNMP-related
+events (stored as a mapping between file descriptors and
 `SnmpReader` instances):
 
     ::python2
@@ -285,7 +285,7 @@ related events (stored as a mapping between file descriptors and
 
 Contrary to _libevent_, we cannot alter the main loop to call
 `updateReactor()` at each iteration. Therefore, it *must* be called
-after each SNMP related function.
+after each SNMP-related function.
 
 For another example, have a look at
 [my equivalent implementation as a C extension](https://github.com/vincentbernat/QCss-3/blob/ceb6520305fc7307891173b7bc211f06bcc85ed1/qcss3/collector/snmp.c#L75-L174).
@@ -296,8 +296,8 @@ For another example, have a look at
 
 Integrating _Net-⁠SNMP_ into an event-based program is not risk-free. I
 have written a fairly comprehensive article on the
-[lack of asynchronicity in _Net-⁠SNMP_ AgentX protocol implementation][lack]. I
-urge you to read it if you want to integrate a SNMP subagent into an
+[lack of asynchronicity in the _Net-⁠SNMP_ AgentX protocol implementation][lack]. I
+urge you to read it if you want to integrate an SNMP subagent into an
 existing program.
 
 On the _manager side_, you will get similar drawbacks when using
@@ -328,7 +328,7 @@ file descriptor greater than 1024, you will not be able to use
 
 Starting from _Net-⁠SNMP_ 5.5, you can use `snmp_select_info2()` and
 `snmp_read2()` instead of `snmp_select_info()` and `snmp_read()`. They
-use the `netsnmp_large_fd_set`.
+use the `netsnmp_large_fd_set` type.
 
 If you want to keep compatibility with _Net-⁠SNMP_ 5.4, here is another
 twist. The `fd_set` type is usually a fixed-size array of long
@@ -360,7 +360,7 @@ way is to allocate your own array of long integers and cast it to
 
 ## Threads
 
-_Net-⁠SNMP_ provides two API:
+_Net-⁠SNMP_ provides two APIs:
 
  - the traditional session API which is not thread-safe and
  - the single session API.

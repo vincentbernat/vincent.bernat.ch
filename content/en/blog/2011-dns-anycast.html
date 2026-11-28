@@ -7,7 +7,7 @@ attachments:
 tags:
   - network-dns
   - network-bgp
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 In a recently published article, Paul Vixie, past author and
@@ -43,7 +43,7 @@ address.
 
 ISC, which maintains BIND, operates the "F" root domain server, one of
 the 13 Internet [root name servers][rootservers]. This server is
-queried by using `192.5.5.241` IPv4 anycast address or
+queried by using the `192.5.5.241` IPv4 anycast address or the
 `2001:500:2f::f` IPv6 anycast address. ISC has published a
 [document explaining how anycast works][anycast]. Several nodes around
 the globe announce the same subnet using BGP. When one router running
@@ -98,15 +98,15 @@ you can use `debootstrap` to create a working system:
 
 We are running a lot of UML guests in this lab. We assign 64 MiB to
 each host. UML guests do not use host memory until they need it but
-because of cache subsystem, you can expect that each guest will use
+because of the cache subsystem, you can expect that each guest will use
 64 MiB of memory. This means that you need about 2 GiB of RAM to run
 this lab. Moreover, each guest will create a file representing its
 memory. Therefore, you need about 2 GiB of free space in `/tmp` too.
 
 Routers are named after their AS number. The router of AS 64652 is
-just `64652`. `Paris`, `NewYork` and `Tokyo` are the exception.
+just `64652`. `Paris`, `NewYork` and `Tokyo` are the exceptions.
 
-The lab will use only one switch but we will use VLAN to create
+The lab will use only one switch but we will use VLANs to create
 several L2 networks. Each link in our schema is an L2 network. Each
 link will get its own L3 network. These networks are prefixed with
 `2001:db8:ffff:`. Leaf AS have their own L3 network `2001:db8:X::/48`
@@ -120,9 +120,9 @@ AS 64600 is some kind of Tier-1 transit network (like
 Paris, New York and Tokyo. AS 64650 is a European regional transit
 network, AS 64640 is an East Asian regional transit network and AS
 64610, 64620 and 64630 are North American regional transit networks which are
-peering each other. Other leaf AS are local ISP.
+peering with each other. Other leaf AS are local ISPs.
 
-This is not really what Internet looks like but shaping our lab like a
+This is not really what the Internet looks like but shaping our lab like a
 tree allows us to not deal with a lot of BGP stuff: we ensure that the
 shortest path (in number of BGP hops) from one client to one server is
 the best path. Each BGP router will get a basic BGP configuration
@@ -237,7 +237,7 @@ torn down and packets from `C1` to `G2` will take a new path:
 ## Setting up anycast DNS
 
 Our anycast DNS service has three nodes. Two global ones, located in
-Europe and North America and one local one targeted at customers of
+Europe and North America, and one local one targeted at customers of
 AS 64620 only. The IP address of this anycast DNS server is
 `2001:db8:aaaa::53/48`. We assign this address to `G1`, `G2` and
 `L1`. We also assign `2001:db8:aaaa::1/48` to `64651`, `64612` and
@@ -305,12 +305,12 @@ how to handle it. However, we hit here some limitations of BIRD:
   confederation. This is exactly what we need but BIRD does not
   support confederations.
 
-  2. BIRD first selects the best route to export then apply
-  filtering. This means that even if `64620` knows non-filtered route
+  2. BIRD first selects the best route to export then applies
+  filtering. This means that even if `64620` knows a non-filtered route
   to `2001:db8:aaaa::/48`, it will select the route to `L1`, filter it
   out and export nothing to `64622`.
 
-Therefore, we need to fallback to ask BIRD to *not* export the route to
+Therefore, we need to fall back to asking BIRD to *not* export the route to
 AS 64600, 64610 and 64630 on `64620`. We could use a special community
 to filter out the route but we keep it simple and just filter the
 route directly.
@@ -344,7 +344,7 @@ Anycast can be used to serve HTTP requests too. This is less commonly
 used because your connection may be rerouted to another node while it
 is still running. This is not a problem with DNS because there is no
 connection (you send a query, you receive an answer). There are at
-least two CDN ([MaxCDN][maxcdn] and [CacheFly][cachefly]) which use
+least two CDNs ([MaxCDN][maxcdn] and [CacheFly][cachefly]) which use
 anycast to ensure low roundtrip time and very high reliability.
 
 Setting up an HTTP server with an anycast address is no different than

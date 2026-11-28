@@ -5,7 +5,7 @@ cover: lanco-top.png
 tags:
   - linux
   - outdated
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 !!! "Update (2021-07)"
@@ -33,7 +33,7 @@ operated may need frequent restarts. Even if it is possible to
 re-execute a daemon while keeping its children, like
 [stateful re-exec support in _Upstart_][], this is quite difficult:
 internal state should be serialized and restored. Part of this state
-can be contained into a third-party library.
+can be contained in a third-party library.
 
 While [Upstart][] or [systemd][] seemed to be good candidates for this
 purpose, I didn't find a straightforward way to run arbitrary tasks
@@ -42,15 +42,15 @@ without any privilege.[^user]
 [^user]:
     Both _systemd_ and _Upstart_ are difficult to run without
     being PID 1 and without being _root_. They both support user
-    sessions but this requires to use them as PID 1 as well. I
+    sessions but this requires using them as PID 1 as well. I
     discovered later that [runit][] would have been a good fit:
-    it does not require to be PID 1, it does not need to be run
+    it does not require being PID 1, it does not need to be run
     as _root_ and the service directory can be specified by an
     environment variable. It could have been tweaked to meet the
     above requirements.
 
 Here comes [lanĉo][].[^name] It is a very simple task launcher. It can
-run any tasks, stop them and check if they are still running. It
+run any task, stop them and check if they are still running. It
 leverages [cgroups][] in recent Linux kernels and avoids the use of
 any daemon.
 
@@ -150,7 +150,7 @@ parameters.
 
 Let's start with the hierarchical stuff first. To create a new
 hierarchy, you have to mount the `cgroup` filesystem on some empty
-directory. Usually, _cgroups_ hierarchies are setup in
+directory. Usually, _cgroups_ hierarchies are set up in
 `/sys/fs/cgroups` which is a `tmpfs` filesystem:
 
     ::console
@@ -213,7 +213,7 @@ _cgroup_ so it can be tracked properly.
 
 A _subsystem_ makes use of the task grouping provided by _cgroups_ to
 assign resources to a set of tasks. Each available subsystem can only
-be in one hierarchy, so the usual way to setup things is to assign a
+be in one hierarchy, so the usual way to set up things is to assign a
 hierarchy for each subsystem.[^cpu]
 
 [^cpu]:
@@ -248,11 +248,11 @@ tasks and the three remaining ones to _nginx_:
     > done
 
 The first `mount` is not needed if something else (like _systemd_) has
-setup the appropriate subsystem. Now, even if some system process is
+set up the appropriate subsystem. Now, even if some system process is
 going crazy, it won't affect the performance of your webserver.
 
-The kernel comes with a [more complete documentation][cgroups.txt] if
-you need additional details on _cgroups_. There are high level tools
+The kernel comes with [more complete documentation][cgroups.txt] if
+you need additional details on _cgroups_. There are high-level tools
 to manipulate them, like the tools provided by [libcg][], but they are
 currently quite buggy and invasive.
 
@@ -263,7 +263,7 @@ Here are the features used by _lanĉo_:
  - For each namespace, a specific named hierarchy is created.
  - By setting the appropriate permissions on the hierarchy, an
    unprivileged user can create subgroups.
- - Each submitted task has its own sub-group for tracking purpose.
+ - Each submitted task has its own sub-group for tracking purposes.
  - Actions can be executed when a task terminates by using the
    _release agent_ mechanism.[^agent]
  - The `cpuacct` subsystem is used to track CPU usage: a group is

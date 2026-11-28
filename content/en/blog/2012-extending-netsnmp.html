@@ -7,7 +7,7 @@ tags:
   - network-monitoring
   - programming-c
   - programming-python
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 SNMP stands for [Simple Network Management Protocol][snmp]. It allows
@@ -23,7 +23,7 @@ extend it. Which ones?
 
 !!! "TL;DR"
     In my opinion, extending Net-⁠SNMP should be done with either of these
-    methods: using `extend` directive, using `pass_persist` directive, and using
+    methods: using `extend` directive, using `pass_persist` directive, or using
     AgentX protocol.
 
 [TOC]
@@ -54,7 +54,7 @@ SET
 Since such an OID may be difficult to handle by humans, available
 variables are described by a [MIB][mib] module which is a file that
 should be parsed to get a mapping between OID and variable names and
-types. For example, the above OID can also be referred as
+types. For example, the above OID can also be referred to as
 `IF-MIB::ifName.2`. These MIB modules are described using a subset of
 [ASN.1][asn1] defined in [RFC 2578][rfc2578].
 
@@ -271,7 +271,7 @@ directive:
  - Unless you have a recent version of Net-⁠SNMP, 64-bit types are
    converted to 32-bit equivalents. The counters may overflow quickly.
  - While handling a request, you are not allowed to pause (for
-   example, to fetch a remote information): the agent would become
+   example, to fetch remote information): the agent would become
    unresponsive. If you need slow-to-get data or data from the agent,
    grab them in a separate thread and ensure you have them
    beforehand.
@@ -402,8 +402,8 @@ version[^strip] of what has been modified:
 
 See? It is pretty easy. I have only enumerated all the objects I
 wanted to expose. I didn't even have to convert statistics names to an
-OID, `mib2c` built a `ethtoolStatTable_indexes_set()` for this
-purpose. OpenHPI project provides an
+OID, `mib2c` built an `ethtoolStatTable_indexes_set()` for this
+purpose. OpenHPI project provides
 [extensive documentation to write a sub-agent][subagent-manual] this
 way.
 
@@ -515,14 +515,14 @@ Here are three projects using this API to provide SNMP support:
 
  - [Keepalived][keepalived] is a VRRP daemon and a monitoring daemon
    for LVS clusters. I have
-   [added a complete SNMP support][keepalived-snmp]. The most
+   [added complete SNMP support][keepalived-snmp]. The most
    interesting files are [`core/snmp.c`][keepalived-snmp-core],
    [`check/check_snmp.c`][keepalived-snmp-check] and
    [`vrrp/vrrp_snmp.c`][keepalived-snmp-vrrp]. It features a tight
    integration into Keepalived event loop that should be reusable by
    other projects. It includes read-only support of all data
    structures (configuration, state and statistics), ability to send
-   traps on events and a write support for some values.
+   traps on events and write support for some values.
 
  - [lldpd][lldpd] is an implementation of 802.1AB (LLDP) which is a
    protocol allowing an equipment to advertise itself to its neighbors

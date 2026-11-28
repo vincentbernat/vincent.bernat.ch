@@ -9,7 +9,7 @@ tags:
   - network
   - linux
   - outdated
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 !!! "Deprecation notice"
@@ -66,7 +66,7 @@ trivial, several questions need to be answered:
 [^martian]:
     Martian addresses are addresses that cannot be used as a
     source address, either because they are reserved for
-    special-use (like a multicast address) or because of the
+    special use (like a multicast address) or because of the
     use of *reverse path filtering* which checks if a packet
     received on one interface would be answered on the same
     interface, as defined in [RFC 3704][rfc3704]. This feature
@@ -114,7 +114,7 @@ Once an entry has been added to the route cache, there are several
 ways to remove it. Most entries are removed by the
 [garbage collector][gc] which will scan the route cache and remove
 invalid and older entries. It will be triggered when the route cache
-is full or at regular interval, once a certain threshold has been met.
+is full or at regular intervals, once a certain threshold has been met.
 
 ## Available knobs
 
@@ -156,7 +156,7 @@ You may find documentation about these obsolete *sysctl* values:
 
  - `net.ipv4.route.secret_interval` has been
    [removed in Linux 2.6.35][secret]; it was used to trigger an
-   asynchronous flush at fixed interval to avoid to fill the cache.
+   asynchronous flush at fixed intervals to avoid filling the cache.
  - `net.ipv4.route.gc_interval` has been
    [removed in Linux 2.6.38][gcinterval]. It is still present until
    Linux 3.2 but has no effect. It was used to trigger an asynchronous
@@ -166,8 +166,8 @@ You may find documentation about these obsolete *sysctl* values:
 !!! "Update (2011-12)"
     `net.ipv4.route.gc_interval` [is back for Linux 3.2][gcinterval2]. It is
     still needed to avoid exhausting the neighbour cache because it allows one
-    to cleanup the cache periodically and not only above a given threshold. Keep
-    it to its default value of 60.
+    to clean up the cache periodically and not only above a given threshold. Keep
+    it at its default value of 60.
 
 ## Statistics & monitoring
 
@@ -230,9 +230,9 @@ second:
 `net.ipv4.route.gc_thresh`. Therefore, the garbage collector was
 requested to be run when the number of entries goes above this
 level. Because the cache is not full, it is only really run twice per
-seconds (the value of `net.ipv4.route.gc_interval_ms` is
+second (the value of `net.ipv4.route.gc_interval_ms` is
 500). `net.ipv4.route.gc_elasticity` is set to 3. This explains why
-the garbage collector is aggressive when the number of entries reached
+the garbage collector is aggressive when the number of entries reaches
 3,145,728.
 
 As you can see, the efficiency is near 100% all the time. The
@@ -276,7 +276,7 @@ that, you could increase the cache size.
 
 If you want to double the number of entries, double
 `net.ipv4.route.max_size`, `net.ipv4.route.gc_thresh` and
-`rhash_entries` but keep `net.ipv4.route.gc_elasticity` to 8.
+`rhash_entries` but keep `net.ipv4.route.gc_elasticity` at 8.
 
 For the garbage collector to be efficient, the route cache should not
 be filled too fast. The garbage collector should be able to cope with
@@ -304,12 +304,12 @@ added to the cache and the number of entries is superior to
 `net.ipv4.route.gc_thresh`. It is implemented in
 [`rt_garbage_collect()` function][rtgarbagecollect]. It will do
 nothing if it has been called less than
-`net.ipv4.route.gc_interval_ms` milliseconds and the cache is not full
+`net.ipv4.route.gc_interval_ms` milliseconds ago and the cache is not full
 (more than `net.ipv4.route.max_size` entries).
 
 ## Setting a goal
 
-The garbage collector will first assess the situation. It will look how
+The garbage collector will first assess the situation. It will look at how
 the number of entries currently in the cache compares to the product
 of `rhash_entries` and `net.ipv4.route.gc_elasticity`:
 
@@ -331,14 +331,14 @@ per second with `rhash_entries` equal to 262,144 and
 `net.ipv4.route.gc_threshold` is met, the garbage collector has almost
 no effect. However, when the number of entries reaches 2,097,152, the
 garbage collector sets its goal to 262,144. From this point, the number
-of entries oscillates around 2 millions entries.
+of entries oscillates around 2 million entries.
 
 On the second plot, `rhash_entries` is now equal to 1,048,576 but
 `net.ipv4.route.gc_elasticity` has been set to 2. Therefore, the
-aggressive part of the garbage collector kicks at the same threshold
+aggressive part of the garbage collector kicks in at the same threshold
 as for the previous plot. However, its goal is now four times larger
 and the oscillations have a larger amplitude. The fact that the
-aggressive part of the garbage collector kicks less often is nullified
+aggressive part of the garbage collector kicks in less often is nullified
 by the fact that it needs to remove more entries each time. Because of
 the slight impact on cache efficiency, it seems better to keep
 `net.ipv4.route.gc_elasticity` around 8, or 4 if we want to keep
@@ -355,7 +355,7 @@ interact, let's look at `net.ipv4.route.gc_timeout`. Once the garbage
 collector has set its goal and if it is positive, it needs to choose
 which entries to remove from the cache.
 
-It walks the hash table from the position of its last run and remove
+It walks the hash table from the position of its last run and removes
 entries until its goal is met. If the entry is not current anymore
 (for example, the network interface associated to it has changed its
 IP configuration), it is removed. Otherwise, the system looks at the
@@ -376,7 +376,7 @@ aggressive behavior, it will keep being aggressive for a few cycles
 (a bit less for each cycle).
 
 With a very large value of `net.ipv4.route.gc_timeout`, the garbage
-collector will have a hard time to find entries to expire. It will
+collector will have a hard time finding entries to expire. It will
 need to do several passes until it is able to expire some entries. On
 the other hand, if you choose a very small value, the garbage
 collector may remove entries that were just added, even if there are
@@ -389,12 +389,12 @@ been removed (and was never really used) and asynchronous cleanup
 (`rt_periodic_timer`) does not exist anymore.
 
 !!! "Update (2011-12)"
-    As stated earlier, `net.ipv4.route.gc_interval` has been [reinstantiated in
+    As stated earlier, `net.ipv4.route.gc_interval` has been [reinstated in
     Linux 3.2][gcinterval2]. The cleanup is a bit different from what is done by
     the garbage collector but has some similarities.
 
-    It is run every `net.ipv4.route.gc_interval` seconds (even when there is
-    less than `net.ipv4.route.gc_threshold` entries). It will set a goal
+    It is run every `net.ipv4.route.gc_interval` seconds (even when there are
+    fewer than `net.ipv4.route.gc_threshold` entries). It will set a goal
     proportional to `net.ipv4.route.gc_interval` and inversely proportional to
     `net.ipv4.route.gc_timeout`. It cannot be greater than `rhash_entries`. If
     `net.ipv4.route.gc_interval` and `net.ipv4.route.gc_timeout` are equal, the
@@ -431,7 +431,7 @@ of `net.ipv4.route.gc_elasticity` and `rhash_entries` while
 Linux exposes several interesting metrics related to the route
 cache. Monitoring them allows one to watch the efficiency of the
 route cache and may uncover some anomalies (garbage collector
-running too often, difficulty to remove routes from the cache, ...).
+running too often, difficulty removing routes from the cache, ...).
 
 The route cache subsystem still evolves and some old behaviors have
 been dismissed. The best documentation is, unfortunately, still the

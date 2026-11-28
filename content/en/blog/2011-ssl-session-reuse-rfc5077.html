@@ -6,7 +6,7 @@ attachments:
   "https://github.com/vincentbernat/rfc5077": Git repository with related tools
 tags:
   - network-tls
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 Session reuse is one of the most important mechanisms to [improve TLS
@@ -50,12 +50,12 @@ Two mechanisms can be used to accomplish an abbreviated handshake:
 1. When the server sends the "Server Hello" message, it can include a
    **session identifier**. The client should store it and present it
    in the "Client Hello" message of the next session. If the server
-   finds the corresponding session in its cache and accepts to resume
+   finds the corresponding session in its cache and agrees to resume
    the session, it will send back the same session identifier and will
    continue with the abbreviated TLS handshake. Otherwise, it will
    issue a new session identifier and switch to a full handshake. This
    mechanism is detailed in [RFC 5246][rfc5246]. It is the most common
-   mechanism because it exists since earlier versions of TLS.
+   mechanism because it has existed since earlier versions of TLS.
 
 2. In the last exchange of a full TLS handshake, the server can
    include a "New Session Ticket" message (not represented in the
@@ -83,18 +83,18 @@ when requests are load-balanced across servers.
 
 # Browser support
 
-Session identifiers are part of TLS and are therefore supported for a
+Session identifiers are part of TLS and have therefore been supported for a
 long time by clients and servers. <del>However, session tickets are an
 optional TLS extension and therefore, the support is not as widespread
 as for session identifiers.</del> Support for tickets was added in
 [OpenSSL][openssl] 0.9.8f (October 2007). In [GnuTLS][gnutls], this is
 version 2.9.3 (August 2009). For [NSS][nss], the set of libraries
 behind most browsers, support of RFC 5077 is in version 3.12 (June
-2008). For [Schannel][schannel], Microsoft implementation of TLS,
+2008). For [Schannel][schannel], Microsoft's implementation of TLS,
 support was added in Windows 8.1 and Windows 2012 R2.
 
 To check if a browser supports session resume without and with
-tickets, I have written a [web server][rfc5077-server] listening to
+tickets, I have written a [web server][rfc5077-server] listening on
 several ports with different configurations (session cache disabled or
 enabled, ticket support disabled or enabled). With the help of some
 JavaScript, it is possible to interact with this server to determine
@@ -104,7 +104,7 @@ what kind of session resume a browser supports.
 
 It is difficult to get extensive results this way since you need to
 install a lot of browsers to get something valuable. Surprisingly,
-Android 2.3.4 browser (as shipped by Cyanogen Mod) does not support
+the Android 2.3.4 browser (as shipped by Cyanogen Mod) does not support
 any session resume.
 
 Another way to check if a browser supports session resume is to use a
@@ -132,7 +132,7 @@ browser).
 # Web server support
 
 There is no unique recipe to configure a web server to handle
-appropriately and efficiently session resume. Here are some general
+session resume appropriately and efficiently. Here are some general
 directions:
 
 - if the web server uses multiple processes, you need to configure a
@@ -141,7 +141,7 @@ directions:
 - if you use local load-balancing, one easy way to avoid any problem
   is to ensure that one IP is mapped to one server (either
   statically with hashing or dynamically with a stick table); if your
-  load-balancer understands TLS, you can also use session identifier
+  load-balancer understands TLS, you can also use session identifiers
   (and disable tickets[^1]) to build a stick
   table;
 - if you do not want to apply the previous advice, you need to share
@@ -172,7 +172,7 @@ resume. You need a session cache.
 set up a shared session cache with `SSLSessionCache` but the
 memcached-enabled session cache is [available only in the development
 branch][modssl-memcached]. You can also get one by switching to
-[mod_gnutls][modgnutls] backend. The cache is enabled with
+the [mod_gnutls][modgnutls] backend. The cache is enabled with
 `GnuTLSCache`. In this case, do not enable tickets because they cannot
 be shared.
 
@@ -264,7 +264,7 @@ each IP without and with tickets. For each IP, the last four TLS
 connections should always reuse the first TLS session. Here, Twitter
 web servers seem properly configured: for each IP, session resume is
 successful. Their web servers do not support tickets or they may have
-disabled it because they share the session cache between servers
+disabled them because they share the session cache between servers
 inside the same pool.
 
 *[SSL]: Secure Sockets Layer

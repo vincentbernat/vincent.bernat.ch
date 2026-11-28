@@ -4,11 +4,11 @@ uuid: 39d2a95d-2977-4915-b0b9-e37806da8c6e
 cover: why-lldp@2x.png
 tags:
   - programming-c
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 A few weeks ago, a new version of [lldpd][], an 802.1AB (aka LLDP)
-implementation for various Unices, has been released.
+implementation for various Unices, was released.
 
 [LLDP][] is an industry standard protocol designed to supplant
 proprietary Link-Layer protocols such as EDP or CDP. The goal of LLDP
@@ -16,7 +16,7 @@ is to provide an inter-vendor compatible mechanism to deliver
 Link-Layer notifications to adjacent network devices.
 
 In short, LLDP allows you to know exactly on which port is a server
-(and reciprocally). To illustrate its use, I have made a [xkcd][]-like
+(and reciprocally). To illustrate its use, I have made an [xkcd][]-like
 strip:
 
 ![xkcd-like strip for the use of LLDP](self://media/images/why-lldp@2x.png "Why use LLDP?")
@@ -35,7 +35,7 @@ latest major release one year ago. Lots of C stuff ahead!
     save the version from git into `.dist-version` and use this file if it
     exists. This allows one to rebuild `./configure` from the published tarball
     without losing the version. This also handles [Thorsten Glaser's
-    critic][tg]. Then, include `CHANGELOG` in `DISTCLEANFILES` variable. Since
+    critique][tg]. Then, include `CHANGELOG` in `DISTCLEANFILES` variable. Since
     this is a better solution, I have [adopted][] the appropriate lines of code
     from _libbsd_. The two following sections are partly technically outdated.
 
@@ -71,7 +71,7 @@ will be a date. Don't do that.
 ## Automated changelog
 
 Generating the changelog from git is a common practice. I had some
-difficulties to make it right. Here is my attempt (I am using
+difficulties making it right. Here is my attempt (I am using
 `automake`):
 
     ::make
@@ -252,7 +252,7 @@ macros:
     MARSHAL_SUBTQ(lldpd_chassis, lldpd_mgmt, c_mgmt)
     MARSHAL_END;
 
-Only pointers need to be annotated. The remaining of the structure can
+Only pointers need to be annotated. The remainder of the structure can
 be serialized with just `memcpy()`.[^uint16t] I think there is still
 room for improvement. It should be possible to add annotations inside
 the structure and avoid some duplication. Or maybe, using a
@@ -269,7 +269,7 @@ In _lldpd_ 0.5.7, there are two possible entry points to interact
 with the daemon:
 
  1. Through SNMP support. Only information available in [LLDP-MIB][]
-    are exported. Therefore, implementation-specific values are
+    is exported. Therefore, implementation-specific values are
     not available. Moreover, SNMP support is currently read-only.
  2. Through `lldpctl`. Thanks to a contribution from Andreas
     Hofmeister, the output can be requested to be formatted as an XML
@@ -294,7 +294,7 @@ using it. I have followed these directions:[^library]
    accept integer input as string, provide easy iterators, ...
  - Asynchronous API for input/output. The library delegates reading
    and writing by calling user-provided functions. These functions can
-   yield their effects. In this case, the user has to callback the
+   yield their effects. In this case, the user has to call back the
    library when data is available for reading or writing. It is
    therefore possible to integrate the library with any existing
    event-loop. A thin synchronous layer is provided on top of this
@@ -430,7 +430,7 @@ is simple enough yet powerful enough to cover all needed cases.
 When faced with a CLI, we usually expect some perks like completion,
 history handling and help. The most used library to provide such
 features is the [GNU Readline Library][]. Because this is a GPL
-library, I have first searched an alternative. There are several of
+library, I have first searched for an alternative. There are several of
 them:
 
  - [NetBSD Editline library][] (`libedit`).
@@ -447,7 +447,7 @@ first version of the CLI with this API.[^libeditapi]
 [^libeditapi]:
     Tokenization is not the only advantage of `libedit`
     native API. The API is also cleaner, does not have a
-    global state and has a better documentation. All the
+    global state and has better documentation. All the
     implementations are also BSD licensed.
 
 Unfortunately, I noticed later this library is not very common in the
@@ -470,7 +470,7 @@ limited myself to:
  - `rl_line_buffer`, and `rl_point`.
 
 Unfortunately, the various `libedit` libraries have a noop for
-`rl_bind_key()`. Therefore, completion and online help is not
+`rl_bind_key()`. Therefore, completion and online help are not
 available with them. I have noticed that most BSD come with _GNU
 Readline_ library preinstalled, so it could be considered as a system
 library. Nonetheless, linking with `libedit` to avoid licensing issues
@@ -485,7 +485,7 @@ Previously, the list of interfaces was retrieved through
 `getifaddrs()`. _lldpd_ is now using directly [Netlink][] on
 Linux. This is not a big change since the _GNU C Library_ already uses
 it to implement `getifaddrs()` and additional information, like VLAN,
-are still retrieved through `ioctl()` or _sysfs_. However, _lldpd_
+is still retrieved through `ioctl()` or _sysfs_. However, _lldpd_
 now gets notified when a change happens and updates all interfaces in
 the next second.
 
@@ -498,7 +498,7 @@ some advanced bits. Why?
     availability in major distributions is scarce. It is not available
     in Debian Squeeze but will be available in Debian Wheezy. Like
     _libevent_, I could circumvent this problem by shipping the
-    library with _lldpd_ and use it when no suitable system
+    library with _lldpd_ and using it when no suitable system
     alternative is available. But...
 
  2. _libnl_ is licensed under LGPL 2.1. This makes static linking
@@ -582,7 +582,7 @@ Many distributions propose [Upstart][] and [systemd][] as a
 replacement or an alternative for the classic SysV init. Like most
 daemons, _lldpd_ detaches itself from the terminal and runs in the
 background, by forking twice, once it is ready (for _lldpd_, this just
-means we have setup the control socket). While both _Upstart_ and
+means we have set up the control socket). While both _Upstart_ and
 _systemd_ can accommodate daemons that behave like this, it is
 recommended not to fork. How to advertise readiness in this case?
 
@@ -668,7 +668,7 @@ A good case is `linux/ethtool.h`:
 
  - It can just be absent.
  - It can use `u8`, `u16` types which are kernel-only types. To work
-   around this issue, [type munging][] can be setup.
+   around this issue, [type munging][] can be set up.
  - It can miss some definition, like `SPEED_10000`. In this case, you
    either define the missing bits and find yourself with a long copy
    of the original header interleaved with `#ifdef` or conditionally

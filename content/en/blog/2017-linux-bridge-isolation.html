@@ -9,7 +9,7 @@ tags:
   - network
   - linux
   - security
-ai-usage: Grammatical edits (Claude Opus 4.6)
+ai-usage: Grammatical edits (Claude Opus 5.5)
 ---
 
 !!! "TL;DR"
@@ -32,11 +32,11 @@ running three **virtual hosts**. Each virtual host is attached to the
 has two physical network interfaces:
 
  - `eth0` is attached to a **public network** providing various services
-   for the virtual hosts (DHCP, DNS, NTP, routers to Internet, ...). It is
+   for the virtual hosts (DHCP, DNS, NTP, routers to the Internet, ...). It is
    also part of the `br0` bridge.
  - `eth1` is attached to an **infrastructure network** providing
    various services to the hypervisor (DNS, NTP, configuration
-   management, routers to Internet, ...). It is **not** part of the
+   management, routers to the Internet, ...). It is **not** part of the
    `br0` bridge.
 
 ![Typical use of Linux bridging with virtual machines](self://media/images/isolated-bridge-v3.svg "Typical use of Linux bridging on a hypervisor with virtual hosts")
@@ -44,7 +44,7 @@ has two physical network interfaces:
 The main expectation of such a setup is that while the virtual hosts
 should be able to use resources from the public network, they should
 **not be able to access resources from the infrastructure network**
-(including resources hosted on the hypervisor itself, like a SSH
+(including resources hosted on the hypervisor itself, like an SSH
 server). In other words, we expect total isolation between the green
 domain and the purple one.
 
@@ -198,7 +198,7 @@ address check can be circumvented by using the broadcast MAC address.
 The four following fixes will indistinctly drop IPv4, ARP, and IPv6
 packets.
 
-### Using VLAN-aware bridge
+### Using a VLAN-aware bridge
 
 Linux 3.9 introduced the ability to use VLAN filtering on bridge
 ports. This can be used to prevent any local traffic:[^older]
@@ -278,7 +278,7 @@ This is the third most efficient method but is more convenient than
 the previous one for a very tiny additional overhead.
 
 !!! "Update (2020-01)"
-    Since [Linux 4.2][], it is possible to use *Netfilter* to setup the ingress
+    Since [Linux 4.2][], it is possible to use *Netfilter* to set up the ingress
     policy with the same efficiency. This can be done through [nftables][]:
 
         ::console
@@ -306,7 +306,7 @@ known to be inefficient.
 ### Using namespaces
 
 Isolation can also be obtained by moving all the bridged interfaces
-into a dedicated network namespace and configure the bridge inside this
+into a dedicated network namespace and configuring the bridge inside this
 namespace:
 
     ::console
@@ -357,7 +357,7 @@ first step of the ARP handler.
     # arptables -A INPUT -i br0 -j DROP
 
 Another way is to set `arp_ignore` to 2 for the given interface. The
-kernel will only answer to ARP requests whose target IP address is
+kernel will only answer ARP requests whose target IP address is
 configured on the incoming interface. Since the bridge interface
 doesn't have an IP address, no ARP requests will be answered.
 
@@ -435,9 +435,9 @@ rule.
 # About the example
 
 In the above example, the virtual host gets ICMP replies because they
-are routed through the infrastructure network to Internet (e.g. the
+are routed through the infrastructure network to the Internet (e.g. the
 hypervisor has a default gateway which also acts as a NAT router to
-Internet). This may not be the case.
+the Internet). This may not be the case.
 
 If you want to check if you are "vulnerable" despite not getting an
 ICMP reply, look at the guest neighbor table to check if you got an
