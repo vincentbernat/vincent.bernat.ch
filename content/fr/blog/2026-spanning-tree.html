@@ -39,7 +39,7 @@ un café. Vous pourriez ajouter des câbles supplémentaires, mais vous
 provoqueriez alors une tempête de diffusion : des paquets Ethernet qui tournent
 en boucle et se multiplient jusqu'à saturation.
 
-C'est là qu'intervient le *spanning tree protocol* (STP). STP bloque le trafic
+C'est là qu'intervient le *spanning tree protocol*{lang=en} (STP). STP bloque le trafic
 sur un sous-ensemble des câbles pour ne laisser qu'un arbre sans boucle. Quand
 Gaston récidive, STP reconstruit l'arbre en une seconde, ce qui laisse à Nono,
 votre unique renfort technique, le temps de rebrancher le câble[^sprites]. Jugez
@@ -150,11 +150,11 @@ C3 -- Mia hazard=0 C3:edge
 
 # Les bases
 
-Conçu dans les années 80, le *spanning tree protocol* a donné naissance à une
+Conçu dans les années 80, le *spanning tree protocol*{lang=en} a donné naissance à une
 déclinaison « rapide » (RSTP) et à une variante « compatible VLAN »
 (MSTP)[^history]. Tout ingénieur réseau sensé sait qu'il existe de meilleures
 solutions, comme [BGP EVPN VXLAN][]. Pourtant, puisque n'importe quel
-commutateur le parle, le vénérable *spanning tree protocol* n'a pas dit son
+commutateur le parle, le vénérable *spanning tree protocol*{lang=en} n'a pas dit son
 dernier mot.
 
 [^history]:
@@ -180,8 +180,8 @@ Nous nous concentrons sur RSTP : il a remplacé le protocole d'origine en 2004.
 Pour éliminer les boucles réseau, RSTP met en œuvre une machine à états
 complexe. Les temporisateurs, les changements d'état des liens et les trames de
 contrôle qu'un pont reçoit de ses voisins directs pilotent ses transitions. Ces
-trames Ethernet sont les *Bridge Protocol Data Units* (BPDU). Vous pouvez les
-voir à l'œuvre ci-dessous : appuyez sur le bouton « *Start* ».
+trames Ethernet sont les *Bridge Protocol Data Units*{lang=en} (BPDU). Vous pouvez les
+voir à l'œuvre ci-dessous : appuyez sur le bouton « *Start*{lang=en} ».
 
 ``` { .text .mstp-topology }
 :protocol rstp
@@ -277,8 +277,9 @@ tard dans un [brevet américain][us patent] :
 > In the tree, these paths are placed.  
 > A mesh is made by folks like me,  
 > Then bridges find a spanning tree.
+> {lang=en}
 >
-> ― _Radia Perlman_, [Algorhyme][].
+> ― _Radia Perlman_, [Algorhyme][]{lang=en}.
 
 <!-- Traduction par Claude Opus 5 en utilisant la technique de rajouter des mots pour obtenir les rimes.
 
@@ -350,7 +351,7 @@ Spanning Tree Protocol
 
 [^wireshark]:
     Pour inspecter les BPDU qui circulent sur un lien, sélectionnez-le,
-    cliquez sur le bouton « *Download packets* », puis ouvrez le fichier avec
+    cliquez sur le bouton « *Download packets*{lang=en} », puis ouvrez le fichier avec
     [Wireshark][].
 
 [wireshark]: https://www.wireshark.org/ "Wireshark: network protocol analyzer"
@@ -372,11 +373,11 @@ Spanning Tree Protocol
 La deuxième étape consiste à attribuer un rôle à chaque port. RSTP définit cinq
 rôles, chacun représenté par une lettre :
 
-- racine (R, *root*),
-- désigné (D, *designated*),
-- alternatif (A, *alternate*),
-- désactivé (X, *disabled*),
-- de secours (B, *backup*)[^backup].
+- racine (R, *root*{lang=en}),
+- désigné (D, *designated*{lang=en}),
+- alternatif (A, *alternate*{lang=en}),
+- désactivé (X, *disabled*{lang=en}),
+- de secours (B, *backup*{lang=en})[^backup].
 
 [^backup]:
     Un port de secours n'existe que si le pont possède plusieurs ports
@@ -446,11 +447,11 @@ port racine, car il ne dispose d'aucun port alternatif.
 
 Sauf événement particulier, les ports désignés émettent une BPDU [toutes les 2
 secondes](#mstp:13,S1->S3:2,S2->S3,S1->S2,@)[^hello]. Si un pont ne reçoit plus de
-BPDU de son voisin pendant 3 périodes « *hello* » consécutives, il le considère
+BPDU de son voisin pendant 3 périodes « *hello*{lang=en} » consécutives, il le considère
 comme mort et efface les informations associées au port.
 
 [^hello]:
-    C'est la valeur du temporisateur « *hello* ». Elle était autrefois
+    C'est la valeur du temporisateur « *hello*{lang=en} ». Elle était autrefois
     configurable, mais [IEEE 802.1Q-2005][] la fixe à 2. MSTPD n'autorise pas
     d'autre valeur.
 
@@ -459,15 +460,15 @@ comme mort et efface les informations associées au port.
 Chaque port se trouve dans l'un des trois états suivants. Le schéma représente
 chaque état par une couleur de fond :
 
-- rejet (*discarding*, rouge),
-- apprentissage (*learning*, jaune),
-- transmission (*forwarding*, vert).
+- rejet (*discarding*{lang=en}, rouge),
+- apprentissage (*learning*{lang=en}, jaune),
+- transmission (*forwarding*{lang=en}, vert).
 
 Un *port racine* passe automatiquement à l'état de transmission. Un *port
 alternatif* reste à l'état de rejet. Un *port désigné* dispose de deux moyens
 pour passer de l'état de rejet à l'état de transmission :
 
-- Si le port est un **port d'extrémité** (*edge port*), soit par configuration,
+- Si le port est un **port d'extrémité** (*edge port*{lang=en}), soit par configuration,
   soit parce que l'équipement distant ne parle aucune variante de STP, le pont
   suppose que cet équipement ne participe pas au protocole et ne peut donc pas
   créer de boucle. Dans ce cas, le port désigné passe immédiatement à l'état de
@@ -482,10 +483,10 @@ pour passer de l'état de rejet à l'état de transmission :
 
 [^learning]:
     Si un port ne reçoit pas d'accord à l'expiration du temporisateur
-    « *hello* » (ou de l'âge maximal si le port vient tout juste d'être activé),
+    « *hello*{lang=en} » (ou de l'âge maximal si le port vient tout juste d'être activé),
     il se rabat sur la méthode à base de temporisateurs, par compatibilité avec
     STP : il passe à l'état d'apprentissage, attend de nouveau l'expiration du
-    temporisateur « *hello* », puis passe à l'état de transmission.
+    temporisateur « *hello*{lang=en} », puis passe à l'état de transmission.
 
 ``` { .text .mstp-topology }
 :protocol rstp
@@ -520,7 +521,7 @@ ne participent pas au protocole. Nous configurons les ports auxquels ils sont
 raccordés comme des ports d'extrémité : ces ports passent donc immédiatement à
 l'état de transmission.
 
-Utilisez le bouton « *step* » pour faire avancer la simulation. L'horloge passe
+Utilisez le bouton « *step*{lang=en} » pour faire avancer la simulation. L'horloge passe
 à 1 seconde. [Avancez encore d'un cran](#mstp:2,S1->S2,S2->S1,@) : S1 et S2
 s'envoient mutuellement une proposition. Voici celle de S2 :
 
@@ -629,7 +630,7 @@ cran](#mstp:4,S4->S6#1,@) : S4 envoie une nouvelle proposition à S6. S6
 l'accepte, élit S1 comme racine et le port vers S4 comme port racine. Le rôle du
 port face à S5 change : de port racine, il devient port désigné. Comme son pair
 continue d'annoncer une BPDU inférieure sur le lien, ce port devient contesté
-(*disputed*) et passe à l'état de rejet. Le port racine passe à l'état de
+(*disputed*{lang=en}) et passe à l'état de rejet. Le port racine passe à l'état de
 transmission et le lien devient immédiatement opérationnel, car le port désigné
 de S4 est déjà à l'état de transmission. Si nous [avançons d'un
 cran](#mstp:5,S5->S6,S6->S5,@), S5 et S6 échangent deux BPDU. Celle de S5 est
@@ -657,9 +658,9 @@ suivante](#mstp:S1--S2,9,S1--S2,3,S3->S4#1,@), le port de S4 vers S3 se
 stabilise comme port alternatif après avoir reçu une « meilleure » BPDU de S3.
 
 RSTP est une gigantesque machine à états découpée en machines plus petites :
-*Bridge Detection*, *Port Information*, *Port Protocol Migration*, *Port Role
-Selection*, *Port Role Transitions*, *Port Receive*, *Port State Transitions*,
-*Port Timers*, *Port Transmit* et *Topology Change*. Certaines s'appliquent à
+*Bridge Detection*{lang=en}, *Port Information*{lang=en}, *Port Protocol Migration*{lang=en}, *Port Role
+Selection*{lang=en}, *Port Role Transitions*{lang=en}, *Port Receive*{lang=en}, *Port State Transitions*{lang=en},
+*Port Timers*{lang=en}, *Port Transmit*{lang=en} et *Topology Change*{lang=en}. Certaines s'appliquent à
 l'ensemble du pont, d'autres à chaque port. Chaque pont en exécute une instance.
 Le temps, les changements d'état opérationnel des ports et les BPDU reçues des
 autres instances en pilotent les transitions. Ce fonctionnement par événements
@@ -690,7 +691,7 @@ elles ne sont peut-être plus valables.
 Pour cela, RSTP met en œuvre des *notifications de changement de topologie* à
 l'aide d'un mécanisme d'inondation. Lorsqu'un port qui n'est pas un port
 d'extrémité passe à l'état de transmission, un pont génère des BPDU dont le bit
-*topology change* (TC) est activé. Il les envoie à tous ses ports désignés, à
+*topology change*{lang=en} (TC) est activé. Il les envoie à tous ses ports désignés, à
 l'exception des ports d'extrémité, ainsi qu'à son port racine. Il purge
 également la table d'adresses MAC sur ces ports. Quand un pont reçoit une telle
 BPDU, il propage la notification sur ses ports désignés hors ports d'extrémité
@@ -755,7 +756,7 @@ son port vers S1.
 
 Si vous [avancez encore un peu](#mstp:10,S2--S5,6,@), vous verrez que certaines
 BPDU périodiques conservent le bit TC à 1. Chaque port dispose d'un
-temporisateur égal au temporisateur « *hello* » plus une seconde[^timer]. Ce
+temporisateur égal au temporisateur « *hello*{lang=en} » plus une seconde[^timer]. Ce
 temporisateur démarre quand le port émet une notification. Jusqu'à son
 expiration, le port positionne le bit TC à 1 dans toutes les BPDU qu'il envoie.
 Vous pouvez aussi voir [certaines BPDU
@@ -854,7 +855,7 @@ trafic utilisateur : aucune de ces options n'a d'importance.
 Mais qu'en est-il des deux dernières paires ? S5 et H5 sont raccordés à un port
 de type *network*. Un tel port active une fonctionnalité propriétaire : le
 **bridge assurance**. Le port émet des BPDU quel que soit son rôle. S'il n'en
-reçoit aucune pendant 3 périodes « *hello* » consécutives, il passe à l'état de
+reçoit aucune pendant 3 périodes « *hello*{lang=en} » consécutives, il passe à l'état de
 rejet. Sur le lien entre R0 et S5, vous pouvez voir des [BPDU circuler dans les
 deux sens](#mstp:24,R0->S5,S5->R0,@), contrairement aux autres liens, où seuls
 les ports désignés en émettent.
@@ -1133,9 +1134,9 @@ plus de temps à se rétablir quand la racine devient indisponible[^slow].
 
 [^slow]:
     Khaled Elmeleegy, Alan Cox et Eugene Ng ont formalisé ce phénomène dans
-    « [On Count-to-Infinity Induced Forwarding Loops in Ethernet Networks][1] »,
+    « [On Count-to-Infinity Induced Forwarding Loops in Ethernet Networks][1]{lang=en} »,
     puis dans « [Understanding and Mitigating the Effects of Count to Infinity
-    in Ethernet Networks][2] ». Ils proposent une correction qui n'a jamais
+    in Ethernet Networks][2]{lang=en} ». Ils proposent une correction qui n'a jamais
     trouvé sa place dans un standard.
 
 [1]: sci-hub://10.1109/INFOCOM.2006.229 "On Count-to-Infinity Induced Forwarding Loops in Ethernet Networks"
@@ -1194,7 +1195,7 @@ seconde](#mstp:10,R0--S1,24,S2->S3,@), S2 envoie une BPDU à S3 avec R0 comme
 racine, mais S3 la jette car elle a atteint l'âge maximal. Avec un peu de
 chance, la convergence peut aussi être plus rapide si un port cesse de
 transmettre des BPDU après avoir atteint le nombre maximal autorisé par
-seconde : il s'agit du *transmit hold count*, dont la valeur par défaut est 6.
+seconde : il s'agit du *transmit hold count*{lang=en}, dont la valeur par défaut est 6.
 
 [38-bridge topology]: self://#quelle-taille-pour-un-reseau
 
@@ -1204,9 +1205,9 @@ MSTP est la version « compatible VLAN » de RSTP : il exécute plusieurs instan
 de RSTP et permet d'associer chaque VLAN à une instance donnée. Par exemple,
 vous pouvez rattacher les VLAN 100 à 200 à une première instance et les VLAN 300
 à 400 à une seconde. Les VLAN restants sont rattachés à une instance spéciale
-appelée *Internal Spanning Tree* (IST). MSTP apporte sa propre complexité, mais
+appelée *Internal Spanning Tree*{lang=en} (IST). MSTP apporte sa propre complexité, mais
 l'idée est de disposer de plusieurs topologies logiques indépendantes. Pour
-creuser le sujet, jetez un œil à « [MSTP Tutorial Part I: Inside a Region][] ».
+creuser le sujet, jetez un œil à « [MSTP Tutorial Part I: Inside a Region][]{lang=en} ».
 
 [mstp tutorial part i: inside a region]: https://ine.com/blog/2008-07-27-mstp-tutorial-part-i-inside-a-region "MSTP Tutorial Part I: Inside a Region"
 
@@ -1267,7 +1268,7 @@ $ node --test *.test.mjs
 
 Du code JavaScript supplémentaire recherche les blocs `<pre>` contenant une
 définition de topologie et les transforme en composants interactifs. Vous pouvez
-inspecter et modifier la définition en cliquant sur le bouton « *edit* ».
+inspecter et modifier la définition en cliquant sur le bouton « *edit*{lang=en} ».
 
 Il y a aussi une astuce pour déterminer si la topologie a convergé. Après chaque
 pas, nous enregistrons un instantané de la mémoire de la simulation, jouons 50
@@ -1281,7 +1282,7 @@ approche dans de prochains articles.
 
 !!! "Note"
     [Michael Lynch][] a relu une première version de la version anglaise de cet
-    article. Il est l'auteur de « [Refactoring English][] », un livre pour
+    article. Il est l'auteur de « [Refactoring English][]{lang=en} », un livre pour
     améliorer votre écriture en anglais : articles de blog, documentation,
     messages de commit et tutoriels. Les erreurs restantes sont les miennes !
 
