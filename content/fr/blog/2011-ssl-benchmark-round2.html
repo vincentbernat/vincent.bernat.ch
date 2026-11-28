@@ -4,7 +4,7 @@ uuid: 80df1557-a28c-411a-b311-3a8237f939f6
 cover: benchs-ssl/stud-stunnel-nginx-ht-corrected.png
 tags:
   - network-tls
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 Il y a environ un mois, j'ai publié un article comparant les
@@ -13,7 +13,7 @@ terminaisons TLS. La conclusion était alors d'utiliser [stud][stud]
 sur un système 64 bits, avec un cache de sessions et de
 l'AES. [stunnel][stunnel] ne parvenait pas à exploiter plusieurs cœurs
 et [nginx][nginx] présentait d'importants problèmes de latence. J'ai
-reçu un certain nombre de commentaires sur ces tests ce qui amène une
+reçu un certain nombre de commentaires sur ces tests, ce qui amène une
 deuxième série de tests. Les protagonistes sont les mêmes mais les
 conditions et les conclusions diffèrent.
 
@@ -38,7 +38,7 @@ La plateforme matérielle utilisée reste la même :
 L'environnement logiciel est le suivant :
 
  - [Ubuntu Lucid][lucid] qui est livré avec une version modifiée
-   OpenSSL 0.9.8k comprenant le support d'AES-NI activé par défaut ;
+   d'OpenSSL 0.9.8k comprenant le support d'AES-NI activé par défaut ;
  - noyau Linux 2.6.39 (250 HZ) ;
  - 64 bits ;
  - 1 cœur pour [HAProxy][haproxy], 2 cœurs pour les cartes réseau[^0], 4 cœurs
@@ -86,7 +86,7 @@ Enfin, les protagonistes sont :
 !!! "Mise à jour (10.2011)"
     La configuration de *nginx* a été modifiée pour passer à `off` les
     paramètres `multi_accept` et `accept_mutex` suite aux [conseils avisés de
-    Maxim Dounin sur les latences][0] qui avaient été rencontrés lors du
+    Maxim Dounin sur les latences][0] qui avaient été rencontrées lors du
     [précédent test][prev] (et qui étaient toujours présents dans les premières
     versions de cet article).
 
@@ -152,7 +152,7 @@ Lors de la publication de la première série de tests,
 [tweet2]: https://twitter.com/mtrojnar/status/110914736979316737 "Second tweet de Michał"
 
 J'ai donc porté [OpenSSL 1.0.0e d'Ubuntu Oneiric][oneiric-ssl] vers
-Ubuntu Lucid[^2] et comme il est possible de constater sur le
+Ubuntu Lucid[^2] et comme il est possible de le constater sur le
 graphique ci-dessous, *stunnel* bénéficie d'une accélération de
 400 %. *stud* ne gagne qu'environ 8 % tandis que *nginx* ne bouge pas.
 
@@ -173,7 +173,7 @@ version 0.9.8k et RHEL 5.7 la version 0.9.8e. Ces versions ne
 permettent pas de bénéficier des améliorations de performance obtenues
 ces dernières années. Pour résoudre ce problème, Intel a publié le
 [Intel Accelerator Engine][intel-accel], un moteur cryptographique
-pour OpenSSL et apportant en autres le support d'AES-NI :
+pour OpenSSL et apportant entre autres le support d'AES-NI :
 
 > Il s'agit essentiellement d'un ensemble de modules en assembleur
 > issus de la branche de développement d'OpenSSL et fournis sous la
@@ -246,7 +246,7 @@ les tests ont été effectués avec quatre cœurs physiques, des
 certificats de 2048 bits et de l'AES-SHA1. Chaque client effectue
 huit requêtes HTTP et réutilise la première session TLS.
 
-Context                     | nginx 1.1.4  | stunnel 4.44  | stud [@e207dbc5a3][e207dbc5a3]
+Contexte                    | nginx 1.1.4  | stunnel 4.44  | stud [@e207dbc5a3][e207dbc5a3]
 --------------------------- | ------------ | ------------- | ----------------------------------
 OpenSSL 0.9.8k              | 1489 TPS     | 400 TPS       | 1492 TPS
 OpenSSL 1.0.0e              | 1501 TPS     | 1561 TPS      | 1609 TPS

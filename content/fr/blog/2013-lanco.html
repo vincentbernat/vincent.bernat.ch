@@ -5,7 +5,7 @@ cover: lanco-top.png
 tags:
   - linux
   - outdated
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "Mise à jour (07.2021)"
@@ -46,7 +46,7 @@ arbitraires sans privilège particulier[^user].
     sessions utilisateurs mais il est alors nécessaire de les
     utiliser comme PID 1. J'ai découvert par la suite (mais trop
     tard) que [runit][] correspondait bien aux besoins : il ne
-    nécessite ni de tourner en PID 1 ou en _root_ et le
+    nécessite ni de tourner en PID 1 ni en _root_ et le
     répertoire utilisé pour définir les services peut être choisi
     avec une variable d'environnement.
 
@@ -56,7 +56,7 @@ sont toujours présentes. Il utilise les [cgroups][] disponibles dans
 les noyaux Linux récents. Il n'y a aucun démon.
 
 [^name]:
-    _Lanĉo_ signifie _lanceur_ en Espéranto. Le nom de la
+    _Lanĉo_ signifie _lanceur_ en espéranto. Le nom de la
     commande aurait pu être `lancxo`, mais je ne le savais pas.
 
 [TOC]
@@ -85,7 +85,7 @@ une première tâche :
      │  → 28456 openssl speed aes
      ╯
 
-La sortie de cette tâche est placé dans un journal :
+La sortie de cette tâche est placée dans un journal :
 
     ::console
     $ head -3 /var/log/lanco-testns/task-first-task.log
@@ -136,7 +136,7 @@ retrouver même si une tâche multiplie les processus[^forkbomb] :
     Les _cgroups_ dans Linux ne fournissent pas de moyen
     particulier pour tuer toutes les tâches d'un groupe. Il
     est alors nécessaire de tuer les tâches une à
-    une. _lanĉo_ n'essaie pas de stopper les tâches avant des
+    une. _lanĉo_ n'essaie pas de stopper les tâches avant de
     les tuer. Il est donc inefficace contre les _fork bombs_
     un peu violentes.
 
@@ -207,7 +207,7 @@ processus dans celui-ci :
     2:cpuset:/
     1:name=systemd:/user/bernat/1
 
-Le shell courant et toute sa descendance a été ajouté au nouveau
+Le shell courant et toute sa descendance ont été ajoutés au nouveau
 groupe. Cela explique pourquoi nous avons deux tâches : le shell et
 `cat`. La dernière commande est intéressante : pour chaque hiérarchie,
 elle montre à quel groupe appartient un processus. Pour une hiérarchie
@@ -277,7 +277,7 @@ Voici comment sont exploités les _cgroups_ dans _lanĉo_ :
    utilisateur non privilégié peut créer de nouveaux groupes.
  - Chaque tâche est placée dans son propre sous-groupe.
  - Des actions peuvent être exécutées quand une tâche se termine en
-   utilisant mécanisme d'agent (_release agent_)[^agent].
+   utilisant le mécanisme d'agent (_release agent_)[^agent].
  - Le sous-système `cpuacct` est utilisé pour suivre l'usage CPU : un
    groupe est créé à cet effet dans ce sous-système.
 

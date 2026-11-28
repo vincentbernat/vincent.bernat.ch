@@ -6,7 +6,7 @@ attachments:
   "https://github.com/vincentbernat/network-lab/tree/master/lab-exabgp": "dépôt Git"
 tags:
   - network-bgp
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 Plusieurs options sont disponibles pour redonder un service :
@@ -49,8 +49,8 @@ services dans un même sous-réseau :
    annonçant les adresses IP qu'ils peuvent servir. Chaque adresse est
    pondérée de façon à répartir les IP parmi les serveurs.
 
-Nous allons voir comment implémenter cette option à l'aide de
-[ExaBGP][], le couteau-suisse BGP, dans un labo
+Nous allons voir comment implémenter cette option à l'aide
+d'[ExaBGP][], le couteau suisse BGP, dans un labo
 [basé sur KVM][based on KVM]. Les sources de celui-ci sont disponibles
 sur [GitHub][lab]. _ExaBGP_ 3.2.5 est nécessaire à son bon
 fonctionnement.
@@ -166,13 +166,13 @@ IP avec VRRP[^vxlan].
 Pourquoi a-t-on placé ces serveurs sur des réseaux différents ? Ils
 peuvent être situés dans des datacentres différents ou le réseau peut
 être
-[complétement routé jusqu'à la couche d'accès][routed access layer].
+[complètement routé jusqu'à la couche d'accès][routed access layer].
 
 Voyons comment mettre en œuvre BGP pour redonder ces serveurs.
 
 [^vxlan]:
-    Toutefois, il serait possible de déployer un couche L2 par
-    dessus ce réseau en utilisant, par exemple, [VXLAN][].
+    Toutefois, il serait possible de déployer une couche L2 par-dessus
+    ce réseau en utilisant, par exemple, [VXLAN][].
 
 # Redondance avec ExaBGP
 
@@ -198,7 +198,7 @@ Voici ce que nous allons construire :
  3. Chaque route annoncée contient une métrique qui permet d'aider les
     serveurs de routes à choisir le serveur destination. Les métriques
     sont choisies de façon à ce qu'en situation nominale, chaque IP
-    est routée vers un serveur différent.
+    soit routée vers un serveur différent.
 
  4. Les **serveurs de routes** (qui ne sont pas des routeurs)
     annoncent ensuite les **meilleures routes** qu'ils ont apprises
@@ -241,7 +241,7 @@ La configuration d'_ExaBGP_ est très simple :
       }
     }
 
-Le script vérifie le bon fonctionnement du service et de publier les
+Le script vérifie le bon fonctionnement du service et publie les
 adresses IP vers les deux serveurs de routes. Il peut être lancé
 manuellement de façon à observer son fonctionnement :
 
@@ -269,7 +269,7 @@ adresses IP sont alors annoncées avec une métrique plus élevée et le
 service sera alors routé vers un autre nœud (celui qui publie
 `2001:db8:30::3/128` avec une métrique de 101).
 
-Ce script fait désormais partie de _ExaBGP_ et doit être invoqué ainsi :
+Ce script fait désormais partie d'_ExaBGP_ et doit être invoqué ainsi :
 
     ::console
     $ python -m exabgp healthcheck --config /lab/healthcheck-nginx.conf --start-ip 0
@@ -320,7 +320,7 @@ peuvent affecter une implémentation.
 
 Il y a deux parties dans la configuration de BGP : les sessions BGP avec
 les nœuds _ExaBGP_ et celles avec les routeurs. Voici la configuration
-concernant cette dernière :
+concernant ces dernières :
 
     ::junos
     template bgp INFRABGP {

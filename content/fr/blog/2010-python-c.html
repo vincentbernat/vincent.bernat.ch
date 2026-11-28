@@ -9,6 +9,7 @@ tags:
   - programming-c
   - programming-python
   - outdated
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "Note"
@@ -270,7 +271,7 @@ Vous voilà donc en possession d'une superbe tortue et de quoi la programmer
 aisément en C. Toutefois, vous destinez cette tortue à un public désireux de la
 programmer en Python plutôt qu'en C. Il y a alors deux solutions possibles :
 réimplémenter la bibliothèque en un module natif Python (en regardant son code
-source ou en écoutant ce qui se passe sur le port série) ou en créant une
+source ou en écoutant ce qui se passe sur le port série) ou créer une
 extension Python. Nous nous orientons pour cet article vers la seconde solution.
 
 Avant de se lancer dans le code de l'extension, il est préférable de définir
@@ -580,14 +581,14 @@ nous pouvons écrire :
 Un fichier d'interface est un fichier contenant des directives C ainsi que des
 directives spécifiques à SWIG commençant par le signe `%`. La directive
 `%module` indique le nom de l'extension que nous voulons construire. Le bloc qui
-suit, délimité par `%{` et `%}` permet d'inclure du code arbitraire dans
-l'extension en C généré par SWIG. Nous l'utilisons pour inclure l'entête de
+suit, délimité par `%{` et `%}`, permet d'inclure du code arbitraire dans
+l'extension en C généré par SWIG. Nous l'utilisons pour inclure l'en-tête de
 notre bibliothèque comme on l'a fait pour le programme d'exemple écrit en C. La
 directive `%include` permet d'inclure un fichier arbitraire dans notre fichier
 d'interface. Son format doit être compréhensible par SWIG. Notre fichier
-d'entête `tortue.h` est suffisamment simple pour être compris directement par
-SWIG, on peut donc l'inclure directement. S'il était trop complexe ou contenant
-des symboles que l'on ne veut pas rendre accessible dans l'extension Python, il
+d'en-tête `tortue.h` est suffisamment simple pour être compris directement par
+SWIG, on peut donc l'inclure directement. S'il était trop complexe ou contenait
+des symboles que l'on ne veut pas rendre accessibles dans l'extension Python, il
 aurait fallu écrire directement les déclarations de fonctions.
 
 Nous allons maintenant compiler le fichier d'interface en un fichier C. Ce
@@ -614,7 +615,7 @@ Command for turtle 1: GO 10
 
 SWIG a converti chacune des déclarations en une fonction Python que l'on peut
 utiliser comme la fonction C correspondante. On obtient ainsi une interface
-identique de ce que l'on peut obtenir directement avec le module `ctypes` avec
+identique à ce que l'on peut obtenir directement avec le module `ctypes` avec
 cependant une meilleure vérification des arguments. Il y a toujours possibilité
 d'obtenir un segfault, mais dans la plupart des cas, les erreurs sont détectées
 correctement :
@@ -719,7 +720,7 @@ correspondantes définies dans la partie C.
 
 Cette nouvelle extension ne passe pas nos tests. La gestion des exceptions est
 absente. Il faudrait déclarer une nouvelle exception et l'utiliser dans chacune
-des méthodes. La déclaration et l'utilisation des exceptions fait appel à des
+des méthodes. La déclaration et l'utilisation des exceptions font appel à des
 fonctions de l'API Python que nous verrons par la suite. L'attribut `status` est
 un entier alors que nous attendions une instance de `TurtleStatus`. Il nous
 faudrait importer le module contenant cet objet puis instancier cet objet. Il
@@ -886,14 +887,14 @@ compteur d'un objet ou si une autre fonction s'en est chargée. Il existe
 heureusement quelques conventions de façon à ce que l'exercice paraisse naturel
 avec un peu d'habitude. Tout tourne autour de la notion de *possession d'une
 référence à un objet*. Quand on possède une référence à un objet, il est
-nécessaire, quand on n'a plus besoin de celle-ci de la libérer en décrémentant
+nécessaire, quand on n'a plus besoin de celle-ci, de la libérer en décrémentant
 le compteur de l'objet ou d'en transférer la propriété à une autre fonction.
 Inversement, quand on veut utiliser un objet, il est nécessaire de s'assurer que
 l'on possède bien la référence de l'objet qu'on manipule.
 
 Quand on fait appel à une fonction et que celle-ci renvoie un objet, il y a deux
 possibilités. Soit la fonction nous renvoie une nouvelle référence à l'objet,
-c'est-à-dire nous délégue la propriété de la référence à l'objet et dans ce cas,
+c'est-à-dire nous délègue la propriété de la référence à l'objet et dans ce cas,
 il ne faut pas incrémenter le compteur de l'objet si on souhaite le garder mais
 le décrémenter quand on n'en a plus besoin. Soit la fonction nous prête une
 référence à l'objet. C'est le cas inverse. Il faut incrémenter le compteur si
@@ -1027,7 +1028,7 @@ initpythonc(void)
 }
 ```
 
-L'entête `Python.h` contient les déclarations nécessaires pour utiliser l'API
+L'en-tête `Python.h` contient les déclarations nécessaires pour utiliser l'API
 Python. On déclare ensuite l'objet `TurtleException` qui pourra être utilisé
 dans le reste de l'extension. La fonction marquée par `PyMODINIT_FUNC`
 représente la fonction chargée d'initialiser le module. Un module est aussi un
@@ -1192,7 +1193,7 @@ remplacer l'appel à `PyArg_ParseTuple()` par un appel à
 
 Nous faisons ensuite appel à notre bibliothèque en C pour initialiser la tortue.
 Si l'initialisation échoue, on génère une exception à l'aide de `PyErr_Format()`
-et en retournant `-1`. Dans le cas contraire, `0` est retourné pour indiquer le
+et on retourne `-1`. Dans le cas contraire, `0` est retourné pour indiquer le
 succès de l'opération.
 
 Nous devons aussi définir la fonction `Turtle_dealloc()` qui est appelée lorsque
@@ -1232,7 +1233,7 @@ Turtle_send(TurtleObject *self, PyObject *args, PyObject *kwds)
 }
 ```
 
-Ici encore, nous commençons à vérifier nos arguments. Nous attendons exactement
+Ici encore, nous commençons par vérifier nos arguments. Nous attendons exactement
 une chaîne de caractères. Si ce n'est pas le cas, nous transmettons l'exception.
 Nous faisons ensuite appel à la fonction `turtle_send()` de notre bibliothèque
 et vérifions le résultat. Si celui-ci n'est pas satisfaisant, nous générons une
@@ -1279,12 +1280,12 @@ Turtle_getmodel(TurtleObject *self, void *closure)
 La fonction qui permet d'accéder à l'attribut `model` est très simple. Elle se
 contente de créer un nouvel objet Python de type chaîne construit à partir de la
 valeur renvoyée par la fonction C `turtle_model()`. La fonction
-`PyString_FromString()` nous obtient une nouvelle référence. Nous faisons
+`PyString_FromString()` nous renvoie une nouvelle référence. Nous faisons
 simplement passer cette référence à l'appelant. Inutile donc de toucher au
 compteur de l'objet. À noter qu'à la place de `PyString_FromString()`, il aurait
 été aussi possible de faire appel à `Py_BuildValue()`.
 
-L'ensemble des fonctions permettant de manipuler les attributs sont regroupés au
+L'ensemble des fonctions permettant de manipuler les attributs est regroupé au
 sein d'une même structure que nous définissons ainsi :
 
 ```c
@@ -1304,7 +1305,7 @@ définition du type `TurtleType`, nous remplaçons la valeur du membre `tp_getse
 par cette structure.
 
 Après compilation, seul un dernier test échoue ! Il nous faut donc ajouter le
-support de l'attribut `status`. Rappelez-vous cet attribut est obtenu en
+support de l'attribut `status`. Rappelez-vous, cet attribut est obtenu en
 retournant une instance de `TurtleStatus`. Il va donc nous falloir importer le
 module correspondant et instancier la classe en question, ce qui revient à
 appeler du code Python depuis notre code C. Voici comment importer le module :
@@ -1351,7 +1352,7 @@ Ensuite, nous récupérons dans `cstatus` la classe `TurtleStatus` depuis le
 module que nous avons importé précédemment. Un module étant un objet classique,
 on utilise la fonction générique `PyObject_GetAttrString()` qui nous renvoie une
 nouvelle référence sur l'objet en question. Notons que par la suite, nous
-n'aurons plus besoin de cette référence et donc, sitôt utilisée, nous nous la
+n'aurons plus besoin de cette référence et donc, sitôt utilisée, nous la
 libérons en décrémentant le compteur.
 
 Nous possédons donc maintenant une référence sur la classe que nous désirons

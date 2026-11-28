@@ -9,7 +9,7 @@ created: !!timestamp 2009-09-01 14:00:00
 tags:
   - programming-c
   - security
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "Note"
@@ -49,7 +49,7 @@ ajouter en fin d'un fichier de log quelques statistiques.
 
 ## Le code
 
-Voici une première monture de notre sniffer. Cette version doit être
+Voici une première mouture de notre sniffer. Cette version doit être
 lancée en tant qu'utilisateur root afin de fonctionner.
 
     ::c
@@ -345,7 +345,7 @@ l'indique doit être vide. De plus, il doit appartenir à root et avec
 des droits adéquats de façon à ce qu'il ne soit pas possible d'y créer
 des fichiers. Se placer dans un chroot nécessite les droits root, ce
 qui explique pourquoi on effectue cette opération avant d'abandonner
-les droits roots.
+les droits root.
 
 On se place à la racine de notre chroot. En effet, sans cet appel à
 [`chdir()`][chdir], notre application serait toujours implantée dans
@@ -512,14 +512,14 @@ l'attaquant, comme dans une application client/serveur !
 
 Le père dispose cependant d'une arme redoutable que ne possède pas une
 application client/serveur classique : il peut tuer son fils (ainsi
-que lui-même au cas où le fils a changé de PID grâce à un appel à
+que lui-même au cas où le fils aurait changé de PID grâce à un appel à
 [`fork()`][fork]) s'il considère qu'il ne se comporte pas correctement, mettant
 ainsi un terme à toute attaque. Certes, dans notre cas, le sniffer
 cessera alors de fonctionner, mais comme, de toute façon, il était
 contrôlé par un attaquant, il ne pouvait plus accomplir sa tâche.
 
 Dans le fils, nous avons remplacé les appels nécessitant des
-privilèges particuliers à un envoi de message au processus parent afin
+privilèges particuliers par un envoi de message au processus parent afin
 d'exécuter les actions nécessaires. Toutefois, nous avons aussi
 déplacé certains appels non privilégiés comme la mise en place d'un
 filtre et la lecture d'un paquet : seul le parent a accès à la socket
@@ -677,7 +677,7 @@ remplacer les appels à `socket()` et `bind()` ainsi que celui à
     }
 
 Notons un point important concernant la sécurité. L'appel
-[`fdopen()`][fdopen] ne peut pas réouvrir le fichier avec un mode
+[`fdopen()`][fdopen] ne peut pas rouvrir le fichier avec un mode
 différent, par exemple `"w"`. En effet, `fdopen()` se contente
 d'intégrer les informations du descripteur de fichier dans une
 structure que les autres appels manipuleront par la suite. Il va
@@ -807,7 +807,7 @@ sniffer si le fichier dans lequel on veut loguer se trouve dans un
 répertoire qui n'existe pas. Il est parfois souhaitable d'être plus
 propre et de faire remonter du père vers le fils ce genre d'erreurs.
 
-Pour subvenir à ces difficultés, il existe deux pistes à explorer.
+Pour remédier à ces difficultés, il existe deux pistes à explorer.
 
 ## privman
 
@@ -818,7 +818,7 @@ d'appeler une fonction en début de programme pour créer le moniteur
 particuliers par les wrappers fournis. Ceux-ci respectent la même
 interface que les fonctions qu'ils remplacent.
 
-L'exemple fourni sur site web est une bonne illustration de la
+L'exemple fourni sur le site web est une bonne illustration de la
 facilité fournie par une telle bibliothèque.
 
     ::c
@@ -832,7 +832,7 @@ facilité fournie par une telle bibliothèque.
 
 Il faut ensuite renseigner un fichier de configuration afin d'indiquer
 les opérations autorisées par le moniteur. Comme indiqué auparavant,
-il est indispensable que celui-ci ne se transforme en un simple
+il est indispensable que celui-ci ne se transforme pas en un simple
 proxy. Le fichier de configuration indique par exemple les fichiers
 que l'on peut ouvrir en lecture seule.
 
@@ -874,8 +874,8 @@ Alors que la séparation de privilèges est la norme pour le projet
 OpenBSD, elle est encore très souvent l'exception dans beaucoup
 d'autres univers. Prenez votre distribution GNU/Linux préférée,
 regardez la liste des processus tournant sous root et trouvez ceux qui
-utilisent la séparation de privilèges. Pour ma part, je ne repère que
-OpenSSH (et éventuellement Postfix, même si ce n'est pas du tout la
+utilisent la séparation de privilèges. Pour ma part, je ne repère
+qu'OpenSSH (et éventuellement Postfix, même si ce n'est pas du tout la
 même méthode).
 
 La séparation de privilèges est pourtant un atout considérable dans la

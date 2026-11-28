@@ -48,7 +48,7 @@ import (
         protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 ```
 
-[Akvorado][] collecte les flux réseau à l'aide de [IPFIX][] ou [sFlow][], les
+[Akvorado][] collecte les flux réseau à l'aide d'[IPFIX][] ou [sFlow][], les
 décode à l'aide de [GoFlow2][], les encode en *Protocol Buffers* et les envoie à
 [Kafka][] pour les stocker dans une base de données [ClickHouse][]. La collecte
 d'un nouveau champ, comme les adresses MAC source et destination, nécessite des
@@ -129,7 +129,7 @@ func BenchmarkDecodeEncodeSflow(b *testing.B) {
     une structure TLV plus simple.
 
 L'implémentation Go de référence pour les *Protocol Buffers*,
-[`google.golang.org/protobuf`][google.golang.org/protobuf] n'est pas la plus
+[`google.golang.org/protobuf`][google.golang.org/protobuf], n'est pas la plus
 efficace. Pendant longtemps, l'alternative la plus courante était
 [gogoprotobuf][]. Cependant, le projet est maintenant [obsolète][deprecated].
 [vtprotobuf][] est un bon remplacement[^vtprotobuf].
@@ -213,7 +213,7 @@ type Column struct {
 ```
 
 Nous avons quelques [méthodes simples][helper methods] autour des fonctions
-`protowire` pour encoder directement les champs lors du décodage des flux. Ils
+`protowire` pour encoder directement les champs lors du décodage des flux. Elles
 sautent les champs désactivés ou ceux déjà encodés mais non répétables. Voici un
 extrait du [décodeur sFlow][sFlow decoder]:
 
@@ -287,7 +287,7 @@ func (schema *Schema) ProtobufMarshal(bf *FlowMessage) []byte {
 
 Minimiser les allocations est essentiel pour maintenir de bonnes performances.
 Les tests doivent être exécutés avec le drapeau `-benchmem` pour surveiller le
-nombre d'allocations : chacune entraîne un coût indirect pour le ramasse-miette.
+nombre d'allocations : chacune entraîne un coût indirect pour le ramasse-miettes.
 Le [profileur Go][Go profiler] est un outil précieux pour identifier les zones
 du code qui peuvent être optimisées :
 
@@ -333,8 +333,8 @@ Sflow/without_encoding-12      14.87µ ± 1%   13.56µ ± 2%   -8.80% (p=0.000 n
 Concernant les tests, nous utilisons
 [`github.com/jhump/protoreflect`][protoreflect] : le paquet `protoparse` analyse
 le fichier de définition que nous avons construit dynamiquement et le paquet
-`dynamic` décode les messages. Jetez un œil à la méthode [`ProtobufDecode()`
-method][protobufdecode] pour plus de détails[^protoprint].
+`dynamic` décode les messages. Jetez un œil à la méthode
+[`ProtobufDecode()`][protobufdecode] pour plus de détails[^protoprint].
 
 [^protoprint]:
     Il existe également un paquet `protoprint` pour générer le

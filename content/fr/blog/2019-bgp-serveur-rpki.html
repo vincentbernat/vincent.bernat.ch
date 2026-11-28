@@ -120,7 +120,7 @@ topologie suivante :
 distribution et neuf serveurs physiques. Tous les liens ont une
 session BGP établie entre leurs extrémités. Trois des serveurs
 physiques sont en fait des validateurs et des sessions RTR sont
-établies entre ceux-ci les routeurs
+établies entre ceux-ci et les routeurs
 d'accès.](self://media/images/rpki-datacenter.svg "BGP sur le serveur avec
 validation des préfixes via RTR. Chaque serveur a son propre numéro
 d'AS. Les routeurs d'accès établissent des sessions RTR avec les
@@ -144,7 +144,7 @@ privés et les préfixes autorisés[^asn] :
     différent pour chaque serveur, dans un déploiement réel, nous
     utiliserions des numéros d'AS sur 32 bits.
 
-A partir de cette table, nous construisons un fichier JSON pour
+À partir de cette table, nous construisons un fichier JSON pour
 *GoRTR*, en supposant que chaque serveur peut annoncer des préfixes
 plus longs (comme `2001:db8:aa::42:d9ff:fefc:287a/128` pour l'AS
 65005) :
@@ -193,7 +193,7 @@ L'étape suivante consiste à configurer les routeurs d'accès pour
 valider les préfixes reçus en utilisant les validateurs. La plupart
 des constructeurs sont compatibles avec RTR :
 
-| Platform          | Sur TCP? | Sur SSH? |
+| Plateforme        | Sur TCP? | Sur SSH? |
 |-------------------|----------|----------|
 | [Juniper Junos][] | ✔️        | ❌       |
 | [Cisco IOS XR][]  | ✔️        | ✔️        |
@@ -261,12 +261,12 @@ définir la politique de validation des routes :
 
 La politique `ACCEPT-VALID` transforme l'état de validation d'un
 préfixe de `unknown` à `valid` si la base de données ROA indique qu'il
-est valide. Il accepte également la route. Si le préfixe n'est pas
+est valide. Elle accepte également la route. Si le préfixe n'est pas
 valide, il est marqué comme tel et rejeté. Nous avons également
 préparé une politique `REJECT-ALL` pour refuser tout le reste,
 notamment les préfixes inconnus.
 
-Un ROA ne certifie que l'**origine** d'un préfixe. Un acteur
+Une ROA ne certifie que l'**origine** d'un préfixe. Un acteur
 malveillant peut donc ajouter le numéro d'AS attendu en fin du chemin
 d'AS pour contourner la validation. Par exemple, l'AS 65007 pourrait
 annoncer `2001:db8:dd::/64`, un préfixe attribué à l'AS 65006, en
@@ -548,7 +548,7 @@ sont mises à jour. Des [travaux sont en cours pour y remédier][work in
 progress to fix this]. Si cette fonctionnalité est importante pour
 vous, jetez un œil sur [FRR][] : il supporte également le protocole
 RTR et déclenche une reconfiguration des sessions BGP lorsque les ROA
-sont mis à jour.</del>
+sont mises à jour.</del>
 
 !!! "Mise à jour (03.2021)"
     Depuis la version 2.0.8, *BIRD* réévalue les filtres lorsque les ROA sont

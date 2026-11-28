@@ -9,7 +9,7 @@ tags:
   - network
   - linux
 popular: true
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "En bref"
@@ -21,7 +21,7 @@ ai-usage: Corrections grammaticales (Claude Opus 4.6)
 La documentation du noyau Linux n'est pas très prolixe sur les effets
 de `net.ipv4.tcp_tw_recycle` et de `net.ipv4.tcp_tw_reuse`. Ce manque
 de documentation laisse la place à de très nombreux guides conseillant
-d'activer ces deux paramètres afin de se débarasser des entrées dans
+d'activer ces deux paramètres afin de se débarrasser des entrées dans
 l'état `TIME-WAIT`. Toutefois, comme indiqué dans la page de manuel
 [tcp(7)][], l'option `net.ipv4.tcp_tw_recycle` peut s'avérer
 problématique car elle présente des difficultés à gérer correctement
@@ -83,7 +83,7 @@ L'état `TIME-WAIT` a deux buts :
 ![Segments dupliqués acceptés dans une autre connexion](self://media/images/tcp/duplicate-segment.svg "En raison d'un état TIME-WAIT trop bref, un segment TCP en retard est accepté dans une connexion sans rapport.")
 
   - Le second but est d'assurer **que l'hôte distant a bien fermé la
-    connexion**. Lorsque que le dernier _ACK_ est perdu, l'hôte
+    connexion**. Lorsque le dernier _ACK_ est perdu, l'hôte
     distant reste dans l'état `LAST-ACK`[^lastack]. Si l'état
     `TIME-WAIT` n'existait pas, une connexion vers cet hôte pourrait
     être tentée. Le segment _SYN_ peut alors être accueilli avec un
@@ -150,7 +150,7 @@ environ **500 connexions par seconde**.
 Si l'état `TIME-WAIT` se situe côté client, une telle situation se
 détecte facilement. L'appel à `connect()` retourne `EADDRNOTAVAIL` et
 l'application va journaliser l'erreur. Côté serveur, la situation est
-plus complexe à décéler. Dans le doute, il convient de savoir mesurer
+plus complexe à déceler. Dans le doute, il convient de savoir mesurer
 s'il y a saturation des quadruplets disponibles :
 
     ::console
@@ -308,7 +308,7 @@ différents :
     parallélisme.
 
 Chaque connexion (entrante ou sortante) a donc besoin d'un `struct
-tcp_timewait_sock` De plus, chaque connexion sortante est attachée à
+tcp_timewait_sock`. De plus, chaque connexion sortante est attachée à
 un `struct inet_bind_bucket` dédié.
 
 La taille d'un `struct tcp_timewait_sock` est de 168 octets tandis
@@ -346,7 +346,7 @@ présence des connexions dans l'état `TIME-WAIT` négligeable.
 
 ### CPU
 
-Côté CPU, la recherche d'un port local de libre est effectué par la
+Côté CPU, la recherche d'un port local de libre est effectuée par la
 [fonction `inet_csk_get_port()`][inet_csk_get_port] qui emploie un
 verrou et utilise la table de hachage des ports locaux jusqu'à trouver
 un port libre. Un très grand nombre d'entrées dans cette table
@@ -382,7 +382,7 @@ le nom _socket lingering_). Il y a deux possibilités :
     livrées et seulement ensuite de casser la connexion comme dans le
     point précédent. L'appel à `close()` est alors bloquant jusqu'à ce
     que les données soient livrées ou que le délai défini soit
-    écoulé. Il est possible d'éviter ce bloquage en passant la
+    écoulé. Il est possible d'éviter ce blocage en passant la
     connexion en mode non bloquant. Le processus s'effectue alors en
     tâche de fond. Si les données sont livrées avec succès, la
     connexion passera dans l'état `TIME-WAIT`. Dans le cas contraire,
@@ -449,7 +449,7 @@ compteur _TWRecycled_ (malgré son nom).
 
 Ce mécanisme s'appuie également sur l'horodatage des segments mais
 influence à la fois **les connexions entrantes et les connexions
-sortantes** ce qui est utile quand les états `TIME-WAIT` s'accumulent
+sortantes**, ce qui est utile quand les états `TIME-WAIT` s'accumulent
 côté serveur[^serverfirst].
 
 [^serverfirst]:
@@ -521,7 +521,7 @@ effet sur les connexions entrantes.
 
 **Côté client**, activer `net.ipv4.tcp_tw_reuse` est une solution
 quasiment fiable. Activer en plus `net.ipv4.tcp_tw_recycle` est alors
-quasi-inutile.
+quasi inutile.
 
 De plus, lors de la conception d'un protocole, **ne pas laisser un
 client fermer la connexion en premier**. La gestion de l'état

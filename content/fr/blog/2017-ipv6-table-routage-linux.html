@@ -9,6 +9,7 @@ attachments:
 tags:
   - network-ipv6
   - linux
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "En bref"
@@ -156,7 +157,7 @@ paramètres suivants :
     net.ipv6.route.max_size = 4096
     net.ipv6.route.mtu_expires = 600
 
-Le ramasse-miette est activé au plus toutes les 500 ms lorsqu'il y a plus de
+Le ramasse-miettes est activé au plus toutes les 500 ms lorsqu'il y a plus de
 1024 entrées dans le cache ou au moins toutes les 30 secondes. Il ne tourne pas
 plus de 60 secondes, sauf s'il y a plus de 4096 entrées. Lorsqu'il tourne, il va
 d'abord effacer les entrées vieilles de plus de 30 secondes. Tant que le nombre
@@ -165,7 +166,7 @@ plus récentes (mais pas plus récentes que 512 jiffies qui correspond à la val
 de `gc_elasticity`) avec une pause de 500 ms entre chaque passage.
 
 Depuis Linux 4.2 ([commit 45e4fd26683c][]), seules les exceptions PMTU
-provoquent la création d'une entrée dans le cache. Un routeur ne gèrant pas ces
+provoquent la création d'une entrée dans le cache. Un routeur ne gérant pas ces
 exceptions, seuls les hôtes auront (rarement) des entrées dans le cache[^ddos].
 Martin KaFai Lau, de Facebook, [explique][explains]:
 
@@ -201,14 +202,14 @@ Extrait d'une vue complète d'Internet
 
 Préfixes /48 saupoudrés linéairement avec différentes densités
 : Linux agit comme un routeur au cœur d'un datacentre. Chaque client ou baie
-  obtient un ou plusieurs sous-réseau /48 qu'il convient d'aiguiller. Avec une
+  obtient un ou plusieurs sous-réseaux /48 qu'il convient d'aiguiller. Avec une
   densité de 1, les /48 sont contigus.
 
-Préfixes /128 répartis aléatoirements dans un /108
+Préfixes /128 répartis aléatoirement dans un /108
 : Linux se comporte comme un routeur d'accès pour un réseau /64 dans lequel les
   hôtes obtiennent leur IP par auto-configuration. Si tous les hôtes partagent
   le même OUI, les 40 premiers bits sont fixes. Dans ce scénario, la table des
-  voisins est convertie en routes par un processus externe et redistribué auprès
+  voisins est convertie en routes par un processus externe et redistribuée auprès
   des autres routeurs servant le même sous-réseau[^neigh].
 
 [^neigh]:
@@ -239,7 +240,7 @@ les mesures ne sont conservées que lorsque la recherche aboutit à une
 solution[^hits]. Pour le scénario avec la vue complète, seules les adresses de
 `2400::/16` à `2a06::/16` sont utilisées (cela comprend plus de la moitié des
 routes). Pour le scénario avec les préfixes /128, l'intégralité du sous-réseau
-/108 est balayé. Pour le scénario avec les /48, le balayage est effectué depuis
+/108 est balayée. Pour le scénario avec les /48, le balayage est effectué depuis
 le premier /48 jusqu'au dernier. Pour chaque passage, 5000 adresses sont prises
 semi-aléatoirement. De nouveaux passages sont effectués jusqu'à atteindre 5000
 recherches réussies ou 1 million de recherches au total.
@@ -271,7 +272,7 @@ l'arbre compressé en IPv4 est très faible (6 pour 500 000 routes) tandis que l
 profondeur de l'arbre radix avec 40 000 routes est d'environ 40.
 
 Deuxièmement, bien que la fonction [`fib_lookup()`][fib_lookup()] pour IPv4 et
-la fonction [`ip6_route_output_flags()`][ip6_route_output_flags()] pour IPv6 ont
+la fonction [`ip6_route_output_flags()`][ip6_route_output_flags()] pour IPv6 aient
 des coûts fixes liés à l'évaluation des règles de routage, IPv4 dispose de
 plusieurs optimisations quand ces règles de routage n'ont pas été
 modifiées[^ipv6opt]. Ces optimisations sont retirées au premier changement. Dans
@@ -279,7 +280,7 @@ ce cas, IPv4 est impacté de 30 ns. Cela laisse encore un désavantage de 100 
 pour IPv6.
 
 [^ipv6opt]:
-    Les mêmes optimisations seraient appliquables à IPv6 mais personne
+    Les mêmes optimisations seraient applicables à IPv6 mais personne
     ne s'est [encore][ipv6opt] penché dessus.
 
 Regardons où le temps CPU est dépensé pour chacune des deux fonctions. Voici un
@@ -296,7 +297,7 @@ table *main*. Le reste du temps consiste à évaluer les règles de routage
 cet exemple).
 
 Voici le graphique équivalent pour la fonction
-IPV6 [`ip6_route_output_flags()`][ip6_route_output_flags()] :
+IPv6 [`ip6_route_output_flags()`][ip6_route_output_flags()] :
 
 ![Graphique flamegraph pour la recherche de routes en IPv6](self://media/images/linux/ipv6-fib-lookup-flamegraph.svg "Répartition par fonctions du temps CPU dépensé lors de la recherche d'une route IPv6. L'axe horizontal est le temps total écoulé (300 ns). Le graphique est interactif.")
 
@@ -335,7 +336,7 @@ est capable d'insérer 2 millions de routes en moins de 10 secondes.
 # Utilisation mémoire
 
 Les nœuds de l'arbre radix (`struct fib6_node`) et les informations de routage
-(`struct rt6_info`) sont allouées via l'[allocateur
+(`struct rt6_info`) sont alloués via l'[allocateur
 slab][slab allocator][^percpu]. Il est donc possible d'extraire du fichier
 `/proc/slabinfo` la quantité de mémoire utilisée à condition de démarrer le
 noyau avec l'option `slab_nomerge` :
@@ -381,7 +382,7 @@ Les points à retenir sont :
  - l'utilisation mémoire reste raisonnable (20 Mio pour 40 000 routes).
 
 Comparé à IPv4, IPv6 dans Linux ne suscite pas le même intérêt, notamment en
-terme d'optimisations. Heureusement, les choses s'améliorent avec son adoption
+termes d'optimisations. Heureusement, les choses s'améliorent avec son adoption
 graduelle et son utilisation à l'échelle.
 
 *[OUI]: Organizationally Unique Identifier

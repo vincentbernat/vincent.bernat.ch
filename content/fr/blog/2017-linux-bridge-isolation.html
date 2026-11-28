@@ -9,7 +9,7 @@ tags:
   - network
   - linux
   - security
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "En bref"
@@ -25,7 +25,7 @@ d'interconnecter plusieurs segments Ethernet ensemble. C'est un
 
 Un usage typique est exposé dans la figure
 ci-dessous. L'**hyperviseur** exécute trois **machines
-virtuelles**. Chacune d'elle est attachée au **pont** `br0`
+virtuelles**. Chacune d'elles est attachée au **pont** `br0`
 (représenté par un segment horizontal). L'hyperviseur dispose de deux
 interfaces réseau physiques :
 
@@ -224,7 +224,7 @@ dans la fonction `br_pass_frame_up()`.
 
 Une autre possibilité est de rejeter la trame juste après son second
 passage dans la fonction `netif_receive_skb()`. Les programmes XDP
-attachés à l'interface sont évalués avant très tôt. Voici le code de
+attachés à l'interface sont évalués très tôt. Voici le code de
 `xdp_drop_all.c` :
 
     ::c
@@ -293,7 +293,7 @@ plus commode et ne nécessite que quelques cycles CPU supplémentaires.
 
 Avant le second passage dans la fonction `netif_receive_skb()`,
 *Netfilter* a l'occasion de décider du destin de la trame. Il est
-possible de la rejeter à ce moment là :
+possible de la rejeter à ce moment-là :
 
     ::console
     # ebtables -A INPUT --logical-in br0 -j DROP
@@ -332,7 +332,7 @@ cycles CPU, mais sera au final rejeté.
 ## Dépendamment du protocole
 
 À moins de vouloir mettre en place une défense en profondeur, si une
-des méthodes précédente est appliquée, les méthodes présentées
+des méthodes précédentes est appliquée, les méthodes présentées
 ci-dessous ne sont pas nécessaires. Il est tout de même intéressant de
 les connaître car elles sont souvent déjà en place pour d'autres
 raisons.
@@ -357,7 +357,7 @@ Il est également possible d'utiliser `arptables`:
 Une autre méthode est de configurer `arp_ignore` à la valeur 2 pour
 l'interface du pont. Le noyau ne répondra aux requêtes ARP que si
 l'adresse IP cible est configurée sur l'interface entrante. Comme
-l'interface du pont n'a pas d'IP, cela revient à ignorer toute les
+l'interface du pont n'a pas d'IP, cela revient à ignorer toutes les
 requêtes.
 
     ::console
@@ -415,7 +415,7 @@ rejeté lors de la consultation des tables de routage :
 
 Une autre option est d'utiliser une règle de routage. Cela permet de
 rejeter le paquet un brin plus tôt, toujours pendant l'évaluation des
-routes
+routes :
 
     ::console
     # ip rule add iif br0 blackhole
@@ -436,7 +436,7 @@ une règle de routage.
 Dans l'exemple ci-dessus, la machine virtuelle reçoit des réponses
 ICMP car celles-ci sont routées à travers le réseau d'infrastructure
 vers Internet (c'est-à-dire que l'hyperviseur a une route par défaut
-une passerelle qui va également faire du NAT vers Internet).
+vers une passerelle qui va également faire du NAT vers Internet).
 
 Pour vérifier si l'on est « vulnérable » malgré l'absence de réponse
 ICMP, il convient de regarder si une entrée est présente dans la table

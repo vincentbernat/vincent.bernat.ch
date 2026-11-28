@@ -181,14 +181,14 @@ décision. Enfin, en ❺, nous acceptons le paquet.
 ### Fichiers d'en-tête
 
 Si vous compilez le source C avec `clang`, vous obtenez des erreurs dues à des
-entêtes manquantes. La méthode conseillée pour résoudre ce problème consiste à
+en-têtes manquants. La méthode conseillée pour résoudre ce problème consiste à
 générer un fichier `vmlinux.h` avec `bpftool` :
 
 ```console
 $ bpftool btf dump file /sys/kernel/btf/vmlinux format c > vmlinux.h
 ```
 
-Ensuite, incluez les entêtes suivantes[^kernel] :
+Ensuite, incluez les en-têtes suivants[^kernel] :
 
 ```c
 #include "vmlinux.h"
@@ -197,7 +197,7 @@ Ensuite, incluez les entêtes suivantes[^kernel] :
 
 [^kernel]:
     Certains exemples incluent `<linux/bpf.h>` au lieu de `"vmlinux.h"`.
-    Cela rend votre programme eBPF dépendant des entêtes du noyau installées.
+    Cela rend votre programme eBPF dépendant des en-têtes du noyau installés.
 
 Pour mon noyau 6.17, le fichier `vmlinux.h` généré est assez volumineux :
 2,7 Mio. De plus, `bpf/bpf_helpers.h` est fourni avec libbpf. Cela ajoute une
@@ -332,7 +332,7 @@ if err := unix.SetsockoptInt(socketFD, unix.SOL_SOCKET, unix.SO_ATTACH_REUSEPORT
 Nous sommes maintenant prêts à traiter les paquets. Chaque routine Go incrémente
 un compteur pour chaque paquet reçu[^s3] :
 
-[^s3]: Le code complet se trouve dans [`balancing_test.go`][s3]
+[^s3]: Le code complet se trouve dans [`balancing_test.go`][s3].
 
 [s3]: https://github.com/vincentbernat/ebpf-reuseport-go/blob/f932198b577a6ae48560434ca91ec471d9ed7d75/balancing_test.go
 
@@ -437,7 +437,7 @@ ensemble de routines. Une fois configurées, elles commencent à recevoir des
 paquets. Si nous arrêtons proprement l'ensemble initial de routines, nous ne
 perdons aucun paquet[^s4] !
 
-[^s4]: Le code complet se trouve dans [`graceful_test.go`][s4]
+[^s4]: Le code complet se trouve dans [`graceful_test.go`][s4].
 
 [s4]: https://github.com/vincentbernat/ebpf-reuseport-go/blob/f932198b577a6ae48560434ca91ec471d9ed7d75/graceful_test.go
 
@@ -504,7 +504,7 @@ for {
 
 Avec TCP, cet aspect est plus simple : après avoir activé le paramètre noyau
 `net.ipv4.tcp_migrate_req`, le noyau migre automatiquement les connexions en
-attentes vers une chaussette aléatoire du même groupe. Alternativement, eBPF peut
+attente vers une chaussette aléatoire du même groupe. Alternativement, eBPF peut
 également [contrôler cette migration][controlled by ebpf]. Les deux
 fonctionnalités sont disponibles depuis Linux 5.14.
 

@@ -4,7 +4,7 @@ uuid: d001e3f6-f70b-4b80-ab64-718c5c04bfe1
 cover: benchs-ssl/stunnel-stud-nginx-1cpu.png
 tags:
   - network-tls
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 Pour les pressés : les meilleures performances pour une terminaison
@@ -109,15 +109,15 @@ qu'elle soit sélectionnée. C'est donc essentiellement côté serveur que
 la configuration doit être faite.
 
 Le dernier réglage particulièrement important est celui du cache de
-sessions. Il influe aussi bien les performances que la latence. Durant
+sessions. Il influe aussi bien sur les performances que sur la latence. Durant
 le premier échange, le serveur va envoyer un *identifiant de
 session*. Lors des échanges suivants, le client pourra présenter cet
 identifiant pour demander à effectuer une poignée de main abrégée
-(*abbreviated handhsake*). Celle-ci est plus courte (amélioration de
+(*abbreviated handshake*). Celle-ci est plus courte (amélioration de
 la latence par suppression d'un aller-retour) et autorise à réutiliser
 le secret principal négocié précédemment (augmentation des
 performances en sautant l'étape la plus coûteuse).
-[L'article d'Adam Langley][ssltips] contient une session expliquant
+[L'article d'Adam Langley][ssltips] contient une section expliquant
 plus en détail ce mécanisme (avec des dessins).
 
 Le tableau suivant montre quelle est la suite d'algorithmes choisie
@@ -149,7 +149,7 @@ L5630][l5630] tournant à 2.13GHz pour un total de huit cœurs, sans
 *hyperthreading*, avec un noyau 2.6.39 (`HZ` égal à 250) et deux
 cartes réseau Intel 82576. Le sous-système de suivi des connexions de
 Linux a été désactivé et la limite sur le nombre de fichiers ouverts a
-été monté à 100 000.
+été montée à 100 000.
 
 Un boîtier [Spirent Avalanche 2900][avalanche] est mis en œuvre pour
 conduire les tests. À noter que c'est lui qui va imposer la suite
@@ -160,7 +160,7 @@ du nombre de sessions par seconde. Comme nous voulons également
 observer l'effet du cache de sessions, le scénario joué pour chaque
 client contient quatre requêtes successives pour lesquelles il y aura
 réutilisation de l'identifiant de session. Il n'y a ni compression, ni
-utilisation d'un mécanisme de persistence des requêtes HTTP. Les pages
+utilisation d'un mécanisme de persistance des requêtes HTTP. Les pages
 servies sont de 1024 octets exactement.
 
 Notons enfin que HAProxy est capable de servir 22 000 requêtes par
@@ -181,10 +181,10 @@ clé de 1024 bits. Voici le résultat obtenu avec *stud* (en version
 Le graphique du haut est le plus important. La ligne bleue représente
 le nombre de transactions par seconde (TPS) tentées par l'Avalanche
 tandis que la ligne verte indique le nombre de TPS qui ont
-réussies. Quand les deux lignes commencent à diverger, cela indique
+réussi. Quand les deux lignes commencent à diverger, cela indique
 que nous avons atteint un maximum de ce que peut supporter la
 solution. La ligne rouge, qui représente le nombre de TPS qui ont
-échouées, commence alors à monter.
+échoué, commence alors à monter.
 
 Plusieurs points sont mis en exergue : le nombre maximal de TPS (788
 TPS), le nombre maximal de TPS en maintenant un temps de réponse
@@ -297,7 +297,7 @@ La dernière chose à tester est l'influence du cache de sessions. Comme
 nous sommes sur un réseau local, la latence est relativement minimale
 et nous n'allons voir qu'un des points positifs de ce cache : des
 performances accrues au niveau des TPS en raison de l'usage CPU
-moindre. L'économie d'un aller-retour ne sera que peu significatif.
+moindre. L'économie d'un aller-retour ne sera que peu significative.
 
 ![stud: cache de sessions](self://media/images/benchs-ssl/session-reuse.png "Influence de la réutilisation des sessions")
 
@@ -317,7 +317,7 @@ requêtes dans la même session TLS.
 Contexte                    | nginx 1.0.5 | stunnel 4.41  | stud 0.1 ([patched][studsslreuse])
 --------------------------- | ----------- | ------------- | ----------------------------------
 1 cœur, 32 bits             | 512 TPS     | 503 TPS       | 766 TPS
-2 cœur, 32 bits             | 599 TPS     | -             | -
+2 cœurs, 32 bits            | 599 TPS     | -             | -
 32 bits                     | 804 TPS     | 501 TPS       | 4251 TPS
 -                           | **1799 TPS**| -             | **9000 TPS**
 AES256                      | -           | -             | 8880 TPS

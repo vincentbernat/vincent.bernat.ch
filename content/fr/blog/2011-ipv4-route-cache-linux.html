@@ -10,7 +10,7 @@ tags:
   - network
   - linux
   - outdated
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "Avis d'obsolescence"
@@ -97,7 +97,7 @@ permet de visualiser ce cache :
 
 Voici deux exemples :
 
- - Si Linux reçoit un paquet de destiné **203.0.113.15** à  **198.51.100.17**,
+ - Si Linux reçoit un paquet de **203.0.113.15** à  **198.51.100.17**,
    il va trouver le flux correspondant dans le
    cache. Il sait donc immédiatement qu'il a besoin de faire suivre ce
    paquet à la passerelle 192.0.2.1. Aucune vérification n'est
@@ -122,7 +122,7 @@ cache.
     `include/net/dst.h`, `include/net/route.h` et
     `net/ipv4/route.c`.
 
-![Schéma de la table de hachage utilisé pour le cache des routes](self://media/images/linux/routing-cache.svg "Vue partielle avec trois entrées de la table de hachage utilisée par le cache des routes")
+![Schéma de la table de hachage utilisée pour le cache des routes](self://media/images/linux/routing-cache.svg "Vue partielle avec trois entrées de la table de hachage utilisée par le cache des routes")
 
 Une fois qu'une entrée se trouve dans le cache, elle peut être retirée
 par divers mécanismes. La plupart des entrées sont retirées par le
@@ -156,7 +156,7 @@ cache. La plupart d'entre eux sont disponibles via la commande
    le cache est plein. La valeur par défaut convient dans la grande
    majorité des cas.
  - `net.ipv4.route.gc_thresh` est le **seuil de déclenchement du
-   ramasse-miettes**. Celui s'exécute alors toutes les
+   ramasse-miettes**. Celui-ci s'exécute alors toutes les
    `net.ipv4.route.gc_min_interval_ms` millisecondes.
  - `net.ipv4.route.gc_timeout` est la valeur de base utilisée pour
     déterminer si une **entrée est suffisamment ancienne pour être
@@ -186,8 +186,8 @@ documentations mais qui sont désormais obsolètes :
 !!! "Mise à jour (12.2011)"
     Le paramètre `net.ipv4.route.gc_interval` est [de retour dans Linux
     3.2][gcinterval2]. Il est en effet nécessaire pour éviter d'enrayer le
-    ramasse-miette du cache ARP grâce à un nettoyage périodique (contrairement
-    au ramasse-miette qui se déclenche uniquement passé un certain seuil). Il
+    ramasse-miettes du cache ARP grâce à un nettoyage périodique (contrairement
+    au ramasse-miettes qui se déclenche uniquement passé un certain seuil). Il
     est préférable de laisser ce paramètre à sa valeur par défaut qui est 60.
 
 ## Statistiques & surveillance
@@ -235,7 +235,7 @@ elles :
  - `rt_cache_gc_dst_overflow` est le nombre de fois où le cache est
    plus gros que le maximum autorisé. Cela ne doit jamais arriver, sauf
    lorsque la taille du cache est changée.
- - `rt_cache_in_hlist_search` et `rt_cache_out_hlist_search` indique
+ - `rt_cache_in_hlist_search` et `rt_cache_out_hlist_search` indiquent
    combien de fois il a été nécessaire d'avancer dans une liste
    chaînée de la table de hachage : à chaque fois que Linux doit
    suivre le pointeur `next`, un de ces compteurs est incrémenté. Ces
@@ -271,7 +271,7 @@ rapport de `rt_cache_in_hlist_search` avec la somme de
     `net.ipv4.route.gc_threshold` n'est pas atteint. À titre d'exemple, voici ce
     qu'on obtient sur un routeur équipé d'un noyau 2.6.35 et recevant environ
     2500 nouvelles routes par seconde ; le seuil de 1 048 576 n'est jamais
-    atteint et le ramasse-miette ne se déclenche donc jamais :
+    atteint et le ramasse-miettes ne se déclenche donc jamais :
 
     ![Graphique montrant les diverses statistiques issues du cache des routes sous influence de gc_interval](self://media/images/linux/routing-cache-gc-interval.svg "Statistiques issues du cache des routes avec un 2.6.35 pour lequel gc_interval est égal à 60")
 
@@ -320,7 +320,7 @@ peut alors être souhaitable de diminuer `net.ipv4.route.gc_timeout`.
     expirer trop vite, il est possible de doubler la valeur de
     `net.ipv4.route.gc_timeout`.
 
-# Le ramasse-miettes en détails
+# Le ramasse-miettes en détail
 
 Pour mieux comprendre les indications données auparavant, il est
 nécessaire d'examiner le fonctionnement du ramasse-miettes. Celui-ci
@@ -382,7 +382,7 @@ interagissent, regardons `net.ipv4.route.gc_timeout`. Une fois que le
 ramasse-miettes s'est fixé un objectif, il doit choisir les entrées à
 retirer.
 
-Pour se faire, il parcourt la table de hachage depuis sa dernière
+Pour ce faire, il parcourt la table de hachage depuis sa dernière
 position et retire les entrées sélectionnées jusqu'à atteindre son
 objectif. Si l'entrée n'est plus à jour (par exemple, si l'interface
 réseau associée a une configuration différente), elle est
@@ -420,7 +420,7 @@ routes *multipath* n'existe plus et que les nettoyages asynchrones
 !!! "Mise à jour (12.2011)"
     Comme indiqué précédemment, le paramètre `net.ipv4.route.gc_interval` a été
     [réintroduit dans Linux 3.2][gcinterval2]. L'algorithme de nettoyage utilisé
-    est différent de celui du ramasse-miette mais a de nombreuses similitudes.
+    est différent de celui du ramasse-miettes mais a de nombreuses similitudes.
 
     Il est exécuté toutes les `net.ipv4.route.gc_interval` secondes, y compris
     si le seuil défini par `net.ipv4.route.gc_threshold` n'est pas atteint. Il
@@ -431,12 +431,12 @@ routes *multipath* n'existe plus et que les nettoyages asynchrones
     `rhash_entries`. Celui-ci indique le nombre d'entrées du cache qui seront
     examinées (et non le nombre d'entrées qui doivent être supprimées). Si une
     entrée n'est plus valide ou suffisamment ancienne (selon les mêmes critères
-    que pour le ramasse-miette), elle est alors supprimée.
+    que pour le ramasse-miettes), elle est alors supprimée.
 
     Un autre aspect important de cet algorithme est qu'il détermine la taille
     maximale autorisée pour une chaîne. Initialement, cette valeur est de 20
     mais à chaque exécution, l'algorithme la modifie comme étant la longueur
-    moyenne des chaînes qu'il a pu observer augmenté de quatre fois la déviation
+    moyenne des chaînes qu'il a pu observer augmentée de quatre fois la déviation
     standard avec un maximum égal à `net.ipv4.route.gc_elasticity`.
 
     Lors de l'insertion d'une nouvelle entrée dans le cache, une chaîne dont la
@@ -455,8 +455,8 @@ routes *multipath* n'existe plus et que les nettoyages asynchrones
 
 Lors de l'optimisation du cache des routes, `rhash_entries`,
 `net.ipv4.route.gc_elasticity`, `net.ipv4.route.max_size` et
-`net.ipv4.route.gc_threshold` sont liées et ne doivent donc pas être
-modifiées séparément. `net.ipv4.route.gc_thresh` doit être inférieur
+`net.ipv4.route.gc_threshold` sont liés et ne doivent donc pas être
+modifiés séparément. `net.ipv4.route.gc_thresh` doit être inférieur
 au produit de `net.ipv4.route.gc_elasticity` et de `rhash_entries`
 tandis que `net.ipv4.route.max_size` doit y être supérieur.
 
@@ -470,7 +470,7 @@ sont désormais caducs. La meilleure documentation est toujours le code
 étant donné que les documentations tendent à devenir obsolètes.
 
 !!! "Mise à jour (12.2019)"
-    Le ramasse-miette pour le cache des routes IPv6 a un fonctionnement
+    Le ramasse-miettes pour le cache des routes IPv6 a un fonctionnement
     similaire à IPv4. La principale différence est que les entrées du cache sont
     stockées directement parmi l'[arbre des routes IPv6][] et non dans une
     structure dédiée. De plus, depuis Linux 4.2, seules les exceptions PMTU

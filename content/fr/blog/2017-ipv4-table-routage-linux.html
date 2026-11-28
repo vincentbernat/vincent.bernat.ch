@@ -10,7 +10,7 @@ attachments:
 tags:
   - network
   - linux
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 !!! "En bref"
@@ -24,7 +24,7 @@ noyau Linux est la **recherche de la route à utiliser** via la
 fonction [`fib_lookup()`][fib_lookup()]. À partir des informations
 essentielles concernant le datagramme (adresses IP source et
 destination, interfaces, ...), cette fonction doit fournir rapidement
-une décision. Quelques unes des options possibles sont :
+une décision. Quelques-unes des options possibles sont :
 
  - livraison locale (`RTN_LOCAL`) ;
  - routage via un intermédiaire fourni (`RTN_UNICAST`) ;
@@ -106,7 +106,7 @@ Dans l'exemple précédent, la plupart des nœuds n'ont qu'un seul
 fils. Cela entraîne beaucoup de comparaisons bit à bit ainsi qu'un
 usage sous-optimal de la mémoire. Pour résoudre ce problème, il est
 possible de **compresser les chemins** : chaque nœud ayant un fils
-unique (et n'hébergeant par une entrée de routage) est supprimé. Les
+unique (et n'hébergeant pas une entrée de routage) est supprimé. Les
 nœuds restants gagnent une propriété supplémentaire indiquant le
 nombre de bits en entrée qui doivent être ignorés. Un tel trie est
 aussi connu sous le nom d'*arbre Patricia* ou
@@ -122,7 +122,7 @@ recherchée. Dans le cas contraire, on considère que l'entrée n'a pas
 figure ci-dessous montre deux adresses IP qui aboutissent à la même
 feuille :
 
-![Recherche dans un arbre Patricia](self://media/images/linux/lpc-trie-patricia-trie-lookup-v3.svg "Recherche de deux adresses IP dans un arbre Patricia. Les deux IP partagent les mêmes bits aux endroits clefs mais sont différents sur les parties ignorées.")
+![Recherche dans un arbre Patricia](self://media/images/linux/lpc-trie-patricia-trie-lookup-v3.svg "Recherche de deux adresses IP dans un arbre Patricia. Les deux IP partagent les mêmes bits aux endroits clefs mais sont différentes sur les parties ignorées.")
 
 La réduction de la profondeur du trie compense la complexité
 supplémentaire résultant de la nécessité de gérer les faux
@@ -141,7 +141,7 @@ De nombreux systèmes de routage utilisent des arbres Patricia :
 
 En plus de la compression le long des chemins, il est possible de
 **compresser certains sous-arbres**[^ref-lpc]. Cela consiste à
-détecter les sous-arbres **densément peuplés** et de les remplacer par
+détecter les sous-arbres **densément peuplés** et à les remplacer par
 un unique nœud contenant un vecteur de 2<sup>*k*</sup> fils. Ce nœud
 consomme donc *k* bits en entrée au lieu d'un seul. Par exemple, voici
 une version doublement compressée de notre trie précédent :
@@ -165,7 +165,7 @@ nœud. Par contre, si le ratio est actuellement inférieur à 25 %, le
 nœud perd la responsabilité d'un bit. Ces valeurs ne sont pas
 configurables.
 
-L'insertion et la suppression d'une route devient une tâche beaucoup
+L'insertion et la suppression d'une route deviennent une tâche beaucoup
 plus complexe mais le temps de recherche est également sensiblement
 réduit.
 
@@ -199,7 +199,7 @@ Plusieurs structures sont utilisées :
  - [`struct fib_alias`][struct fib_alias] assure le lien entre les
    feuilles et les structures `fib_info`.
 
-Le trie peut etre visualisé à travers `/proc/net/fib_trie`:
+Le trie peut être visualisé à travers `/proc/net/fib_trie`:
 
     ::console
     $ cat /proc/net/fib_trie
@@ -272,7 +272,7 @@ est très réduit.
 ## Performance
 
 À quel point la recherche d'une route est-elle performante ? La
-profondeur maximale du trie reste limité (environ 6 pour une vue
+profondeur maximale du trie reste limitée (environ 6 pour une vue
 complète d'Internet) ce qui rend la recherche particulièrement
 rapide. À l'aide d'un petit [module noyau][kernel module], il est
 possible de mesurer précisément[^bench] le temps utilisé par la
@@ -322,7 +322,7 @@ voir sur le graphique ci-dessous, la quantité de mémoire utilisée est
 linéaire avec le nombre de routes insérées, quelle que soit la forme
 des routes.
 
-![Utilisation mémoire](self://media/images/linux/lpc-trie-memory-v2.svg "Utilisation mémoire du trie par rapport aux nombres de routes insérées. L'axe horizontal utilise une échelle logarithmique. La ligne bleue est une régression linéaire.")
+![Utilisation mémoire](self://media/images/linux/lpc-trie-memory-v2.svg "Utilisation mémoire du trie par rapport au nombre de routes insérées. L'axe horizontal utilise une échelle logarithmique. La ligne bleue est une régression linéaire.")
 
 Les résultats sont très bons : deux millions de routes tiennent dans
 256 Mio !

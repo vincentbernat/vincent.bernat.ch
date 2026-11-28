@@ -49,7 +49,7 @@ Le problème et ses solutions sont bien connus. Parmi les articles récemment
 parus sur le sujet, « [Introduction to modern network load-balancing and
 proxying][] » donne un aperçu de l'état de l'art. Google a publié « [Maglev: A
 Fast and Reliable Software Network Load Balancer][maglev] » décrivant en détail
-leur solution interne[^morningpaper]. Cependant, le logiciel associé n'est pas
+sa solution interne[^morningpaper]. Cependant, le logiciel associé n'est pas
 disponible. Fondamentalement, la construction d'une solution d'équilibrage de
 charge consiste à assembler trois composants :
 
@@ -420,7 +420,7 @@ qu'on puisse mettre hors service proprement un répartiteur de charge L7.
     sysctl -qw net.ipv4.vs.expire_nodest_conn=0
     sysctl -qw net.ipv4.vs.expire_quiescent_template=0
 
-L'algorithme *Maglev* sera disponible dans Linux 4.18, grâce au travail de [Inju
+L'algorithme *Maglev* sera disponible dans Linux 4.18, grâce au travail d'[Inju
 Song][]. Pour les noyaux plus anciens, j'ai préparé un
 [rétroportage][backport][^backport]. Le substituer par un autre algorithme, tel
 que `sh`, rend l'ensemble moins robuste.
@@ -434,7 +434,7 @@ Le DSR est mis en place avec le mode tunnel. Cette méthode est compatible avec
 les réseaux routés. Les requêtes sont encapsulées vers le nœud choisi à l'aide du
 [protocole IPIP][IPIP encapsulation]. Cela ajoute un léger surcoût et entraîne
 des problèmes de MTU. Si possible, utilisez une MTU plus grande entre le second
-et troisième niveau[^mtu]. Dans le cas contraire, autorisez explicitement la
+et le troisième niveau[^mtu]. Dans le cas contraire, autorisez explicitement la
 fragmentation des paquets IP :
 
     ::sh
@@ -503,7 +503,7 @@ quelques minutes puis en ajoutant les nouveaux équilibreurs L7.
 ![Instabilité de la répartition L4 3/3](self://media/images/multitier-lb/l4-failure3.svg
 "Un équilibreur de charge L4 et un équilibreur de charge L7 reviennent à la vie.
 L'algorithme de hachage cohérent garantit que seul un cinquième des connexions
-existantes serait déplacé vers le nouvel équilibreur L7. Certains d'entre eux
+existantes serait déplacé vers le nouvel équilibreur L7. Certaines d'entre elles
 continuent d'être acheminés par le répartiteur L4 d'origine qui connait la
 destination correcte, ce qui atténue l'impact.")
 
@@ -587,7 +587,7 @@ le fichier `/etc/lb/ext`. Par exemple, en mettant le contenu suivant,
 Tous les fichiers de configuration pour la mise en place de chaque niveau sont
 disponibles dans un [dépôt Git][Git repository]. Si vous voulez reproduire
 cette configuration à une échelle plus petite, il est possible de fusionner le
-second et le troisième niveau, soit avec des espaces de nom, soit avec une
+second et le troisième niveau, soit avec des espaces de noms, soit avec une
 configuration spécifique de type [*localnode*][localnode]. Même si vous n'avez
 pas besoin de ces services directs, vous devriez garder le dernier niveau :
 alors que les serveurs frontaux vont et viennent, les équilibreurs de charge L7

@@ -8,7 +8,7 @@ tags:
   - programming-c
   - security
 featured: true
-ai-usage: Corrections grammaticales (Claude Opus 4.6)
+ai-usage: Corrections grammaticales (Claude Opus 5.5)
 ---
 
 La faille [CVE-2015-3456][], aussi connue sous le nom [VENOM][], exploite une faiblesse dans l'implémentation du contrôleur de disquettes de [QEMU][]:
@@ -246,7 +246,7 @@ ceci[^more] :
     explique plus en détail cette organisation.
 
 L'espace aléatoire introduit entre les différentes zones (ASLR)
-permettent de rendre la tâche d'un attaquant plus difficile quand il
+permet de rendre la tâche d'un attaquant plus difficile quand il
 veut référencer une fonction particulière. Sur x86-64, l'organisation
 est similaire. Le point important est que **l'adresse de base de
 l'exécutable est fixe**.
@@ -289,7 +289,7 @@ symboles est une adresse absolue :
         47: 0000000000602080   256 OBJECT  LOCAL  DEFAULT   25 command_to_handler
 
 Ainsi, dans l'exemple ci-dessus, l'adresse du tableau
-`command_to_​handler[]`, est simplement `0x602080`.
+`command_to_​handler[]` est simplement `0x602080`.
 
 ### Le cas difficile
 
@@ -339,7 +339,7 @@ calculer l'emplacement mémoire du tableau :
 L'adresse de base est `0x7f6c13b31000`, le décalage relatif est
 `0x202080` et donc le tableau se trouve à l'adresse mémoire
 `0x7f6c13d33080`. Il est possible de vérifier cette valeur avec
-`gdb` : with `gdb`:
+`gdb` :
 
     ::console
     $ print &command_to_handler
@@ -380,8 +380,8 @@ processus cible :
         return 0;
     }
 
-Ensuite, récupérons le tableau `command_to_handler[]`, modifions le et
-réécrivons le en mémoire[^write].
+Ensuite, récupérons le tableau `command_to_handler[]`, modifions-le et
+réécrivons-le en mémoire[^write].
 
     ::c
     static int
@@ -476,7 +476,7 @@ Les principales étapes sont alors les suivantes :
  2. **Obtenir le nom de l'exécutable** depuis `/proc/PID/exe`.
  3. Lire le fichier `/proc/PID/maps` afin de **trouver l'adresse de base**.
  4. Effectuer certaines **vérifications supplémentaires**:
-      - vérifier qu'il y a bien un entête ELF à l'adresse de base (via quatre octets magiques),
+      - vérifier qu'il y a bien un en-tête ELF à l'adresse de base (via quatre octets magiques),
       - vérifier le type de l'exécutable (`ET_EXEC` pour les exécutables normaux, `ET_DYN` pour les PIE),
       - récupérer et comparer le *build ID* avec celui attendu.
  5. À partir de l'adresse de base et du décalage fourni, **calculer l'emplacement du tableau `command_to_handler[]`**.
