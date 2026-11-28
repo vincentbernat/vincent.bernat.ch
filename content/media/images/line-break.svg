@@ -2,7 +2,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="204" viewBox="0 0 940 204">
 <style>
 svg { font-variant-ligatures: none; }
-.lf1-background { fill: #fff9f0; }
 .lf1-text { font-family: serif; font-size: 20px; fill: #000; }
 .lf1-caption { font-family: sans-serif; font-size: 15px; fill: #404040; }
 .lf1-on { fill: #21519c; }
@@ -11,13 +10,13 @@ svg { font-variant-ligatures: none; }
 .lf1-shy { fill: #d00; }
 .lf1-nbsp { fill: #80c; }
 .lf1-hidden { visibility: hidden; }
+.lf1-player ~ g { display: none; }
 </style>
 <view id="firefox" viewBox="0 0 940 204"/>
 <view id="chrome" viewBox="0 204 940 204"/>
 <view id="webkit" viewBox="0 408 940 204"/>
 <view id="preprocess" viewBox="0 612 940 204"/>
 <g transform="translate(0 0)">
-<rect width="940" height="204" class="lf1-background"/>
 <text class="lf1-caption" x="24" y="40">Firefox 160 · 810px</text>
 <text class="lf1-text" x="24" y="83.69">Le</text>
 <text class="lf1-text" x="50" y="83.69">marin</text>
@@ -73,7 +72,6 @@ svg { font-variant-ligatures: none; }
 <rect x="834" y="54" width="1" height="132" class="lf1-edge"/>
 </g>
 <g transform="translate(0 204)">
-<rect width="940" height="204" class="lf1-background"/>
 <text class="lf1-caption" x="24" y="40">Chromium 157 · 810px</text>
 <text class="lf1-text" x="24" y="83.69">Le</text>
 <text class="lf1-text" x="50" y="83.69">marin</text>
@@ -129,7 +127,6 @@ svg { font-variant-ligatures: none; }
 <rect x="834" y="54" width="1" height="132" class="lf1-edge"/>
 </g>
 <g transform="translate(0 408)">
-<rect width="940" height="204" class="lf1-background"/>
 <text class="lf1-caption" x="24" y="40">WebKitGTK 2.54 · 810px</text>
 <text class="lf1-text" x="24" y="83.69">Le</text>
 <text class="lf1-text" x="50" y="83.69">marin</text>
@@ -185,7 +182,6 @@ svg { font-variant-ligatures: none; }
 <rect x="834" y="54" width="1" height="132" class="lf1-edge"/>
 </g>
 <g transform="translate(0 612)">
-<rect width="940" height="204" class="lf1-background"/>
 <text class="lf1-caption" x="24" y="40">Firefox 160 · 810px</text>
 <text class="lf1-text" x="24" y="83.69">Le</text>
 <text class="lf1-text" x="50" y="83.69">marin</text>
@@ -312,16 +308,13 @@ svg { font-variant-ligatures: none; }
       pretty: new Set(combos.map((c) => c.p)).size > 1,
     };
 
-    // Drawn over the first frame, in the row of the animation
+    // Drawn in the row of the animation, before the static frames to hide them
     const box = svg.viewBox.baseVal;
     const canvas = create(svg, "g", {
       transform: `translate(0 ${data.row * box.height})`,
+      class: "lf1-player",
     });
-    create(canvas, "rect", {
-      width: box.width,
-      height: box.height,
-      class: "lf1-background",
-    });
+    svg.insertBefore(canvas, svg.querySelector("g"));
     const caption = create(canvas, "text", {
       x: pad,
       y: pad + 16,
