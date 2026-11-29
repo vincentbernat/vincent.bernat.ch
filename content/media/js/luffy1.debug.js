@@ -178,7 +178,7 @@ const drawSpaces = () => {
   for (let node; (node = walker.nextNode());) {
     if (node.parentElement.closest("script, style")) continue;
     const block = node.parentElement.closest(ragBlocks);
-    if (block?.closest("main.lf-main")) {
+    if (block?.closest("main.lf-main") && !block.closest(".toc")) {
       if (!blocks.has(block)) blocks.set(block, { rects: [], nodes: [] });
       blocks.get(block).nodes.push(node);
       if (node.data.trim()) {
