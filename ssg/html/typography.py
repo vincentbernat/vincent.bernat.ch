@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Literal
 import pyphen
 
 from . import ctypography
-from .dom import INLINE_TAGS, classes, localname, select
+from .dom import INLINE_TAGS, classes, element, localname, select
 
 if TYPE_CHECKING:
     import lxml.etree
@@ -111,6 +111,26 @@ def ignored(el: lxml.etree._Element) -> bool:
     )
 
 
+def superscripts(slot: Slot) -> None:
+    """Turn text between SUP_START and SUP_END into sup elements."""
+    text = slot.get()
+    if ctypography.SUP_START not in text:
+        return
+    before, _, rest = text.partition(ctypography.SUP_START)
+    inner, _, after = rest.partition(ctypography.SUP_END)
+    slot.put(before or None)
+    sup = element(slot.el, "sup")
+    sup.text = inner
+    sup.tail = after or None
+    if slot.attr == "text":
+        slot.el.insert(0, sup)
+    else:
+        parent = slot.el.getparent()
+        assert parent is not None
+        parent.insert(parent.index(slot.el) + 1, sup)
+    superscripts(Slot(sup, "tail"))
+
+
 def punctuate(container: lxml.etree._Element, hyphens: bool = False) -> None:
     """Fix quotes and spaces in the text of an element, outside of code. When
     hyphens is true, also add soft hyphens in paragraphs and lists."""
@@ -125,8 +145,12 @@ def punctuate(container: lxml.etree._Element, hyphens: bool = False) -> None:
             run.text = text.translate(source_spaces)
             run.smarten()
             run.space()
+            run.ordinals()
             run.hyphenate()
             run.write()
+            for slot in run.slots:
+                assert isinstance(slot, Slot)
+                superscripts(slot)
         run = ctypography.Run()
 
     def walk(

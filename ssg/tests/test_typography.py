@@ -136,6 +136,38 @@ class TestTypography(unittest.TestCase):
             ]
         )
 
+    def test_ordinals(self) -> None:
+        self.check(
+            [
+                ("<div>The 8th bit</div>", "<div>The 8<sup>th</sup> bit</div>"),
+                (
+                    "<div>1st, 2nd, 3rd, 11th, 12th, 13th, 21st, 22nd, 113th</div>",
+                    (
+                        "<div>1<sup>st</sup>, 2<sup>nd</sup>, 3<sup>rd</sup>, "
+                        "11<sup>th</sup>, 12<sup>th</sup>, 13<sup>th</sup>, "
+                        "21<sup>st</sup>, 22<sup>nd</sup>, 113<sup>th</sup></div>"
+                    ),
+                ),
+                (
+                    "<div>Le 3ème et le 1er, la 1re, la 1ère</div>",
+                    (
+                        "<div>Le 3<sup>ème</sup> et le 1<sup>er</sup>, "
+                        "la 1<sup>re</sup>, la 1<sup>ère</sup></div>"
+                    ),
+                ),
+                (
+                    "<div><em>On the 8th</em> and 9th.</div>",
+                    "<div><em>On the 8<sup>th</sup></em> and 9<sup>th</sup>.</div>",
+                ),
+                # Not ordinals
+                (
+                    "<div>6rd, 11st, 3th, 10er, 8ths, a8th, 1.5th</div>",
+                    "<div>6rd, 11st, 3th, 10er, 8ths, a8th, 1.5th</div>",
+                ),
+                ("<div><code>8th</code></div>", "<div><code>8th</code></div>"),
+            ]
+        )
+
     def test_all_spaces(self) -> None:
         found = {
             chr(c)

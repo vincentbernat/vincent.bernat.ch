@@ -15,6 +15,8 @@ NBSP = "\u00a0"  # NO-BREAK SPACE
 SHY = "\u00ad"  # SOFT HYPHEN
 ZWSP = "\u200b"  # ZERO WIDTH SPACE
 ZWJ = "\u200d"  # ZERO WIDTH JOINER
+SUP_START = "\ufdd0"  # Noncharacter, start of a superscript
+SUP_END = "\ufdd1"  # Noncharacter, end of a superscript
 
 
 @cython.cfunc
@@ -281,6 +283,34 @@ def version_space(text: str, i: cython.Py_ssize_t) -> cython.bint:
     return True
 
 
+@cython.cfunc
+def ordinal_at(text: str, start: cython.Py_ssize_t, i: cython.Py_ssize_t) -> str:
+    """Ordinal suffix at i for the figures in text[start:i], like "th" for
+    "8th", or an empty string."""
+    last: cython.Py_UCS4 = text[i - 1]
+    teen: cython.bint = i - start >= 2 and text[i - 2] == "1"
+    suffixes: tuple
+    if last == "1" and not teen:
+        suffixes = ("st",)
+    elif last == "2" and not teen:
+        suffixes = ("nd",)
+    elif last == "3" and not teen:
+        suffixes = ("rd",)
+    else:
+        suffixes = ("th",)
+    if i - start == 1 and last == "1":
+        suffixes += ("er", "ère", "re")
+    else:
+        suffixes += ("ème",)
+    end: cython.Py_ssize_t
+    for suffix in suffixes:
+        if text.startswith(suffix, i):
+            end = i + len(cython.cast(str, suffix))
+            if end == len(text) or not is_word(text[end]):
+                return cython.cast(str, suffix)
+    return ""
+
+
 @cython.cclass
 class Run:
     """Text of several slots as one string, so patterns work across inline
@@ -470,6 +500,30 @@ class Run:
                 changes.append((i, i + 1, NNBSP))
             elif version_space(text, i):
                 changes.append((i, i + 1, NBSP))
+        self.edit(changes)
+
+    def ordinals(self) -> None:
+        """Put ordinal suffixes, like in "8th" or "3ème", between SUP_START
+        and SUP_END."""
+        text: str = self.text
+        n: cython.Py_ssize_t = len(text)
+        i: cython.Py_ssize_t = 0
+        start: cython.Py_ssize_t
+        suffix: str
+        changes: list = []
+        while i < n:
+            if not is_figure(text[i]):
+                i += 1
+                continue
+            start = i
+            while i < n and is_figure(text[i]):
+                i += 1
+            # Not inside a word or a decimal number
+            if start > 0 and (is_word(text[start - 1]) or text[start - 1] in ".,"):
+                continue
+            suffix = ordinal_at(text, start, i)
+            if suffix:
+                changes.append((i, i + len(suffix), SUP_START + suffix + SUP_END))
         self.edit(changes)
 
     def hyphenate(self) -> None:
