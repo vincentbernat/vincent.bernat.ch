@@ -112,7 +112,10 @@
             };
             inherit (pkgs) nodejs;
             derivationArgs = {
-              nativeBuildInputs = [ pkgs.esbuild ];
+              nativeBuildInputs = [
+                pkgs.esbuild
+                pkgs.fontforge
+              ];
               postInstall = ''
                 # baguetteBox's UMD wrapper uses `this` as the global, which is
                 # undefined when loaded as an ES module. Use the CommonJS branch
@@ -156,6 +159,15 @@
                         import "@videojs/html/media/hls-video";' \
                     | esbuild --bundle --loader=js --format=iife \
                       --outfile=node_modules/@videojs/html/dist/videojs.bundle.js
+                )
+
+                # KaTeX fonts are heavier than Literata at weight 350
+                (
+                  cd $out/node_modules/katex/dist/fonts
+                  ls KaTeX_Main-Regular.ttf
+                  fontforge -quiet -lang=py -script ${./tools/katex-thin.py} \
+                    2> $TMPDIR/fontforge.log \
+                    || { cat $TMPDIR/fontforge.log; false; }
                 )
               '';
             };
