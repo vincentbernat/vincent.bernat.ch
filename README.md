@@ -92,7 +92,7 @@ npm outdated
 Add or upgrade a dependency:
 
 ```
-npm install --package-lock-only temml@latest
+npm install --package-lock-only katex@latest
 ```
 
 Update all dependencies:

@@ -157,21 +157,6 @@
                     | esbuild --bundle --loader=js --format=iife \
                       --outfile=node_modules/@videojs/html/dist/videojs.bundle.js
                 )
-
-                # Temml only uses PostScript names for math fonts. Linux
-                # needs family names.
-                (
-                  cd $out/node_modules/temml/dist
-                  sed -E -i "/font-family/{
-                    s/'([A-Za-z]+)-Regular'/'\1', &/g
-                    :a
-                    s/'([A-Za-z ]*[a-z])([A-Z][A-Za-z ]*)'/'\1 \2'/
-                    ta
-                    s/'([A-Za-z ]*[A-Z])([A-Z][a-z][A-Za-z ]*)'/'\1 \2'/
-                    ta
-                  }" Temml-*.css
-                  grep -q "'STIX Two Math', 'STIXTwoMath-Regular'" Temml-Local.css
-                )
               '';
             };
           };

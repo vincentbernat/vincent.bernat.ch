@@ -66,6 +66,39 @@ Compte |                        | Débit   | Crédit
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris dapibus dolor id
 odio laoreet, et tempor augue gravida. Donec sed sodales arcu.
 
+## Formulae
+
+First, the server needs a public and a private key. Here are the main
+steps to generate them:
+
+ 1. Pick two random distinct prime numbers $`p`$ and $`q`$, each
+    roughly the same size.
+ 2. Compute $`n=pq`$. It is the _modulus_.
+ 3. Compute $`\varphi(n)=(p-1)(q-1)`$.
+ 4. Choose an integer $`e`$ such that $`1<e<\varphi(n)`$ and
+    $`\gcd(\varphi(n),e) = 1`$ (i.e. $`e`$ and $`\varphi(n)`$ are
+    coprime). It is the _public exponent_.
+ 5. Compute $`d=e^{-1}\bmod\varphi(n)`$. It is the _private key
+    exponent_.
+
+The **public key** is $`(n,e)`$ while the **private key** is $`(n,d)`$. A
+message to be encrypted is first turned into an integer $`m<n`$ (with
+some appropriate padding). It is then encrypted to a ciphered message
+$`c`$ with the public key and should only be decrypted with the private
+key:
+
+ - $`c=m^e\bmod n`$  (encryption)
+ - $`m=c^d\bmod n`$  (decryption)
+
+$`g`$ is a primitive root modulo $`p`$—for every integer $`a`$ coprime to
+$`p`$, there exists an integer $`k`$ such that $`g^k\equiv a\pmod{p}`$. The
+client computes $`A^b\bmod p=g^{ab}\bmod p`$ which is the _premaster secret_.
+
+Diffie-Hellman key exchange described above can easily be translated
+to elliptic curves. Instead of defining $`p`$ and $`g`$, you get some
+elliptic curve, $`y^2=x^3+\alpha x+\beta`$, a prime $`p`$ and a base
+point $`G`$. The client computes $`b\cdot aG=abG`$.
+
 # Long level 1 heading that may span on several lines
 ## Long level 2 heading that may span on several lines
 ### Long level 3 heading that may span on several lines when it is long enough
