@@ -69,7 +69,7 @@ IGNORE = ("*~", "*.bak", ".hg", ".git", ".svn")
 
 # Additional files to load when a selector matches
 LOAD = (
-    (".lf-media-outer, .lf-gallery", ["js/luffy1.rhythm.js"], False),
+    (".lf-media-outer, .lf-gallery, .lf-math", ["js/luffy1.rhythm.js"], False),
     (".lf-sidenote", ["css/luffy1.sidenotes.css"], False),
     (".toc", ["js/luffy1.toc.js", "css/luffy1.toc.css"], False),
     (".codehilite", ["js/luffy1.code.js", "css/luffy1.code.css"], False),

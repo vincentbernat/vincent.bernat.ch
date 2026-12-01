@@ -17,6 +17,7 @@ def fix(root: lxml.etree._Element) -> None:
         formula = next(annotation.iterancestors("x-latex"))
         source = formula.makeelement("span", {"class": "lf-tex"})
         set_flag(source, "hidden")
-        source.text = f"${annotation.text}$"
+        mark = "$$" if select(formula, ".katex-display") else "$"
+        source.text = f"{mark}{annotation.text}{mark}"
         formula.insert(0, source)
         remove(annotation)

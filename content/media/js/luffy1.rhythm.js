@@ -2,7 +2,9 @@
    Rhythmic Sizing Module Level 1: https://www.w3.org/TR/css-rhythm-1/ */
 
 luffy.do(() => {
-  const targets = document.querySelectorAll(".lf-media-outer, .lf-gallery");
+  const targets = document.querySelectorAll(
+    ".lf-media-outer, .lf-gallery, .lf-math",
+  );
   if (!window.ResizeObserver || !targets.length) return;
 
   const heights = new Map();
