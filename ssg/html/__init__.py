@@ -11,6 +11,7 @@ from . import (
     assets,
     figures,
     fingerprint,
+    formulas,
     links,
     reading,
     sidenotes,
@@ -39,6 +40,7 @@ def page(site: Site, resource: Resource, text: str) -> str:
     assets.load(site, root)
     fingerprint.rewrite(site, root)
     links.number(resource, root)
+    formulas.fix(root)
     typography.fix(root)
     return "<!DOCTYPE html>\n" + lxml.html.tostring(root, encoding="unicode")
 
