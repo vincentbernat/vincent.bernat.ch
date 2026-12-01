@@ -211,8 +211,22 @@ const drawSpaces = () => {
 luffy.debug = {
   g() {
     // Cycle debug grid (off → grid → grid on baseline → off).
-    // --lf-baseline-offset is precomputed at build time in :root.
     gridState = (gridState + 1) % 3;
+    if (gridState === 2) {
+      // The bottom of an empty inline-block is on the baseline.
+      const probe = document.createElement("div");
+      probe.style.cssText = "position: absolute; top: 0; visibility: hidden";
+      probe.innerHTML = 'x<span style="display: inline-block"></span>';
+      document.body.appendChild(probe);
+      const offset =
+        probe.lastChild.getBoundingClientRect().bottom -
+        probe.getBoundingClientRect().top;
+      probe.remove();
+      document.documentElement.style.setProperty(
+        "--lf-debug-baseline",
+        `${offset}px`,
+      );
+    }
     const classes = document.documentElement.classList;
     classes.toggle("lf-debug-grid-1", gridState === 1);
     classes.toggle("lf-debug-grid-2", gridState === 2);
