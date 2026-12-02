@@ -16,8 +16,8 @@ if TYPE_CHECKING:
 KINDS = ("monospace", "regular")
 
 # Fonts to subset, with the glyphs to keep and pyftsubset options. For Iosevka,
-# no features needed as there is none except locl, frac, numr, dnom, onum and
-# we don't use them.
+# we only keep TXTR (texture healing). locl, frac, numr, dnom and onum are not
+# used.
 #
 # For Literata, we keep kern since it helps with quality. liga is small. ccmp
 # and mark are not used, but may become useful in the future. onum, tnum are
@@ -30,7 +30,7 @@ KINDS = ("monospace", "regular")
 SUBSET = {
     "iosevka": (
         "monospace",
-        ["--layout-features=", "--desubroutinize", "--no-hinting"],
+        ["--layout-features=TXTR", "--desubroutinize", "--no-hinting"],
     ),
     "literata": (
         "regular",

@@ -352,6 +352,7 @@
                       serifs = "sans";
                       noLigation = true;
                       noCvSs = true;
+                      buildTextureFeature = true;
                       variants = {
                         inherits = "ss05";
                         design = {
