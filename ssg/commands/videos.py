@@ -26,7 +26,7 @@ ARGUMENTS = {
     "2017-netops-org-mode-2.mp4": "--video-bitrate-factor 0.5",
     "2017-netops-org-mode-3.mp4": "--video-bitrate-factor 0.5",
     "2018-adlib-opl2lpt-1-indy3.mp4": (
-        "--video-bitrate-factor 0.5 --audio-bitrate 128 --audio-only"
+        "--video-bitrate-factor 0.5 --audio-bitrate 128 --audio-only --no-thumbnails"
     ),
     "2018-adlib-opl2lpt-2-indy4.mp4": (
         "--video-bitrate-factor 0.5 --audio-bitrate 128 --audio-only"
@@ -39,16 +39,16 @@ ARGUMENTS = {
         "--video-overlay '{resolution}p, HLS'"
     ),
     "2018-opl2-audio-board-1.mp4": (
-        "--video-bitrate-factor 0.3 --audio-bitrate 128 --audio-only"
+        "--video-bitrate-factor 0.3 --audio-bitrate 128 --audio-only --no-thumbnails"
     ),
     "2018-opl2-audio-board-2.mp4": (
         "--video-bitrate-factor 0.6 --poster-seek 10% --audio-bitrate 128 --audio-only"
     ),
     "2019-self-hosted-videos-subtitles.webm": "--poster-seek 15s",
     "2021-network-cmdb.mkv": "--video-bitrate-factor 0.5 --poster-seek 20%",
-    "2021-frnog34-jerikan.mp4": ("--video-bitrate-factor 0.5 --thumbnails-interval 20"),
+    "2021-frnog34-jerikan.mp4": ("--video-bitrate-factor 0.5 --thumbnails-interval 30"),
     "2022-clickhouse-meetup-akvorado.mkv": (
-        "--video-widths 1280 428 --video-bitrates 500 100 --thumbnails-interval 20"
+        "--video-widths 1280 428 --video-bitrates 500 100 --thumbnails-interval 30"
     ),
     "2022-frnog36-akvorado.mp4": (
         "--video-bitrate-factor 0.5 --thumbnails-interval 10"
@@ -103,7 +103,8 @@ def encode_one(video: str, skip_if_exists: bool = False) -> None:
     run(f"cp {short}/index.m3u8 {short}.m3u8", cwd=DIRECTORY)
     if (DIRECTORY / short / "chapters.vtt").is_file():
         run(f"cp {short}/chapters.vtt {short}.chapters.vtt", cwd=DIRECTORY)
-    run(f"mv {short}/thumbnails.vtt {short}.thumbnails.vtt", cwd=DIRECTORY)
+    if (DIRECTORY / short / "thumbnails.vtt").is_file():
+        run(f"mv {short}/thumbnails.vtt {short}.thumbnails.vtt", cwd=DIRECTORY)
 
 
 @command("video-analyze")
