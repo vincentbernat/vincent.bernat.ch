@@ -83,6 +83,21 @@ def css(site: Site, path: str, manifest: Path) -> None:
     file(site, path, manifest, content.encode("utf-8"))
 
 
+VTT_REFERENCE = re.compile(r"^[^\s#]*(images/[^\s#]+)", re.MULTILINE)
+
+
+def vtt(site: Site, source: Path, target: Path) -> None:
+    """Use hashed names for images referenced in a WebVTT file."""
+    content = source.read_text(encoding="utf-8")
+    content = VTT_REFERENCE.sub(
+        lambda mo: site.media_url(site.hashed(mo.group(1))), content
+    )
+    # Earlier builds put a symbolic link to the source there
+    if target.is_symlink():
+        target.unlink()
+    write(target, content)
+
+
 def exist(site: Site, path: str, manifest: Path) -> bool:
     """Check the files listed in a manifest exist."""
     try:

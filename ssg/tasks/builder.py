@@ -222,7 +222,17 @@ class Builder:
     def copy_tasks(self) -> Iterator[Task]:
         for resource in self.copies:
             target = self.out / resource.path
-            if resource.simple_copy:
+            if resource.path.endswith(".thumbnails.vtt"):
+                yield {
+                    "basename": "copy",
+                    "name": resource.path,
+                    "actions": [
+                        (fingerprint.vtt, [self.site, resource.source, target])
+                    ],
+                    "file_dep": [str(resource.source)],
+                    "targets": [str(target)],
+                }
+            elif resource.simple_copy:
                 yield {
                     "basename": "copy",
                     "name": resource.path,

@@ -44,6 +44,9 @@ luffy.do(() => {
       video.setAttribute("src", oldVideo.querySelector(hlsSource).src);
       video.append(...oldVideo.querySelectorAll("track"));
       video.querySelector("track[kind=chapters]")?.setAttribute("default", "");
+      video
+        .querySelector("track[kind=metadata][label=thumbnails]")
+        ?.setAttribute("default", "");
 
       // Switch audio track to match the document language. The tracks are
       // added one by one, wait for the whole list before choosing.

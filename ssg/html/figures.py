@@ -258,12 +258,21 @@ def video(site: Site, resource: Resource, img: lxml.etree._Element, src: str) ->
         track.set("kind", "chapters")
         track.set("label", resource.meta.l10n.chapters)
         img.append(track)
+    # Thumbnails for the seek bar
+    for vtt in vtts:
+        if vtt.name != f"{id}.thumbnails.vtt":
+            continue
+        track = element(img, "track")
+        track.set("src", site.media_url(vtt.path[6:]))
+        track.set("kind", "metadata")
+        track.set("label", "thumbnails")
+        img.append(track)
     # Subtitles
     import langcodes
 
     for vtt in vtts:
         code = vtt.name[len(id) + 1 : -4]
-        if code == "chapters":
+        if code in ("chapters", "thumbnails"):
             continue
         track = element(img, "track")
         track.set("src", site.media_url(vtt.path[6:]))

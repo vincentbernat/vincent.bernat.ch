@@ -46,11 +46,13 @@ ARGUMENTS = {
     ),
     "2019-self-hosted-videos-subtitles.webm": "--poster-seek 15s",
     "2021-network-cmdb.mkv": "--video-bitrate-factor 0.5 --poster-seek 20%",
-    "2021-frnog34-jerikan.mp4": "--video-bitrate-factor 0.5",
+    "2021-frnog34-jerikan.mp4": ("--video-bitrate-factor 0.5 --thumbnails-interval 20"),
     "2022-clickhouse-meetup-akvorado.mkv": (
-        "--video-widths 1280 428 --video-bitrates 500 100"
+        "--video-widths 1280 428 --video-bitrates 500 100 --thumbnails-interval 20"
     ),
-    "2022-frnog36-akvorado.mp4": "--video-bitrate-factor 0.5",
+    "2022-frnog36-akvorado.mp4": (
+        "--video-bitrate-factor 0.5 --thumbnails-interval 10"
+    ),
     "2026-spanning-tree.mp4": "--video-bitrate-factor 0.25",
 }
 
@@ -81,12 +83,18 @@ def encode_one(video: str, skip_if_exists: bool = False) -> None:
     if skip_if_exists and (DIRECTORY / short).is_dir():
         return
     run(f"rm -rf ./{short}", cwd=DIRECTORY)
+    thumbnails = DIRECTORY.parent / "images" / "thumbnails"
+    thumbnails.mkdir(exist_ok=True)
+    for old in thumbnails.glob(f"{short}-[0-9][0-9][0-9].jpg"):
+        old.unlink()
     run(
         "video2hls "
         "--hls-type fmp4 "
         f"--hls-playlist-prefix {short}/ "
         "--audio-separate "
         "--poster-grayscale --poster-quality 70 "
+        "--thumbnails --thumbnails-interval 10 --thumbnails-width 240 "
+        f"--thumbnails-filename '../../images/thumbnails/{short}-{{index}}.jpg' "
         f"{ARGUMENTS[video]} -- {video}",
         cwd=DIRECTORY,
     )
@@ -95,6 +103,7 @@ def encode_one(video: str, skip_if_exists: bool = False) -> None:
     run(f"cp {short}/index.m3u8 {short}.m3u8", cwd=DIRECTORY)
     if (DIRECTORY / short / "chapters.vtt").is_file():
         run(f"cp {short}/chapters.vtt {short}.chapters.vtt", cwd=DIRECTORY)
+    run(f"mv {short}/thumbnails.vtt {short}.thumbnails.vtt", cwd=DIRECTORY)
 
 
 @command("video-analyze")
