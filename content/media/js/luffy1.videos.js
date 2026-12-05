@@ -43,10 +43,18 @@ luffy.do(() => {
       video.setAttribute("preload", oldVideo.preload);
       video.setAttribute("src", oldVideo.querySelector(hlsSource).src);
       video.append(...oldVideo.querySelectorAll("track"));
-      video.querySelector("track[kind=chapters]")?.setAttribute("default", "");
-      video
-        .querySelector("track[kind=metadata][label=thumbnails]")
-        ?.setAttribute("default", "");
+      // Controls are hidden until the first play. Load chapters and
+      // thumbnails only then.
+      video.addEventListener(
+        "play",
+        () =>
+          video
+            .querySelectorAll(
+              "track[kind=chapters], track[kind=metadata][label=thumbnails]",
+            )
+            .forEach((track) => track.setAttribute("default", "")),
+        { once: true },
+      );
 
       // Switch audio track to match the document language. The tracks are
       // added one by one, wait for the whole list before choosing.
