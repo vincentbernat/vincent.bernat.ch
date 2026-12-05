@@ -28,6 +28,7 @@ from . import command, forward
 
 WATCHED = (config.CONTENT, config.LAYOUT, config.ROOT / "ssg")
 UNWATCHED = (config.ROOT / "ssg" / "tests",)
+UNWATCHED_PARENTS = (config.CONTENT / "media" / "videos",)
 # Files outside watched directories
 WATCHED_FILES = (FEEDS,)
 NIX_PROFILES = next(
@@ -61,6 +62,10 @@ IGNORED = re.compile(
 QUIET = (0.05, 1.0)
 
 
+def unwatched(path: Path) -> bool:
+    return path in UNWATCHED or path.parent in UNWATCHED_PARENTS
+
+
 class Watcher:
     """Watch directories for changes with inotify."""
 
@@ -80,13 +85,13 @@ class Watcher:
 
     def add(self, top: Path) -> None:
         """Watch a directory and its subdirectories."""
-        if top.name == "__pycache__" or top in UNWATCHED:
+        if top.name == "__pycache__" or unwatched(top):
             return
         for directory, dirnames, _ in top.walk():
             dirnames[:] = [
                 d
                 for d in dirnames
-                if d != "__pycache__" and directory / d not in UNWATCHED
+                if d != "__pycache__" and not unwatched(directory / d)
             ]
             self.watch(directory, recursive=True)
 
@@ -145,6 +150,8 @@ class Watcher:
             if wd in self.only and name not in self.only[wd]:
                 continue
             path = self.directories[wd] / name
+            if mask & IN_ISDIR and unwatched(path):
+                continue
             changed.append(str(path.relative_to(config.ROOT)))
             if (
                 wd in self.recursive
