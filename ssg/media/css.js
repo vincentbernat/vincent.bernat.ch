@@ -246,7 +246,14 @@ const resolveRootVarsInCustomProps = {
 };
 
 const minify = process.env.CSS_MINIFY === "true";
-const cssDirectory = path.join(__dirname, "..", "..", "content", "media", "css");
+const cssDirectory = path.join(
+    __dirname,
+    "..",
+    "..",
+    "content",
+    "media",
+    "css",
+);
 
 // "calc" mode: resolve a single calc() expression against a stylesheet's :root
 // variables and print the result. Used to compute image sizes in pixels.
@@ -303,22 +310,18 @@ function runProcess() {
             postcssNesting /* baseline 2023 */,
             postcssIsPseudoClass /* baseline 2021 */,
             cssnano({
-                preset: [
-                    "default",
-                    {
-                        /* By default, calc() stays around a resolved
-                           value: for a property where a negative value is
-                           invalid (like width), calc(-1.8rem) resolves to 0
-                           while -1.8rem makes the whole declaration invalid.
-                           This does not matter to us, we just don't want
-                           calc(). */
-                        calc: { unwrapSingleValue: true },
-                        reduceIdents: false,
-                        normalizeWhitespace: minify,
-                        /* Sometimes, fallback values are killed. */
-                        mergeLonghand: false,
-                    },
-                ],
+                browserslist: {
+                    path: path.join(__dirname, "..", "..", "browserslist"),
+                },
+                options: {
+                    /* By default, calc() stays around a resolved value: for a
+                       property where a negative value is invalid (like width),
+                       calc(-1.8rem) resolves to 0 while -1.8rem makes the whole
+                       declaration invalid. This does not matter to us, we just
+                       don't want calc(). */
+                    calc: { unwrapSingleValue: true },
+                },
+                disable: minify ? [] : ["normalizeWhitespace"],
             }),
         ])
             .process(input, { from: undefined })

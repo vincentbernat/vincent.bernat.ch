@@ -38,6 +38,7 @@ SSG = config.ROOT / "ssg"
 CSS_DEPS = [
     str(css.SCRIPT),
     str(css.BASELINE_FONT),
+    str(config.ROOT / "browserslist"),
 ] + [str(p) for p in css.SHARED]
 
 
