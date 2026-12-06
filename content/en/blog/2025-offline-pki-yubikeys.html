@@ -119,6 +119,19 @@ certificate sign`. Be careful and inspect the CSR before signing it, as only the
 subject name can be overridden. Check the [documentation][] for more details.
 Get the available options using the `--help` flag.
 
+!!! "Update (2026-12)"
+    The NSA recently renewed its [call to move to post-quantum cryptography][].
+    The algorithms used by `offline-pki` (P-384, SHA-384, and AES-256 for the
+    management key) are still fine: they match [CNSA 1.0][cnsa]. Post-quantum
+    support is only partial: `offline-pki` can sign CSRs for ML-DSA keys, but
+    the root and intermediate CAs still use ECDSA, as [YubiKeys do not support
+    ML-DSA][] yet. By default, `offline-pki certificate sign` only accepts
+    algorithms matching CNSA (RSA-3072+, P-384, or ML-DSA-87).
+
+[cnsa]: https://www.nsa.gov/resources/cnsa-suite/ "Commercial National Security Algorithm Suite"
+[call to move to post-quantum cryptography]: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/ "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems"
+[yubikeys do not support ml-dsa]: https://www.yubico.com/pqc-beta-program/ "PQC Beta Program"
+
 # The hardware part
 
 To ensure the operations on the root and intermediate CAs are air-gapped,
