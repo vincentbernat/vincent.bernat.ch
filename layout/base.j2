@@ -59,7 +59,11 @@
   <link rel="alternate" href="{{ content_url(feed.url) }}" type="application/atom+xml" title="ATOM feed: {{ format_tag(resource, tag, tagfmt_plain) }}">
 {% endfor %}
 {% from "macros.j2" import nojs_script, reload_script %}
+{% from "macros.j2" import nojs_analytics with context %}
   <script>{{ nojs_script }}</script>
+  <style>
+    {{ nojs_analytics() | indent(4) }}
+  </style>
 {% if not site.mode.production %}
   <script type="module">{{ reload_script }}</script>
 {% endif %}
@@ -131,11 +135,5 @@
 {% for js in resource.meta.js %}
   <script src="{{ media_url('js/' + js) }}" data-name="{{ js }}" type="module"></script>
 {% endfor %}
-  <style>
-    .nojs body:hover {
-      border-width: 0;
-      border-image: url('/api/v0/hit?p={{ content_url(resource.url)|urlencode }}&t={{ resource.meta.title|urlencode }}&r=NoJS&e=false');
-    }
-  </style>
 </body>
 </html>

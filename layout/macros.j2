@@ -288,6 +288,12 @@ try {
 } catch (e) {}
 if (!navigator.webdriver && !/Headless/.test(navigator.userAgent)) listen(false);
 {%- endset %}
+{% macro nojs_analytics() -%}
+.nojs body:hover {
+  border-width: 0;
+  border-image: url('/api/v0/hit?p={{ content_url(resource.url)|urlencode }}&t={{ resource.meta.title|urlencode }}&r=NoJS&e=false');
+}
+{%- endmacro %}
 {% macro csp(extra={}) %}
 {% set directives = {
   "default-src":     "'self' blob:",
