@@ -10,6 +10,13 @@ luffy.do(() => {
   )
     return;
   const path = new URL(canonical).pathname;
+  const fromRSS = location.hash === "#source=RSS";
+  if (fromRSS)
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + location.search,
+    );
 
   /* Send a hit to GoatCounter through the /api/v0/hit endpoint. Call with `luffy.count?.()`. */
   luffy.count = ({ event, title } = {}) => {
@@ -21,7 +28,7 @@ luffy.do(() => {
     const params = new URLSearchParams({
       p: event || path,
       t: title || document.title,
-      r: event ? canonical : document.referrer,
+      r: event ? canonical : fromRSS ? "RSS" : document.referrer,
       q: location.search,
       s: w - (w % step),
       e: !!event,
