@@ -355,11 +355,11 @@ end:
 // return value = Addr{hi: AX, lo: BX, z: CX}
 ```
 
-The compiler does a decent job on the byte shuffling: the eight byte stores of
-`BEPutUint64()` become a single `MOVBEQ`, which stores a register byte-swapped.
-The eight byte loads of `BEUint64()` become a single `MOVBEQ` the other way
-round.[^amd64v3] Three groups of instructions remain: a pack, a copy, and an
-unpack.
+The compiler does a decent job on the byte shuffling: it turns the eight byte
+stores of `BEPutUint64()` into a single `MOVBEQ`, which stores a register
+byte-swapped. It turns the eight byte loads of `BEUint64()` into a single
+`MOVBEQ` the other way round.[^amd64v3] Three groups of instructions remain: a
+pack, a copy, and an unpack.
 
 [^amd64v3]:
     `MOVBEQ` requires `GOAMD64=v3`, matching the [x86-64-v3
@@ -942,9 +942,10 @@ The rule loading through a move, added in Go 1.27, introduced this regression.
 ### Out of order
 
 Let's not give up now! In reality, the rewriting rules run before `memcombine`,
-notably in the `late opt` pass. At this point, the inlined versions of
-`BEPutUint64()` and `BEUint64()` still expand to sixteen byte stores and sixteen
-byte loads, matching their [source code](go://internal/byteorder#BEUint64):
+notably in the `late opt` pass. At this point, the compiler still expands the
+inlined versions of `BEPutUint64()` and `BEUint64()` to sixteen byte stores and
+sixteen byte loads, matching their [source
+code](go://internal/byteorder#BEUint64):
 
 ```go
 func BEUint64(b []byte) uint64 {
@@ -1001,8 +1002,8 @@ The same happens to the other bytes: the rule forwards the four bytes stored
 last, `a16[12]` to `a16[15]`. The twelve other loads now read `a16` instead of
 `addr`.
 
-`BEUint64()` becomes a chain of `Or64`, each one adding a byte shifted into
-place. `memcombine` is a [pass written in Go][memcombine], not a set of rewrite
+The compiler turns `BEUint64()` into a chain of `Or64`, each one adding a byte
+shifted into place. `memcombine` is a [pass written in Go][memcombine], not a set of rewrite
 rules. It starts from the last `Or64` of the chain and collects up to eight
 terms. If each term is a byte load, extended to 64 bits and shifted, and if the
 eight loads read consecutive addresses from the same pointer with the same

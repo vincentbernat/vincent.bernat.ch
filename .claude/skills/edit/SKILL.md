@@ -31,7 +31,9 @@ some hints on the target audience and goals as HTML comments at the beginning.
 - Apply light stylistic edits only. Do not rewrite or restructure.
 - Keep a casual, conversational tone.
 - Suppress passive voice where possible, notably when the actor doing the action
-  is known.
+  is known. But, do not use mediopassive voice: do not transform "the bug was
+  not caught in review" to "the bug escaped review", because the bug is not the
+  one doing the action, but with "the review agent did not catch the bug".
 - Break long sentences into shorter ones.
 - Prefer the present tense.
 - Do not water down a sentence.
