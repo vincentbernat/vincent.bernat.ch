@@ -144,6 +144,22 @@
                   done
                 )
 
+                # Remove the context menu of the neutral skin.
+                (
+                  cd $out/node_modules/@videojs/html/dist/default/internal/skins/neutral-video
+                  grep -q '^<media-context-menu ' template.js
+                  sed -i '/^<media-context-menu /,/^<\/media-context-menu>/d' template.js
+                  for element in context-menu loop-button show-controls-button videojs-version; do
+                    grep -q "define/ui/''${element}.js\";$" register.js
+                    sed -i "\|define/ui/''${element}.js\";$|d" register.js
+                  done
+                  for icon in loop controls minus; do
+                    if grep -q "name=\"''${icon}\"" template.js; then exit 1; fi
+                    grep -q "^[[:space:]]*''${icon}: ''${icon}Icon,$" register.js
+                    sed -i "\|neutral/''${icon}.js\";$|d; /^[[:space:]]*''${icon}: ''${icon}Icon,$/d" register.js
+                  done
+                )
+
                 # Video.js ships one module per component. Bundle the video
                 # preset together with the HLS media element, which runs on
                 # SPF, the Video.js streaming engine. Wrap it in a function:
