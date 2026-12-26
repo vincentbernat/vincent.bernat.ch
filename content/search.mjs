@@ -2,7 +2,7 @@
 //
 //   node search.mjs ADDRESS PORT
 //
-// Without arguments, use the socket provided by systemd.
+// Without arguments, use the socket provided by systemd and exit when idle.
 //
 // Caddy sends requests for /LANG/search?q=QUERY to this server. It runs from the
 // root of the built site: the index is in pagefind/ and results are added to
@@ -14,6 +14,7 @@ import { Server } from "node:net";
 const LANGUAGES = ["en", "fr"];
 const PAGE_SIZE = 10;
 const MAX_QUERY = 100; // characters
+const IDLE_TIMEOUT = 600; // seconds
 const INDEX = new URL("pagefind/", import.meta.url);
 const SITE = new URL("./", import.meta.url);
 
@@ -161,7 +162,14 @@ server.listen(socket, () => {
 
 // Stop accepting connections and serve the current ones before exiting. The
 // close() method for HTTP also closes connections still waiting for a request.
-process.on("SIGTERM", () => {
+function shutdown() {
   Server.prototype.close.call(server);
   setTimeout(() => server.closeIdleConnections(), 1000).unref();
-});
+}
+process.on("SIGTERM", shutdown);
+
+// When idle, shutdown the server
+if (!host) {
+  const idle = setTimeout(shutdown, IDLE_TIMEOUT * 1000).unref();
+  server.on("request", () => idle.refresh());
+}
