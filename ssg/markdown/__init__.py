@@ -1,20 +1,16 @@
 """Markdown conversion."""
 
-from __future__ import annotations
-
 import functools
 import sys
 import unicodedata
-from typing import TYPE_CHECKING
 
 from markdown import Markdown
 from markdown.extensions.codehilite import CodeHiliteExtension
 from markdown.extensions.extra import ExtraExtension
 from markdown.extensions.toc import TocExtension
 
-if TYPE_CHECKING:
-    from ..model.meta import Meta
-    from ..model.site import Site
+lazy from ..model.meta import Meta
+lazy from ..model.site import Site
 
 # Glyphs and unknown references found during conversions, when not None
 collected: dict[str, set[str]] | None = None

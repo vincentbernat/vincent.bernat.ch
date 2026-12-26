@@ -1,21 +1,18 @@
 """Add additional schemas for URL."""
 
-from __future__ import annotations
-
 import functools
 import gzip
 import json
 import posixpath
 import re
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import Any, ClassVar
 
 from markdown.extensions import Extension
 from markdown.preprocessors import Preprocessor
 
-if TYPE_CHECKING:
-    from ..model.meta import Meta
-    from ..model.site import Site
+lazy from ..model.meta import Meta
+lazy from ..model.site import Site
 
 # Built and symlinked here by flake.nix.
 RFC_INDEX = Path(__file__).parent / "rfc-index.json.gz"

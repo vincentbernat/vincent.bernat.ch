@@ -1,13 +1,9 @@
 """Copy files, remove obsolete ones."""
 
-from __future__ import annotations
-
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from .builder import Builder
+lazy from .builder import Builder
 
 
 def symlink(source: Path, target: Path) -> None:

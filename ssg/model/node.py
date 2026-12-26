@@ -1,18 +1,14 @@
 """Nodes: directories of the content, with sorted resources."""
 
-from __future__ import annotations
-
 import functools
 from collections.abc import Iterator
 from operator import attrgetter
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from .. import config, deps
 from .meta import Meta, digest
-
-if TYPE_CHECKING:
-    from .resource import Resource
-    from .site import Site
+lazy from .resource import Resource
+lazy from .site import Site
 
 
 class Node:

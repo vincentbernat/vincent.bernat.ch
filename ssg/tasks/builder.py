@@ -1,7 +1,5 @@
 """Plan the tasks to build the site."""
 
-from __future__ import annotations
-
 import datetime
 import functools
 import json
@@ -9,7 +7,7 @@ import re
 import sys
 from collections.abc import Iterator
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from doit.tools import config_changed, timeout
 
@@ -27,10 +25,8 @@ from . import (
     render,
     sizes,
 )
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 SSG = config.ROOT / "ssg"
 

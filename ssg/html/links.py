@@ -1,17 +1,12 @@
 """Number links and list their URLs at the end of the article, for print."""
 
-from __future__ import annotations
-
 import urllib.parse
-from typing import TYPE_CHECKING
+
+lazy import lxml.etree
 
 from .. import config
 from .dom import select, set_flag, text
-
-if TYPE_CHECKING:
-    import lxml.etree
-
-    from ..model.resource import Resource
+lazy from ..model.resource import Resource
 
 
 def number(resource: Resource, root: lxml.etree._Element) -> None:

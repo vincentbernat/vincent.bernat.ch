@@ -1,19 +1,14 @@
 """Search index."""
 
-from __future__ import annotations
-
 import json
 import re
 import shutil
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from ..tools import run, write
 from .files import copy
-
-if TYPE_CHECKING:
-    from ..model.site import Site
+lazy from ..model.site import Site
 
 
 def extract(target: Path) -> None:

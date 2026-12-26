@@ -1,20 +1,15 @@
 """Render pages, articles and media files."""
 
-from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from .. import deps, fonts, html, templates
 from ..media import css, js, python, svg, text
 from ..tools import write
 lazy from .. import markdown
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 
 def media(site: Site, resource: Resource) -> None:

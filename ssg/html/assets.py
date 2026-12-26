@@ -1,17 +1,12 @@
 """Stylesheets and scripts loaded only when a page needs them."""
 
-from __future__ import annotations
-
 import posixpath
-from typing import TYPE_CHECKING
+
+lazy import lxml.etree
 
 from .. import config
 from .dom import select
-
-if TYPE_CHECKING:
-    import lxml.etree
-
-    from ..model.site import Site
+lazy from ..model.site import Site
 
 
 def load(site: Site, root: lxml.etree._Element) -> None:

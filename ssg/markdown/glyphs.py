@@ -1,7 +1,5 @@
 """Extract glyphs used in code and regular blocks."""
 
-from __future__ import annotations
-
 from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any
 from xml.etree.ElementTree import Element

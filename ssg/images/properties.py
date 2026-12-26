@@ -1,7 +1,5 @@
 """Size of images and if they are opaque or interactive."""
 
-from __future__ import annotations
-
 import base64
 import io
 import json
@@ -10,17 +8,15 @@ import re
 import xml.etree.ElementTree as ET
 from fractions import Fraction
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 lazy from PIL import Image
 lazy from pypdf import PdfReader
 
 from .. import deps
 from ..tools import run
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 
 def to_px(x: str) -> int:

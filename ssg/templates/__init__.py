@@ -1,23 +1,19 @@
 """Jinja templates."""
 
-from __future__ import annotations
-
 import functools
 import json
 import re
 from collections.abc import Callable
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import jinja2
 import jinja2.meta
 
 from .. import config, deps
 lazy from .. import markdown
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 # Layout displaying the body of a resource as an article, written in Markdown
 ARTICLE_LAYOUT = "base.j2"

@@ -1,12 +1,10 @@
 """Turn footnotes into sidenotes."""
 
 import copy
-from typing import TYPE_CHECKING
+
+lazy import lxml.etree
 
 from .dom import add_class, classes, remove, remove_class, select, text
-
-if TYPE_CHECKING:
-    import lxml.etree
 
 # Elements with margin-top. Sidenotes can be inserted before them.
 MARGIN_TOP_TAGS = frozenset({"p", "dl", "h1", "h2", "h3", "h4"})

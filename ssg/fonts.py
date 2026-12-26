@@ -1,17 +1,12 @@
 """Font subsetting (production only)."""
 
-from __future__ import annotations
-
 import json
 from collections.abc import Iterable
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from .tools import run, write
 lazy from . import markdown
-
-if TYPE_CHECKING:
-    from .model.site import Site
+lazy from .model.site import Site
 
 KINDS = ("monospace", "regular")
 

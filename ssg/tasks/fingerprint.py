@@ -1,14 +1,11 @@
 """Fingerprint media files: put a hash of their content in their name."""
 
-from __future__ import annotations
-
 import base64
 import hashlib
 import json
 import posixpath
 import re
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 import xxhash
 
@@ -16,9 +13,7 @@ from .. import config
 from ..images import optimize
 from ..tools import write
 from . import files
-
-if TYPE_CHECKING:
-    from ..model.site import Site
+lazy from ..model.site import Site
 
 
 def image(site: Site, path: str, manifest: Path) -> None:

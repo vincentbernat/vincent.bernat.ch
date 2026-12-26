@@ -1,18 +1,14 @@
 """Thumbnails of images in galleries."""
 
-from __future__ import annotations
-
 import posixpath
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple
+from typing import NamedTuple
 
 lazy from PIL import Image
 
 from .. import deps
 from . import save
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
+lazy from ..model.resource import Resource
 
 PREFIX = "thumb_"
 HEIGHT = 150

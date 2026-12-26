@@ -1,15 +1,9 @@
 """Table of contents."""
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING
+lazy import lxml.etree
 
 from .dom import select
-
-if TYPE_CHECKING:
-    import lxml.etree
-
-    from ..model.resource import Resource
+lazy from ..model.resource import Resource
 
 
 def fix(resource: Resource, root: lxml.etree._Element) -> None:

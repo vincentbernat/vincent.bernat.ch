@@ -1,15 +1,11 @@
 """Process media files: stylesheets, scripts and SVG images."""
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from .. import templates
 from ..tools import run
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 
 def text(site: Site, resource: Resource) -> str:

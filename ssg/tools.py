@@ -8,14 +8,12 @@ import subprocess
 import tempfile
 from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import IO, TYPE_CHECKING, Any, Literal, Self, overload
+from typing import IO, Any, Literal, Self, overload
 
 import yaml
 
 from . import deps
-
-if TYPE_CHECKING:
-    from .model.site import Site
+lazy from .model.site import Site
 
 
 @overload

@@ -1,9 +1,5 @@
 """Transform rendered HTML pages and feeds."""
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING
-
 import lxml.etree
 import lxml.html
 
@@ -18,10 +14,8 @@ from . import (
     toc,
     typography,
 )
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 ATOM_NS = {
     "atom": "http://www.w3.org/2005/Atom",

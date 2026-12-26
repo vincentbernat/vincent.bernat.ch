@@ -1,19 +1,14 @@
 """Stylesheets, processed with PostCSS."""
 
-from __future__ import annotations
-
 import functools
 import os
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from .. import config, deps
 from ..tools import persistent, run
-
-if TYPE_CHECKING:
-    from ..model.site import Site
+lazy from ..model.site import Site
 
 SCRIPT = Path(__file__).parent / "css.js"
 SHARED = [

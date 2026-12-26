@@ -1,19 +1,15 @@
 """Typography: quotes, spaces, hyphens and line breaks."""
 
-from __future__ import annotations
-
 import dataclasses
 import functools
 import itertools
-from typing import TYPE_CHECKING, Literal
+from typing import Literal
 
 import pyphen
+lazy import lxml.etree
 
 from . import ctypography
 from .dom import INLINE_TAGS, classes, element, localname, select
-
-if TYPE_CHECKING:
-    import lxml.etree
 
 NBSP = "\u00a0"  # NO-BREAK SPACE
 ZWSP = "\u200b"  # ZERO WIDTH SPACE

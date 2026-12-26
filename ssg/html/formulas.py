@@ -1,13 +1,8 @@
 """LaTeX source of formulas."""
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING
+lazy import lxml.etree
 
 from .dom import remove, select, set_flag
-
-if TYPE_CHECKING:
-    import lxml.etree
 
 
 def fix(root: lxml.etree._Element) -> None:

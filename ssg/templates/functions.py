@@ -1,9 +1,6 @@
 """Functions for templates."""
 
-from __future__ import annotations
-
 import tomllib
-from typing import TYPE_CHECKING
 
 import jinja2
 from markupsafe import Markup
@@ -20,9 +17,7 @@ from ..model.blogroll import (
     tag_index,
 )
 from . import jinja_global
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
+lazy from ..model.resource import Resource
 
 
 @jinja_global

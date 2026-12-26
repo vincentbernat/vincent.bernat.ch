@@ -7,8 +7,6 @@ still gives the same digest.
 
 """
 
-from __future__ import annotations
-
 import functools
 import hashlib
 import os
@@ -17,16 +15,14 @@ import time
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Self
+from typing import Any, Self
 
 import xxhash
 from doit.dependency import FileChangedChecker
 
 from . import config
-
-if TYPE_CHECKING:
-    from .model.resource import Resource
-    from .model.site import Site
+lazy from .model.resource import Resource
+lazy from .model.site import Site
 
 recorder: Recorder | None = None
 # Modules not used by the build

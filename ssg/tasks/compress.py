@@ -1,16 +1,11 @@
 """Compressed copies of media files, served by the origin (production only)."""
 
-from __future__ import annotations
-
 import json
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from .. import deps
 from ..tools import run, write
-
-if TYPE_CHECKING:
-    from ..model.site import Site
+lazy from ..model.site import Site
 
 EXTENSIONS = (".css", ".js", ".svg")
 COMPRESSORS = {

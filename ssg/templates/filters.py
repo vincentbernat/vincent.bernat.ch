@@ -1,7 +1,5 @@
 """Filters for templates."""
 
-from __future__ import annotations
-
 import base64
 import hashlib
 import html as htmllib
@@ -9,7 +7,6 @@ import re
 import urllib.parse
 from collections.abc import Iterable, Mapping
 from datetime import date, datetime
-from typing import TYPE_CHECKING
 
 import lxml.etree
 import lxml.html
@@ -19,9 +16,7 @@ lazy from babel.dates import format_date
 from .. import deps
 from ..html.dom import remove, select, text
 from . import jinja_filter
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
+lazy from ..model.resource import Resource
 
 
 @jinja_filter

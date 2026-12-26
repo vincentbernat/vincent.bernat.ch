@@ -1,14 +1,12 @@
 """Images: sizes, responsive versions, videos, PDF and interactive SVG."""
 
-from __future__ import annotations
-
 import posixpath
 import re
 import sys
 import urllib.parse
 from collections.abc import Mapping
 from pathlib import PurePosixPath
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import lxml.etree
 import lxml.html
@@ -17,10 +15,8 @@ lazy import langcodes
 from ..images import properties, scales
 from ..media import css
 from .dom import add_class, classes, element, localname, rename, set_flag
-
-if TYPE_CHECKING:
-    from ..model.resource import Resource
-    from ..model.site import Site
+lazy from ..model.resource import Resource
+lazy from ..model.site import Site
 
 
 def resolve(site: Site, resource: Resource, src: str) -> Resource | None:

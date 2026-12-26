@@ -1,15 +1,10 @@
 """Sizes of stylesheets, scripts and fonts (production only)."""
 
-from __future__ import annotations
-
 import re
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from ..tools import human, run
-
-if TYPE_CHECKING:
-    from ..model.site import Site
+lazy from ..model.site import Site
 
 
 def bundle_sizes(site: Site, bundles: list[str], target: Path) -> None:

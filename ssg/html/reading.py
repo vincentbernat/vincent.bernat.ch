@@ -1,16 +1,11 @@
 """Reading time of articles."""
 
-from __future__ import annotations
-
 import copy
-from typing import TYPE_CHECKING
+
+lazy import lxml.etree
 
 from .dom import remove, select, text
-
-if TYPE_CHECKING:
-    import lxml.etree
-
-    from ..model.resource import Resource
+lazy from ..model.resource import Resource
 
 WORDS_PER_MINUTE = 200
 CODE_LINES_PER_MINUTE = 30

@@ -1,20 +1,15 @@
 """Resources: files of the content."""
 
-from __future__ import annotations
-
 import fnmatch
 import functools
 import posixpath
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from .. import config, deps
 from . import blogroll
 from .meta import FRONTMATTER, Meta, digest
-
-if TYPE_CHECKING:
-    from .node import Node
-    from .site import Site
+lazy from .node import Node
+lazy from .site import Site
 
 PYTHON = "#!python\n"
 
