@@ -28,7 +28,6 @@ GROUPS: dict[str, tuple[str, bool]] = {
 
 # Kinds with one task
 SINGLES: dict[str, tuple[str, bool]] = {
-    "pagefind-js": ("extract the pagefind library", False),
     "pagefind": ("build search index", False),
     "glyphs": ("collect glyphs used in articles", True),
     "bundle-sizes": ("report sizes of stylesheets, scripts and fonts", True),

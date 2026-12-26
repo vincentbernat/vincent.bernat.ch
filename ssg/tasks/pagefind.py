@@ -7,33 +7,18 @@ import tempfile
 from pathlib import Path
 
 from ..tools import run, write
-from .files import copy
 lazy from ..model.site import Site
-
-
-def extract(target: Path) -> None:
-    """Extract the pagefind library by indexing an almost empty site."""
-    with tempfile.TemporaryDirectory() as tmp:
-        site = Path(tmp) / "site"
-        site.mkdir()
-        (site / "index.html").write_text(
-            "<html><body><main data-pagefind-body>empty</main></body></html>"
-        )
-        output = Path(tmp) / "out"
-        run("pagefind", "--site", site, "--output-path", output, "--quiet")
-        copy(output / "pagefind.js", target)
-
 
 UNWANTED = re.compile(
     r"^(pagefind-component.*|pagefind-modular.*|pagefind-ui.*|pagefind-worker.*"
-    r"|pagefind-highlight\.js|pagefind\.js)$"
+    r"|pagefind-highlight\.js)$"
 )
 
 
 def index(site: Site) -> None:
     """Index the site for searching."""
     out = site.mode.output
-    destination = out / "media" / "pagefind"
+    destination = out / "pagefind"
     site.mode.cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=site.mode.cache) as tmp:
         run(
@@ -53,6 +38,9 @@ def index(site: Site) -> None:
             if not UNWANTED.match(path.name):
                 path.move(destination / path.name)
                 files.append(path.name)
+        # Tell Node that pagefind.js is an ES module
+        write(destination / "package.json", '{"type": "module"}\n')
+        files.append("package.json")
     write(site.mode.cache / "pagefind.json", json.dumps(files))
 
 
@@ -62,5 +50,5 @@ def exist(site: Site) -> bool:
         files = json.loads((site.mode.cache / "pagefind.json").read_text())
     except FileNotFoundError:
         return False
-    destination = site.mode.output / "media" / "pagefind"
+    destination = site.mode.output / "pagefind"
     return all((destination / name).exists() for name in files)

@@ -41,7 +41,6 @@ MODES = {
         cdn=(
             ("files/", "https://media.bernat.ch/files/"),
             ("videos/", "https://media.bernat.ch/videos/"),
-            ("pagefind/", "https://media.bernat.ch/pagefind/"),
         ),
     ),
 }

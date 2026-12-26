@@ -2,7 +2,7 @@
 {% from "macros.j2" import csp with context %}
 
 {% set server %}
-@hidden path /Caddyfile /nginx.conf
+@hidden path /Caddyfile /nginx.conf /search.mjs /pagefind /pagefind/*
 @root path /
 @lang header_regexp lang Accept-Language `(?:^|,)\s*({{ languages|join("|") }})\b`
 @icons path_regexp ^/(?:favicon\.ico$|apple-touch-icon(?:-\d+x\d+|precomposed|)\.png)
@@ -123,14 +123,14 @@ route {
     respond 204
 {% endif %}
   }
-  route /api/v0/redirect-ddg {
-    map {query} {ddg_lang} {
-      ~(?:^|&)lang=([^&]*) "${1}"
-    }
-    map {query} {ddg_q} {
-      ~(?:^|&)q=([^&]*) "${1}"
-    }
-    redir * https://html.duckduckgo.com/html?q=site:{{ base|replace("https://","") }}/{ddg_lang}+{ddg_q} 302
+  @search {
+    path_regexp search ^/({{ languages|join("|") }})/search$
+    query q=*
+  }
+  rewrite @search /api/v0/search?lang={re.search.1}&{query}
+  route /api/v0/search {
+    header Cache-Control no-cache
+    reverse_proxy 127.0.0.5:8089
   }
 
   try_files {path}.html {path} {path}/index.html =404

@@ -36,11 +36,13 @@ NIX_PROFILES = next(
     (d for d in (config.ROOT / ".direnv~", config.ROOT / ".direnv") if d.is_dir()),
     config.ROOT / ".direnv",
 )
-COLORS = {"build": "\033[36m", "caddy": "\033[35m"}
+COLORS = {"build": "\033[36m", "caddy": "\033[35m", "search": "\033[33m"}
 RESET = "\033[0m"
 
 # Port for reload events, Caddy proxies /_reload to it
 RELOAD_PORT = 8081
+# Address of the search server, Caddy proxies /api/v0/search to it
+SEARCH = ("127.0.0.5", "8089")
 
 # From linux/inotify.h
 IN_CLOSE_WRITE = 0x00000008
@@ -194,7 +196,7 @@ def spawn(name: str, args: list[str], **kwargs: Any) -> subprocess.Popen[str]:
         errors="replace",
         **kwargs,
     )
-    prefix = f"{COLORS[name]}{name:5}{RESET} │ "
+    prefix = f"{COLORS[name]}{name:6}{RESET} │ "
     threading.Thread(
         target=forward,
         args=(prefix, process.stdout, FORMATS.get(name, str)),
@@ -321,6 +323,7 @@ def serve() -> None:
     reloader = Reloader()
     threading.Thread(target=reloader.serve_forever, daemon=True).start()
     caddy = None
+    search = None
     with tempfile.TemporaryDirectory(prefix="caddy-") as run:
         conf = Path(run) / "Caddyfile"
 
@@ -333,12 +336,22 @@ def serve() -> None:
             status("serving on http://localhost:8080")
             return process
 
+        def start_search() -> subprocess.Popen[str] | None:
+            if search is not None:
+                search.terminate()
+                search.wait()
+            server = output / "search.mjs"
+            if not server.exists() or not (output / "pagefind").exists():
+                return None
+            return spawn("search", ["node", str(server), *SEARCH])
+
         try:
             # Serve the previous build while building
             previous = output / "Caddyfile"
             if previous.exists():
                 conf.write_text(previous.read_text())
                 caddy = start()
+            search = start_search()
             first = True
             pagefind_at = math.inf
             while True:
@@ -359,6 +372,7 @@ def serve() -> None:
                             pagefind_at = math.inf
                             if not build("pagefind"):
                                 status("cannot update search index", 31)
+                            search = start_search()
                         continue
                     changed = sources
                     names = ", ".join(changed[:3])
@@ -392,6 +406,9 @@ def serve() -> None:
             if caddy is not None:
                 caddy.terminate()
                 caddy.wait()
+            if search is not None:
+                search.terminate()
+                search.wait()
     if restarting:
         status("restarting", 33)
         restart()

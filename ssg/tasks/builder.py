@@ -139,7 +139,7 @@ class Builder:
                 generated.append(resource.cover_image())
         self.resizes = self.find_resizes()
         self.thumbs = self.find_thumbs()
-        generated += [*self.resizes, *self.thumbs, "js/pagefind.js"]
+        generated += [*self.resizes, *self.thumbs]
         if production:
             generated += [f"fonts/{name}.woff2" for name in fonts.SUBSET]
         for path in generated:
@@ -363,20 +363,12 @@ class Builder:
             }
 
     def pagefind_tasks(self) -> Iterator[Task]:
-        target = self.site.generated["js/pagefind.js"]
-        yield {
-            "basename": "pagefind-js",
-            "doc": SINGLES["pagefind-js"][0],
-            "actions": [(pagefind.extract, [target])],
-            "targets": [str(target)],
-            "uptodate": [environment()],
-        }
         pages = [str(self.out / r.path) for r in self.pages if r.kind == "html"]
         yield {
             "basename": "pagefind",
             "doc": SINGLES["pagefind"][0],
             "actions": [(pagefind.index, [self.site])],
-            "file_dep": pages,
+            "file_dep": [*pages, str(SSG / "tasks" / "pagefind.py")],
             "task_dep": ["prune"],
             "targets": [str(self.mode.cache / "pagefind.json")],
             "uptodate": [(pagefind.exist, [self.site]), environment()],

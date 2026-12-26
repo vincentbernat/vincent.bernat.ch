@@ -29,7 +29,7 @@ def prune(builder: Builder) -> None:
     """Remove files from the output directory not produced by this build."""
     out = builder.out
     expected = builder.expected()
-    kept = {out / ".git", out / "media" / "pagefind"}
+    kept = {out / ".git", out / "pagefind"}
     directories = []
     for directory, dirnames, filenames in out.walk():
         dirnames[:] = [d for d in dirnames if directory / d not in kept]

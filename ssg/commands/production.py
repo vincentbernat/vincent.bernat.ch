@@ -147,6 +147,7 @@ def push(clean: bool = False) -> None:
                 f"./ {host}:/data/webserver/vincent.bernat.ch/",
                 cwd=FINAL,
             )
+            run(f"ssh {host} sudo systemctl restart luffy-search")
             run(f"ssh {host} sudo systemctl reload caddy")
 
     def clean_media(host: str) -> None:
