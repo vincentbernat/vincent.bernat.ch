@@ -9,9 +9,9 @@ from pathlib import Path
 from typing import Any, Literal
 
 import xxhash
-import yaml
 
 from .. import config
+from ..tools import load_yaml
 
 FEEDS = config.ROOT / "feeds.yaml"
 # Number of posts exchanging their feeds to match their tags
@@ -66,7 +66,7 @@ def load(file: str) -> dict[str, list[Feed]]:
     path = Path(file)
     if not path.exists():
         return {}
-    data = yaml.load(path.read_text(encoding="utf-8"), yaml.CSafeLoader) or {}
+    data = load_yaml(path.read_text(encoding="utf-8")) or {}
     result = {}
     for category, entries in data.items():
         feeds = []

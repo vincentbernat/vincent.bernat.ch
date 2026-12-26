@@ -12,10 +12,8 @@ from operator import attrgetter
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from .. import config, deps
-from ..tools import persistent
+from ..tools import load_yaml, persistent
 from .meta import FRONTMATTER, Meta
 from .node import CIRCULAR, SORTERS, Node
 from .resource import PYTHON, Resource
@@ -169,9 +167,7 @@ class Site:
             parent = node.parent.meta if node.parent else Meta(config.META)
             nodemeta = node.source / NODEMETA
             if nodemeta.is_file():
-                node.meta = Meta(
-                    yaml.load(read_text(nodemeta), yaml.CSafeLoader), parent
-                )
+                node.meta = Meta(load_yaml(read_text(nodemeta)), parent)
                 self.resources[posixpath.join(node.path, NODEMETA)].processable = False
             else:
                 node.meta = Meta(None, parent)
@@ -182,7 +178,7 @@ class Site:
                     resource.python = text.startswith(PYTHON)
                     match = FRONTMATTER.match(text)
                     if match:
-                        data = yaml.load(match.group(1), yaml.CSafeLoader)
+                        data = load_yaml(match.group(1))
                 resource.meta = Meta(data, node.meta)
 
     def load_dates(self) -> None:

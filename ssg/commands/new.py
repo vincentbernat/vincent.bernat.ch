@@ -6,10 +6,9 @@ import tempfile
 import uuid
 from collections.abc import Callable
 
-import yaml
-
 from .. import config
 from ..model.meta import FRONTMATTER
+from ..tools import load_yaml
 from . import Exit, command, run
 from .checks import frontmatter
 
@@ -67,7 +66,7 @@ def publish(names: str) -> None:
     match = FRONTMATTER.match(article.read_text(encoding="utf-8"))
     if not match:
         raise Exit(f"no frontmatter in {article.relative_to(config.ROOT)}")
-    title = yaml.load(match.group(1), yaml.CSafeLoader)["title"]
+    title = load_yaml(match.group(1))["title"]
 
     # Rebase on main, with the WIP commits squashed at the end.
     commits = [

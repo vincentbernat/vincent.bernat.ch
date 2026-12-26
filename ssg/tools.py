@@ -10,6 +10,8 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import IO, TYPE_CHECKING, Any, Literal, Self, overload
 
+import yaml
+
 from . import deps
 
 if TYPE_CHECKING:
@@ -146,6 +148,11 @@ def human(size: float) -> str:
         if size < 1024:
             return f"{size:.1f} {unit}"
     return f"{size / 1024:.1f} GiB"
+
+
+def load_yaml(text: str) -> Any:
+    """Parse YAML with the C loader, as the Python one is slow."""
+    return yaml.load(text, yaml.CSafeLoader)  # noqa: TID251
 
 
 def write(path: str | os.PathLike[str], content: str | bytes) -> None:

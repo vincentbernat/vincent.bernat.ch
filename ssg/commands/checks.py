@@ -3,9 +3,8 @@
 import re
 from pathlib import Path
 
-import yaml
-
 from .. import config
+from ..tools import load_yaml
 from . import Exit, command, run
 
 FRONTMATTER_KEYS = (
@@ -82,7 +81,7 @@ def tags() -> None:
         text = path.read_text(encoding="utf-8")
         if not text.startswith("---\n"):
             continue
-        meta = yaml.safe_load(text[4 : text.index("\n---\n", 3)]) or {}
+        meta = load_yaml(text[4 : text.index("\n---\n", 3)]) or {}
         if uuid := meta.get("uuid"):
             language = path.relative_to(config.CONTENT).parts[0]
             pages.setdefault(uuid, {})[language] = (path, meta.get("tags") or [])
