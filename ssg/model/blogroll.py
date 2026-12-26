@@ -66,7 +66,7 @@ def load(file: str) -> dict[str, list[Feed]]:
     path = Path(file)
     if not path.exists():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = yaml.load(path.read_text(encoding="utf-8"), yaml.CSafeLoader) or {}
     result = {}
     for category, entries in data.items():
         feeds = []
