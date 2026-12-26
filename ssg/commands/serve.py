@@ -7,6 +7,7 @@ source file changes."""
 
 import ctypes
 import json
+import math
 import os
 import re
 import select
@@ -60,6 +61,8 @@ IGNORED = re.compile(
 # Delay without changes before building, after a first change and after
 # a change following a recent one
 QUIET = (0.05, 1.0)
+# Delay without changes before updating the search index
+PAGEFIND_QUIET = 5.0
 
 
 def unwatched(path: Path) -> bool:
@@ -259,10 +262,10 @@ class ReloadHandler(BaseHTTPRequestHandler):
         pass
 
 
-def build() -> bool:
+def build(target: str) -> bool:
     process = spawn(
         "build",
-        [sys.executable, "-m", "doit", "prune", "pagefind"],
+        [sys.executable, "-m", "doit", target],
         cwd=config.ROOT,
         env=os.environ | {"PYTHONUNBUFFERED": "1"},
     )
@@ -337,6 +340,7 @@ def serve() -> None:
                 conf.write_text(previous.read_text())
                 caddy = start()
             first = True
+            pagefind_at = math.inf
             while True:
                 if caddy is not None and caddy.poll() is not None:
                     status("caddy exited", 31)
@@ -351,6 +355,10 @@ def serve() -> None:
                         restarting = True
                         break
                     if not sources:
+                        if time.monotonic() >= pagefind_at:
+                            pagefind_at = math.inf
+                            if not build("pagefind"):
+                                status("cannot update search index", 31)
                         continue
                     changed = sources
                     names = ", ".join(changed[:3])
@@ -364,7 +372,8 @@ def serve() -> None:
                         status("cannot restart, waiting for changes", 31)
                         continue
                 first = False
-                if not build():
+                pagefind_at = math.inf
+                if not build("prune"):
                     status("build failed, waiting for changes", 31)
                     continue
                 new = (output / "Caddyfile").read_text()
@@ -376,6 +385,7 @@ def serve() -> None:
                         os.kill(caddy.pid, signal.SIGUSR1)
                         status("caddy reloaded")
                 reloader.reload()
+                pagefind_at = time.monotonic() + PAGEFIND_QUIET
         except KeyboardInterrupt:
             pass
         finally:
