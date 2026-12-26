@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from PIL import Image
+lazy from PIL import Image
 
 
 def save(im: Image.Image, target: Path) -> None:

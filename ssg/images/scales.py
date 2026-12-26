@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from PIL import Image
+lazy from PIL import Image
 
 from . import save
 

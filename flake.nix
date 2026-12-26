@@ -28,7 +28,7 @@
           fonttools = pkgs.python3Packages.fonttools.overridePythonAttrs (old: {
             dependencies = (old.dependencies or [ ]) ++ old.optional-dependencies.woff;
           });
-          python = pkgs.python3;
+          python = pkgs.python315;
           pythonEnv =
             let
               pythonBase = pkgs.callPackage inputs.pyproject-nix.build.packages {

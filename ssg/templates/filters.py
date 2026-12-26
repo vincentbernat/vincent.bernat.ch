@@ -13,8 +13,8 @@ from typing import TYPE_CHECKING
 
 import lxml.etree
 import lxml.html
-from babel.dates import format_date
 from markupsafe import Markup
+lazy from babel.dates import format_date
 
 from .. import deps
 from ..html.dom import remove, select, text
