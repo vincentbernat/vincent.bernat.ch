@@ -82,7 +82,7 @@
                     ./tools/patches/doit-cache-uptodate-signature.patch
                   ];
                 });
-                # No need for tools from fonttools (we pull the Nix version for that)
+                # Remove tools from fonttools to keep the ones from nixpks
                 fonttools = prev.fonttools.overrideAttrs (old: {
                   postInstall = (old.postInstall or "") + ''
                     rm -rf "$out/bin"
