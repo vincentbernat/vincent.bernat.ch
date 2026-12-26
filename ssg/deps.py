@@ -52,14 +52,16 @@ def recorded(
 ) -> object:
     """Run a task action. Add what it read to its values, for uptodate(). doit
     gives the file_dep of the task as dependencies: it already checks them."""
+    start = time.perf_counter()
     with Recorder() as r:
         result = function(*args)
+    elapsed = time.perf_counter() - start
     declared = {f"f:{path}" for path in dependencies}
     items = {k: v for k, v in r.items.items() if k not in declared}
     if result is None or result is True:
-        return {"deps": items}
+        return {"deps": items, "elapsed": elapsed}
     if isinstance(result, dict):
-        return result | {"deps": items}
+        return result | {"deps": items, "elapsed": elapsed}
     return result
 
 

@@ -31,6 +31,7 @@ from collections.abc import Iterator
 from typing import Any
 
 from doit import get_var
+from doit.reporter import ExecutedOnlyReporter
 
 from ssg import commands, config, deps, lexers
 
@@ -82,6 +83,24 @@ def sandbox() -> None:
     args += ["--", sys.executable, "-m", "doit", *sys.argv[1:]]
     os.nice(10)
     os.execvp(args[0], args)
+
+
+class TimedReporter(ExecutedOnlyReporter):
+    """Display each executed task when it ends, with the time spent."""
+
+    desc = "console, executed tasks with the time spent"
+
+    def execute_task(self, task: Any) -> None:
+        pass
+
+    def add_success(self, task: Any) -> None:
+        # Groups have no actions
+        if not task.actions:
+            return
+        # Measured in the worker, without the time spent waiting for doit
+        elapsed = task.values.get("elapsed")
+        spent = "" if elapsed is None else f"{elapsed:.2f}s"
+        self.write(f".  {spent:>8}  {task.title()}\n")
 
 
 def task_site() -> Iterator[dict[str, Any]]:
@@ -152,6 +171,6 @@ DOIT_CONFIG = {
     # Commands may be interactive and the profiler only sees this process
     "num_process": 0 if interactive or PROFILE else WORKERS,
     "par_type": "process",
-    "reporter": "executed-only",
+    "reporter": "executed-only" if interactive else TimedReporter,
     "default_tasks": ["prune", "pagefind"] if MODE.production else ["prune"],
 }
