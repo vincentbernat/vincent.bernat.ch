@@ -78,25 +78,25 @@ function escapeHTML(text) {
   return String(text ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
+// Render one search item.
 function renderItem(lang, { url, meta, excerpt }) {
-  // Use the day as written in the article, without timezone conversion
   const day = meta.date && new Date(meta.date.slice(0, 10));
   const date = day?.toLocaleDateString(lang, {
     dateStyle: "long",
     timeZone: "UTC",
   });
   const info = [date, meta.author].filter(Boolean).join(" — ");
-  // Pagefind already escapes the excerpt
   return `
 <div class="lf-search-result">
   <h3><a href="${escapeHTML(url.replace(/\.html$/, ""))}">${escapeHTML(meta.title)}</a></h3>
   ${info ? `<p class="lf-search-meta">${escapeHTML(info)}</p>` : ""}
-  ${excerpt ? `<p class="lf-search-excerpt">${excerpt}</p>` : ""}
+  ${excerpt ? `<p class="lf-search-excerpt">${excerpt}</p>` : "" /* excerpt is already escaped */}
 </div>
 `;
 }
 
-// Fill the search page.
+// Fill the search page. Node has not builtin functions to manipulate the DOM.
+// We use string-replacements to avoid introducing an external dependency.
 function render(template, { lang, query, page }, results) {
   const { total, items } = results ?? { total: null, items: [] };
   const more = total > page * PAGE_SIZE;
