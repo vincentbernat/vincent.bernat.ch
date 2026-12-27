@@ -11,7 +11,6 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { Server } from "node:net";
 
-const LANGUAGES = ["en", "fr"];
 const PAGE_SIZE = 10;
 const MAX_QUERY = 100; // characters
 const IDLE_TIMEOUT = 600; // seconds
@@ -129,9 +128,15 @@ async function handle(url) {
     query: (params.get("q") ?? "").trim().slice(0, MAX_QUERY),
     page: Math.max(1, parseInt(params.get("page"), 10) || 1),
   };
-  if (!LANGUAGES.includes(request.lang)) return { status: 400 };
+  if (!/^[a-z]{2}$/.test(request.lang)) return { status: 400 };
   const file = new URL(`${request.lang}/search.html`, SITE);
-  const template = await readFile(file, "utf8");
+  let template;
+  try {
+    template = await readFile(file, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return { status: 404 };
+    throw error;
+  }
   if (!request.query) return { status: 200, body: template };
   try {
     const results = await search(request);
@@ -143,8 +148,7 @@ async function handle(url) {
 }
 
 const [host, port] = process.argv.slice(2);
-// systemd provides sockets from file descriptor 3
-const socket = host ? { host, port: Number(port) } : { fd: 3 };
+const socket = host ? { host, port: Number(port) } : { fd: 3 }; // without arguments, use FD 3 from systemd
 const server = createServer(async ({ url }, response) => {
   const { status, body = "" } = await handle(url).catch((error) => {
     console.error("Request failed:", error);
