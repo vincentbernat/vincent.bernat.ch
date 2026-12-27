@@ -13,6 +13,7 @@ import { Server } from "node:net";
 
 const PAGE_SIZE = 10;
 const MAX_QUERY = 100; // characters
+const MAX_PENDING = 50; // searches
 const IDLE_TIMEOUT = 600; // seconds
 const INDEX = new URL("pagefind/", import.meta.url);
 const SITE = new URL("./", import.meta.url);
@@ -58,6 +59,7 @@ class Engine {
 }
 
 const engines = new Map();
+let pending = 0;
 
 // Return one page of results and the total number of results.
 async function search({ lang, query, page }) {
@@ -138,12 +140,18 @@ async function handle(url) {
     throw error;
   }
   if (!request.query) return { status: 200, body: template };
+  if (pending >= MAX_PENDING) {
+    return { status: 503, body: render(template, request, null) };
+  }
+  pending++;
   try {
     const results = await search(request);
     return { status: 200, body: render(template, request, results) };
   } catch (error) {
     console.error("Search failed:", error);
     return { status: 503, body: render(template, request, null) };
+  } finally {
+    pending--;
   }
 }
 
