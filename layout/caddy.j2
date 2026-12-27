@@ -74,6 +74,13 @@ route {
     redir * {re.html.1} 308
   }
 
+{# search #}
+  @search {
+    path_regexp search ^/({{ languages|join("|") }})/search$
+    query q=*
+  }
+  rewrite @search /api/v0/search?lang={re.search.1}&{query}
+
 {% for res in resource.node.all_resources() %}
 {# handle exceptions #}
 {% set url = content_url(res.url) %}
@@ -123,11 +130,6 @@ route {
     respond 204
 {% endif %}
   }
-  @search {
-    path_regexp search ^/({{ languages|join("|") }})/search$
-    query q=*
-  }
-  rewrite @search /api/v0/search?lang={re.search.1}&{query}
   route /api/v0/search {
     header Cache-Control no-cache
     reverse_proxy 127.0.0.5:8089
