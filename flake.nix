@@ -25,9 +25,6 @@
         let
           l = pkgs.lib // builtins;
 
-          fonttools = pkgs.python3Packages.fonttools.overridePythonAttrs (old: {
-            dependencies = (old.dependencies or [ ]) ++ old.optional-dependencies.woff;
-          });
           python = pkgs.python315;
           pythonEnv =
             let
@@ -240,6 +237,9 @@
               }
             )} $out/share/fonts/truetype/NotoSansDisplay-SemiBold.ttf
           '';
+          fonttools = python.pkgs.fonttools.overridePythonAttrs (old: {
+            dependencies = (old.dependencies or [ ]) ++ old.optional-dependencies.woff;
+          });
           # Fonts to embed in SVG files. Subsetting a WOFF2 font is slow
           # because of the decompression.
           svgFonts = pkgs.runCommand "svg-fonts" { } ''
@@ -256,18 +256,19 @@
               name = "links-env";
               paths = [
                 pkgs.lychee
-                (pkgs.python3.withPackages (ps: [ ps.textual ]))
+                (python.withPackages (ps: [ ps.textual ]))
               ];
             };
             tools.image-compare = pkgs.buildEnv {
               name = "image-compare-env";
-              paths = with pkgs; [
-                python3
+              paths = (with pkgs; [
                 jpegli.bin
                 libavif
                 libwebp
                 lcms
                 exiftool
+              ]) ++ [
+                python
               ];
             };
             build.literata = pkgs.stdenvNoCC.mkDerivation {
