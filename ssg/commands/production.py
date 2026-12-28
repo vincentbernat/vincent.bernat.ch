@@ -28,7 +28,7 @@ def build() -> None:
         run("git diff --find-renames=10% --stat HEAD || true", cwd=FINAL)
         if confirm("More diff?", default=True):
             run(
-                "env GIT_PAGER=less git diff --find-renames=10% --word-diff HEAD || true",
+                "env GIT_PAGER=less git diff --find-renames=5% --word-diff HEAD || true",
                 cwd=FINAL,
             )
         run('git annex lock && [ -z "$(git status --porcelain)" ]', cwd=config.ROOT)
