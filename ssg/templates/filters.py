@@ -8,6 +8,7 @@ import urllib.parse
 from collections.abc import Iterable, Mapping
 from datetime import date, datetime
 
+import jinja2
 import lxml.etree
 import lxml.html
 from markupsafe import Markup
@@ -31,8 +32,12 @@ def urlencode(url: str, safe: str = "/") -> str:
     return urllib.parse.quote(url.encode("utf8"), safe)
 
 
+# Ensure None|date_format("%Y") is not computed at compile-time by passing the context.
 @jinja_filter
-def date_format(dt: date | None, fmt: str | None = None) -> str | date:
+@jinja2.pass_context
+def date_format(
+    context: jinja2.runtime.Context, dt: date | None, fmt: str | None = None
+) -> str | date:
     if not dt:
         dt = datetime.now()
         deps.record("y:", str(dt.year))
